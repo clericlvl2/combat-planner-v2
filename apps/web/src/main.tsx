@@ -26,6 +26,7 @@ import { browserStorage, playerKeysOf } from './playerId.ts';
 import { AppProviders } from './providers.tsx';
 import { BindLanguage, RouteLocale, languageBridge } from './routeLocale.ts';
 import { createAppRouter } from './router.tsx';
+import { reloadOnStaleChunk } from './staleChunks.ts';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Element #root is missing');
@@ -42,6 +43,10 @@ const errorReporter = createErrorReporter({
   path: () => window.location.pathname,
 });
 errorReporter.listen(window);
+reloadOnStaleChunk(window, {
+  storage: window.sessionStorage,
+  reload: () => window.location.reload(),
+});
 const queryClient = createQueryClient();
 const { language, bind } = languageBridge();
 const router = createAppRouter({

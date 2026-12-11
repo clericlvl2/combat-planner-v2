@@ -21,6 +21,8 @@ export interface ErrorReporter {
 
 const UNKNOWN = 'unknown error';
 
+const IGNORED = [/^ResizeObserver loop/];
+
 const describe = (error: unknown): { message: string; stack?: string } => {
   if (error instanceof Error) {
     return {
@@ -43,7 +45,7 @@ export function createErrorReporter({ send, version, path }: ErrorReporterOption
   const report = (error: unknown): void => {
     if (error instanceof ApiError || seen.size >= MAX_REPORTS_PER_PAGE) return;
     const { message, stack } = describe(error);
-    if (seen.has(message)) return;
+    if (seen.has(message) || IGNORED.some((pattern) => pattern.test(message))) return;
     seen.add(message);
     send({ message, ...(stack === undefined ? {} : { stack }), path: path(), version });
   };
