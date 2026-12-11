@@ -200,6 +200,10 @@ project references. Relative imports carry the `.ts`/`.tsx` extension.
   and each state that differs in layout, and each screen's main states. A new story that changes
   layout gets the tag; a story that only differs by interaction outcome stays untagged and is
   covered by its `play` and the geometry checks.
+- A migration that passes a subquery to `json_set` wraps it in `json((…))`: from SQLite 3.54 a
+  scalar subquery loses the JSON subtype and the value is stored as a string. Migrations `0003`
+  and `0006` carry this wrap although production applied them without it; that holds while
+  Drizzle's migrator runs migrations by timestamp and does not compare hashes (drizzle-orm 0.45).
 - Format: Oxfmt, `singleQuote`, `printWidth: 100`.
 - Commits: Conventional Commits whose subject states the user-visible result, e.g.
   `fix(ui): the ru restart label fits its button`. Types `feat`, `fix`, `perf`, `revert` show in
