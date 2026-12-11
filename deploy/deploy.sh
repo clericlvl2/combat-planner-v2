@@ -129,7 +129,7 @@ roll_back() {
 }
 
 if roll_forward; then
-  docker image prune -f
+  docker image prune -af || echo 'warning: image prune failed; the deploy itself succeeded' >&2
   echo "deployed $tag at $(git -C "$root" rev-parse HEAD)"
   exit 0
 fi
