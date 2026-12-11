@@ -18,6 +18,12 @@ updates:
     ignore:
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      - dependency-name: vite-plus
+      - dependency-name: vite
+      - dependency-name: vitest
+      - dependency-name: '@vitest/*'
+      - dependency-name: playwright
+      - dependency-name: '@playwright/test'
   - package-ecosystem: docker
     directory: /
     schedule:

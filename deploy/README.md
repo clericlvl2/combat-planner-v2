@@ -19,10 +19,10 @@ HTTPS on a domain and a continuous SQLite backup to Yandex Object Storage.
 - `litestream`: `litestream/litestream:0.5` (0.5.20 or later), replicating
   `/data/combat-planner.db` to the bucket every 5 min (`litestream.yml`). It checks the bucket for
   expired files once an hour (`l0-retention-check-interval`): each check is a LIST request, and
-  Yandex Object Storage bills LIST requests beyond 10 000 a month. It serves Prometheus metrics on port 9090 inside the compose
-  network only, read by the app's status page. It runs as uid 1000, like `app`, because it writes beside the
-  database. It starts once `app` is healthy, so `app` creates the `data` volume with the right
-  owner.
+  Yandex Object Storage bills LIST requests beyond 10 000 a month. It serves Prometheus metrics
+  on port 9090 inside the compose network only, read by the app's status page. It runs as uid
+  1000, like `app`, because it writes beside the database. It starts once `app` is healthy, so
+  `app` creates the `data` volume with the right owner.
 
 `caddy` and `litestream` are pinned by image digest. Every container runs with a read-only root
 filesystem (writable volumes and a `/tmp` tmpfs only), `no-new-privileges`, every capability
