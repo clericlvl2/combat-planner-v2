@@ -222,7 +222,7 @@ project references. Relative imports carry the `.ts`/`.tsx` extension.
   `frame: 'narrow'`, `viewport: 'narrow'`), not in `vite.config.ts`.
 - TypeScript 7: `tsc` is the native compiler and the `typescript` package exports no JS API, so
   `scripts/check-stories.mjs` and `scripts/check-comments.mjs` parse with `@typescript/typescript6`.
-- Playwright 1.64.1 exact.
+- Playwright 1.65.2 exact.
 - React Router 8 data mode.
 - Mantine 9; `postcss-preset-mantine` runs from `postcss.config.cjs`.
 
