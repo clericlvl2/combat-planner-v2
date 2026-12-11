@@ -275,16 +275,24 @@ result. The script:
 4. Sets `APP_IMAGE` in `.env` (no other line changes), runs
    `docker compose up -d --force-recreate --wait` and waits up to 60 s for
    `<BETTER_AUTH_URL>/api/health` to answer 200.
-5. Success: drops dangling images (`docker image prune -f`; the previous release's image stays
-   for a rollback), prints the tag and commit, exits 0.
+5. Success: `docker image prune -af` removes every image no container uses, on the whole
+   server: older release images, and `caddy` or `litestream` images replaced by a new digest. A
+   failed prune prints a warning and does not change the result. Prints the tag and commit,
+   exits 0.
 6. Failure in step 3 or 4: checks out the previous commit, restores the previous `APP_IMAGE`,
    recreates the containers and checks health again; prints `rolled back to <commit> (<image>)`
    and exits 1. When the previous version is not healthy either, it exits 2 without touching the
    database and prints the snapshot path and the commands of a [restore](#restore) to the moment
    the deploy started.
 
-Images of older releases stay on the 10 GB disk; `docker image prune -af` while production runs
-drops every image no container uses, the previous release's included.
+Only the running release image stays on the 10 GB disk. A later rollback to an older tag pulls
+that image from ghcr.io again; when ghcr.io does not answer from the server, the image moves by
+hand as in [Runbook](#runbook) step 6. The script runs the copy of itself checked out before the
+deploy, so a change to step 5 takes effect from the deploy after the one that ships it.
+
+`docker image prune -af` is never run by hand while the stack is down (e.g. during a
+[restore](#restore)): with no containers it removes the `caddy` and `litestream` images too, and
+the stack then needs Docker Hub and ghcr.io to start.
 
 Old code may not run on a schema migrated by a newer release: a rollback across a migration first
 restores the database to a moment before the newer release was deployed ([Restore](#restore),

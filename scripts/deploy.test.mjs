@@ -163,7 +163,7 @@ describe('deploy.sh', () => {
     expect(result.env).not.toContain(previousImage);
     expect(result.env).toContain("ADMIN_PASSWORD_HASH='$2a$14$hash'\n");
     expect(result.calls).toMatch(
-      /git -C \S+ fetch --tags origin\n[\s\S]*git -C \S+ checkout --detach refs\/tags\/v0\.2\.0\ndocker compose pull app\ndocker compose exec -T app node -e [\s\S]*\/data\/backups\/pre-v0\.2\.0-\d{8}T\d{6}Z\.db 3\ndocker compose up -d --force-recreate --wait\ncurl -fsS --max-time 5 -o \/dev\/null https:\/\/planner\.example\.test\/api\/health\ndocker image prune -f\n/,
+      /git -C \S+ fetch --tags origin\n[\s\S]*git -C \S+ checkout --detach refs\/tags\/v0\.2\.0\ndocker compose pull app\ndocker compose exec -T app node -e [\s\S]*\/data\/backups\/pre-v0\.2\.0-\d{8}T\d{6}Z\.db 3\ndocker compose up -d --force-recreate --wait\ncurl -fsS --max-time 5 -o \/dev\/null https:\/\/planner\.example\.test\/api\/health\ndocker image prune -af\n/,
     );
     expect(result.output).toContain('deployed v0.2.0 at v0.2.0');
   });
