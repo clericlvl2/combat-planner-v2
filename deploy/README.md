@@ -5,62 +5,49 @@ HTTPS on a domain and a continuous SQLite backup to Yandex Object Storage.
 
 `compose.yml` runs three services:
 
-- `app`: the release image `ghcr.io/clericlvl2/combat-planner-v2:<tag>`, pulled anonymously.
-  No port is published; only Caddy reaches it. It receives only `BETTER_AUTH_URL`,
-  `BETTER_AUTH_SECRET`, `LINK_SECRET`, the optional `GOOGLE_*` and `GITHUB_*` sign-in pairs and
-  `ADMIN_PAGE=1`, never the bucket key. `ADMIN_PAGE=1` turns on the owner's status page `/admin`;
-  without it the app answers 404 there.
-- `caddy`: `caddy:2` on ports 80/tcp and 443/tcp+udp (HTTP/3), with automatic Let's Encrypt
-  certificates for `DOMAIN` and `www.DOMAIN`, proxying `DOMAIN` to `app:3000` and redirecting
-  `www.DOMAIN` to `DOMAIN` (`Caddyfile`). It refuses a request body over 64 KiB under `/api/`
-  with 413 and sends no `Via` header. It asks for `ADMIN_USER` and its password (checked against
-  `ADMIN_PASSWORD_HASH`) on `/admin*` and answers 401 without them; it refuses to start while
-  either variable is empty.
-- `litestream`: `litestream/litestream:0.5` (0.5.20 or later), replicating
-  `/data/combat-planner.db` to the bucket every 5 min (`litestream.yml`). It checks the bucket for
-  expired files once an hour (`l0-retention-check-interval`): each check is a LIST request, and
-  Yandex Object Storage bills LIST requests beyond 10 000 a month. It serves Prometheus metrics
-  on port 9090 inside the compose network only, read by the app's status page. It runs as uid
-  1000, like `app`, because it writes beside the database. It starts once `app` is healthy, so
-  `app` creates the `data` volume with the right owner.
+- `app`: the release image `ghcr.io/clericlvl2/combat-planner-v2:<version>`, pulled anonymously.
+  No port is published; only Caddy reaches it. It gets the auth secrets, the optional `GOOGLE_*`
+  and `GITHUB_*` sign-in pairs and `ADMIN_PAGE=1` (the owner's status page `/admin`), never the
+  bucket key. It runs the database migrations on every start.
+- `caddy`: `caddy:2` on ports 80/tcp and 443/tcp+udp with automatic Let's Encrypt certificates
+  for `DOMAIN` and `www.DOMAIN`; proxies `DOMAIN` to `app:3000`, redirects `www.DOMAIN`, answers
+  413 to a body over 64 KiB under `/api/` and asks for `ADMIN_USER` and its password (checked
+  against `ADMIN_PASSWORD_HASH`) on `/admin*`. It refuses to start while either variable is empty.
+- `litestream`: `litestream/litestream:0.5` (0.5.20 or later: earlier versions exceed the bucket's free LIST quota), replicating
+  `/data/combat-planner.db` to the bucket every 5 min and serving Prometheus metrics on port 9090
+  inside the compose network, read by the status page. It runs as uid 1000, like `app`, and starts
+  once `app` is healthy, so `app` creates the `data` volume with the right owner.
 
-`caddy` and `litestream` are pinned by image digest. Every container runs with a read-only root
-filesystem (writable volumes and a `/tmp` tmpfs only), `no-new-privileges`, every capability
-dropped except Caddy's `NET_BIND_SERVICE`, and a memory limit sized for 1 GB RAM plus 1 GB swap:
-`app` 512 MB, `caddy` and `litestream` 128 MB each.
+`caddy` and `litestream` are pinned by image digest. Every container has a read-only root
+filesystem and memory limits: `app` 512 MB, `caddy` and `litestream` 128 MB.
 
-Every setting lives in `deploy/.env` on the server only; `.env.example` lists the variables and
-where each value comes from. Litestream copies only the database, not `secrets.json`, so
-`BETTER_AUTH_SECRET` and `LINK_SECRET` are set in `.env` and kept in the password manager: a
-database restored without them signs every user out and breaks every player link. Sessions and
-player links are bound to `DOMAIN` as well: changing it signs everyone out and breaks shared
-player links; accounts and combats stay.
+Every setting lives in `deploy/.env` on the server only; `.env.example` says where each value comes
+from. The app refuses to start on a wrong setting and names the variable in
+`docker compose logs app`. Litestream copies only the database: `BETTER_AUTH_SECRET` and
+`LINK_SECRET` are kept in the password manager. Wrong secrets, or a
+changed `DOMAIN`, sign everyone out and break every shared player link; accounts and combats stay.
 
-The app refuses to start on a wrong setting and names the variable in `docker compose logs app`.
+Placeholders: `<server-ip>`, `<bucket>`, `<domain>` (`DOMAIN`), `~/.ssh/<key>` (the operator's SSH
+key), `<tag>` (a release tag, `vX.Y.Z`) and `<version>` (the tag without the `v`; image tags have none).
 
-The commands use placeholders: `<server-ip>` for the server's address, `<bucket>` for the bucket
-name, `~/.ssh/<key>` for the operator's private SSH key, `<domain>` for `DOMAIN` and `<tag>` for a
-release tag. Replace each before running a command.
-
-## Runbook
+## First setup
 
 Prerequisites:
 
 - SSH access as `root` by key, e.g. `ssh -i ~/.ssh/<key> root@<server-ip>`.
-- A domain whose `A` records for the bare name and `www` point to the server.
+- A domain whose `A` records for the bare name and `www` point to the server (`dig +short <domain>`).
 - A Yandex Object Storage bucket (standard class, public access off, versioning off: Litestream
-  deletes its own old files, and versioning would keep them) and a service account with the
-  folder role `storage.editor` and a static access key.
+  deletes its own old files) and a service account with the folder role `storage.editor` and a
+  static access key.
 
-Commands run as root: logged in as `root` until step 1 restarts SSH, afterwards logged in as
-`deploy` and switched to root with `sudo -i`. Commands marked "As `deploy`" run without `sudo`.
+Commands run as root: log in as `root` until step 1 restarts SSH, afterwards as `deploy` and
+`sudo -i`. Commands marked "As `deploy`" run without `sudo`.
 
 1. **Base system.**
-   - `lsb_release -d` shows Ubuntu 24.04. On another release, stop until Docker's apt repository
-     is confirmed for it.
-   - `apt update && apt upgrade -y`
-   - Create the user `deploy` with sudo and root's keys. Choose its password at the prompt and
-     keep it in the password manager; `sudo` asks for it.
+   - `lsb_release -d` shows Ubuntu 24.04; on another release confirm Docker's apt repository for
+     it first. Then `apt update && apt upgrade -y`.
+   - Create the user `deploy` with sudo and root's keys; keep the password chosen at the prompt in
+     the password manager.
 
      ```sh
      adduser --gecos '' deploy
@@ -69,31 +56,25 @@ Commands run as root: logged in as `root` until step 1 restarts SSH, afterwards 
      install -m 600 -o deploy -g deploy /root/.ssh/authorized_keys /home/deploy/.ssh/authorized_keys
      ```
 
-   - Refuse root and password logins. A file in `/etc/ssh/sshd_config.d/` is read before the
-     cloud-init drop-ins, and the first value of a setting wins:
+   - Refuse root and password logins. The name sorts before `50-cloud-init.conf`, and the first
+     value of a setting wins:
 
      ```sh
      printf 'PasswordAuthentication no\nPermitRootLogin no\n' > /etc/ssh/sshd_config.d/00-hardening.conf
      sshd -T | grep -E '^(passwordauthentication|permitrootlogin) '
      ```
 
-     Both lines read `no`. Restart SSH only after `ssh -i ~/.ssh/<key>
-     deploy@<server-ip>` and `sudo -i` work from a second terminal: `systemctl restart ssh`.
+     Both read `no`. Run `systemctl restart ssh` only after `ssh -i ~/.ssh/<key>
+     deploy@<server-ip>` and `sudo -i` work from a second terminal.
 
 2. **Swap.**
 
    ```sh
-   fallocate -l 1G /swapfile
-   chmod 600 /swapfile
-   mkswap /swapfile
-   swapon /swapfile
+   fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
    echo '/swapfile none swap sw 0 0' >> /etc/fstab
    echo 'vm.swappiness=10' > /etc/sysctl.d/99-swap.conf
    sysctl -p /etc/sysctl.d/99-swap.conf
-   free -h
    ```
-
-   `free -h` shows 1 GB swap.
 
 3. **Firewall.**
 
@@ -104,8 +85,7 @@ Commands run as root: logged in as `root` until step 1 restarts SSH, afterwards 
    ufw enable
    ```
 
-   Ports published by Docker bypass ufw; `compose.yml` publishes only Caddy's 80/tcp and
-   443/tcp+udp.
+   Ports published by Docker bypass ufw; `compose.yml` publishes only Caddy's.
 
 4. **Docker.** Docker Engine with the compose plugin from Docker's apt repository, in place of
    Ubuntu's `docker.io` packages:
@@ -120,73 +100,48 @@ Commands run as root: logged in as `root` until step 1 restarts SSH, afterwards 
    apt-get update
    apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
    echo '{"log-driver": "local", "log-opts": {"max-size": "10m", "max-file": "3"}}' > /etc/docker/daemon.json
-   systemctl daemon-reload
-   systemctl reset-failed docker.service docker.socket
+   systemctl daemon-reload && systemctl reset-failed docker.service docker.socket
    systemctl restart docker.socket docker
    usermod -aG docker deploy
    ```
 
-   `docker compose version` prints a version. Log in again as `deploy` for the group to apply.
+   Log in again as `deploy` for the group to apply; `docker compose version` prints a version.
 
 5. **Files.** The checkout is read-only on the server and always on a release tag (detached
-   `HEAD`), the same tag as the app image; only `deploy/.env` is added. No branch is checked out
-   or pulled on the server: unreleased code runs only in a separate test environment.
-   `<tag>` is the latest release on https://github.com/clericlvl2/combat-planner-v2/releases.
+   `HEAD`), the same release as the app image; only `deploy/.env` is added. `<tag>` is the latest
+   [release](https://github.com/clericlvl2/combat-planner-v2/releases).
 
    ```sh
    git clone --branch <tag> https://github.com/clericlvl2/combat-planner-v2 /opt/combat-planner
    chown -R deploy:deploy /opt/combat-planner
    ```
 
-   As `deploy`:
+   As `deploy`, `cd /opt/combat-planner/deploy`, then `cp .env.example .env`, `chmod 600 .env` and
+   `nano .env`: set `APP_IMAGE` to `ghcr.io/clericlvl2/combat-planner-v2:<version>`.
 
-   ```sh
-   cd /opt/combat-planner/deploy
-   cp .env.example .env
-   chmod 600 .env
-   nano .env
-   ```
-
-   In `nano`, set `APP_IMAGE` to `<tag>` without the `v`.
-
-6. **Registry check.** As `deploy`, in `/opt/combat-planner/deploy`:
-
-   ```sh
-   docker pull "$(sed -n 's/^APP_IMAGE=//p' .env)"
-   ```
-
-   When ghcr.io does not answer from the server, the image moves by hand. On the operator's
-   machine:
-
-   ```sh
-   docker pull ghcr.io/clericlvl2/combat-planner-v2:<tag>
-   docker save ghcr.io/clericlvl2/combat-planner-v2:<tag> | gzip > combat-planner.tar.gz
-   scp -i ~/.ssh/<key> combat-planner.tar.gz deploy@<server-ip>:
-   ```
-
-   On the server, as `deploy`:
-
-   ```sh
-   docker load < ~/combat-planner.tar.gz && rm ~/combat-planner.tar.gz
-   ```
+6. **Registry check.** As `deploy`: `docker pull "$(sed -n 's/^APP_IMAGE=//p' .env)"`. When ghcr.io
+   does not answer from the server, move the image by hand: `docker pull
+   --platform linux/amd64 <image>`, `docker save <image> | gzip` and `scp` on the operator's
+   machine (the image is multi-arch), `docker load` on the server.
 
 7. **Secrets.** As `deploy`, run `openssl rand -hex 32` twice, then `nano .env` and fill in:
    - `DOMAIN`: the bare domain, e.g. `planner.example.com`;
    - `BETTER_AUTH_SECRET` and `LINK_SECRET`: the two generated values;
    - `LITESTREAM_BUCKET`: `<bucket>`; `LITESTREAM_ACCESS_KEY_ID` and
      `LITESTREAM_SECRET_ACCESS_KEY` from the Yandex console;
-   - optionally `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID` and
-     `GITHUB_CLIENT_SECRET` from the OAuth clients registered with the callback URLs
-     `https://<domain>/api/auth/callback/google` and `https://<domain>/api/auth/callback/github`.
-     An empty pair keeps that sign-in off. A change takes `docker compose up -d app`.
+   - `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` from a GitHub OAuth App with the callback URL
+     `https://<domain>/api/auth/callback/github`; without them `/api/health/checks` stays 503;
+   - optionally `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` with the redirect URI
+     `https://<domain>/api/auth/callback/google`; an empty pair keeps that sign-in off. A change to
+     a pair takes `docker compose up -d app`.
 
-   - `ADMIN_USER` and `ADMIN_PASSWORD_HASH`: [Admin page](#admin-page), steps 1–2.
+   Save the file, then set `ADMIN_USER` and `ADMIN_PASSWORD_HASH` by [Admin page](#admin-page)
+   steps 1–2: hashing needs every other variable in `.env` already saved.
 
-   Copy the two secrets into the password manager, then `clear`. Values typed in `nano` stay out
-   of the shell history; never pass them as command arguments.
+   Copy the two secrets into the password manager, then `clear`. Never pass secrets as command
+   arguments.
 
-8. **Start.** The domain's `A` record resolves to the server (`dig +short <domain>`); otherwise
-   Caddy cannot obtain the certificate.
+8. **Start.** Without the `A` records Caddy cannot obtain the certificate.
 
    ```sh
    docker compose up -d
@@ -195,58 +150,48 @@ Commands run as root: logged in as `root` until step 1 restarts SSH, afterwards 
    docker compose logs litestream
    ```
 
-   - `docker compose ps` shows `app` healthy, `caddy` and `litestream` running.
-   - `curl` prints `{"status":"ok"}`. Caddy needs up to a minute for the first certificate; a TLS
-     error before that is expected, so repeat `curl` after a minute, then read
-     `docker compose logs caddy`.
-   - The Litestream log shows replication of `/data/combat-planner.db` and no errors; the bucket
-     lists `combat-planner.db/` in the Yandex console.
+   - `app` is healthy, `caddy` and `litestream` running.
+   - `curl` prints `{"status":"ok"}`; the first certificate takes Caddy up to a minute.
+   - The Litestream log shows replication and no errors; the bucket lists `combat-planner.db/`.
 
-9. **Smoke.**
-   - From a phone: sign up, create a combat, add a unit, share the player link.
-   - Open the link on a second device; a change by the DM appears there within a second.
-
-10. **Restore drill.** Run the [restore drill](#restore-drill) once.
+9. **Smoke.** From a phone: sign up, create a combat, add a unit, share the player link; open it on
+   a second device, where a change by the DM appears within a second.
+10. **Restore drill.** Run the [restore drill](#restore-drill) once, then set up the
+    [Deploy key](#deploy-key) and [Monitoring](#monitoring).
 
 ## Admin page
 
-`https://<domain>/admin` shows server load, usage, a 14-day table and the status of every part of
-the stack, refreshed every 30 s; the background checks run every minute. Caddy refuses to start
-without `ADMIN_USER` and `ADMIN_PASSWORD_HASH`, so a server updated to a release with the admin
-page takes these steps before `docker compose up`. As `deploy`, in `/opt/combat-planner/deploy`:
+`https://<domain>/admin` shows server load, usage, a 14-day table, the status of every part of the
+stack and the newest errors. The page reloads every 30 s; checks run every minute, the database
+`quick_check` every 10 min. Login setup, as `deploy` in `/opt/combat-planner/deploy`:
 
 1. Choose a login and a long password; keep both in the password manager.
 2. `docker compose run --rm --no-deps caddy caddy hash-password` asks for the password twice and
    prints its hash. `nano .env`: set `ADMIN_USER` to the login and `ADMIN_PASSWORD_HASH` to the
-   hash in single quotes, e.g. `ADMIN_PASSWORD_HASH='$2a$14$…'`: unquoted, Compose would read
-   each `$` as a variable. Then `clear`.
-3. `docker compose up -d --force-recreate caddy app litestream`: Caddy reads the login, the app
-   turns the page on and Litestream starts serving its metrics.
+   hash in single quotes, e.g. `ADMIN_PASSWORD_HASH='$2a$14$…'`: unquoted, Compose reads each `$`
+   as a variable. Then `clear`.
+3. When the stack already runs: `docker compose up -d --force-recreate caddy app litestream`.
 
-`https://<domain>/admin` asks for the login and password; without them it answers 401.
-
-The section «Последние ошибки» lists the newest 20 of the errors the app records itself: uncaught
-browser errors (`POST /api/errors`, at most 10 a minute per address) and unhandled server errors,
-with the route pattern as the path. URLs lose their query and fragment, so player link tokens are
-never stored; no address, user or header is stored. The sweeper keeps 14 days and at most 500
-rows. The check «Ошибки за час» turns red from 1 server error or 10 browser errors in the last
-hour.
+«Последние ошибки» lists the newest 20 uncaught browser errors and unhandled server errors the app
+records, without address, user, header, URL query or fragment. The check «Ошибки за час» turns red
+from 1 server error or 10 browser errors in the last hour.
 
 ## Monitoring
 
 `GET /api/health/checks` exists while `ADMIN_PAGE=1`, outside the admin login: `200
-{"status":"ok"}` while no check on `/admin` is red, `503 {"status":"problem"}` otherwise, with no
-check names. The Docker healthcheck and `deploy/deploy.sh` read only `/api/health`, so a red check
-never restarts the container or rolls back a deploy.
+{"status":"ok"}` while no row of the section «Проверки» on `/admin` is red, `503
+{"status":"problem"}` otherwise, with no row names. It does not see the section with server load,
+app memory, free disk and database size: a full disk or overload turns those rows red on `/admin`
+and leaves this endpoint at 200. It stays 503 while GitHub sign-in is unconfigured.
 
-UptimeRobot (free plan) e-mails the owner. In its dashboard, with the owner's e-mail as the alert
-contact:
+The Docker healthcheck and `deploy.sh` read only `/api/health`: a red check never restarts the
+container or rolls back a deploy. UptimeRobot e-mails the owner; in its dashboard:
 
 1. HTTP(s) keyword monitor `https://<domain>/api/health`, keyword `ok`, interval 5 min.
 2. HTTP(s) monitor `https://<domain>/api/health/checks`, alert on any status other than 200,
    interval 5 min.
 
-When the second monitor alerts, open `/admin` and look for the red row.
+The first alert means the site is down, the second a red row on `/admin` ([Incidents](#incidents)).
 
 ## Deploy
 
@@ -259,51 +204,31 @@ released tag, the current one (redeploy) or an older one (rollback):
 gh workflow run deploy -f tag=<tag>
 ```
 
-The run waits for the same approval. The job refuses a tag that is not `vX.Y.Z` or has no GitHub
-Release, then connects as `deploy` with the deploy key, which can run only `deploy/deploy.sh`
-([Deploy key](#deploy-key)). The script's output is the job log and its exit code the job's
-result. The script:
+The job refuses a tag that is not `vX.Y.Z` or has no GitHub Release, then runs `deploy/deploy.sh`
+as `deploy` through the deploy key ([Deploy key](#deploy-key)); the script's output is the job log
+and its exit code the result ([Deploy exit codes](#deploy-exit-codes)).
 
-1. Runs from a temporary copy of itself, refuses anything but `vX.Y.Z` and refuses to run while
-   another deploy holds `/opt/combat-planner/.deploy.lock`.
-2. Records the commit of the checkout and `APP_IMAGE` from `.env`, runs `git fetch --tags origin`
-   and refuses a tag without `deploy/deploy.sh`, which the next deploy could not run. Such a tag
-   is deployed by hand ([Manual deploy](#manual-deploy)).
-3. Checks out the tag (detached), pulls `ghcr.io/clericlvl2/combat-planner-v2:<version>` and
-   snapshots the database through the running app into the `data` volume,
-   `/data/backups/pre-<tag>-<UTC time>.db`; the newest 3 snapshots stay.
-4. Sets `APP_IMAGE` in `.env` (no other line changes), runs
-   `docker compose up -d --force-recreate --wait` and waits up to 60 s for
-   `<BETTER_AUTH_URL>/api/health` to answer 200.
-5. Success: `docker image prune -af` removes every image no container uses, on the whole
-   server: older release images, and `caddy` or `litestream` images replaced by a new digest. A
-   failed prune prints a warning and does not change the result. Prints the tag and commit,
-   exits 0.
-6. Failure in step 3 or 4: checks out the previous commit, restores the previous `APP_IMAGE`,
-   recreates the containers and checks health again; prints `rolled back to <commit> (<image>)`
-   and exits 1. When the previous version is not healthy either, it exits 2 without touching the
-   database and prints the snapshot path and the commands of a [restore](#restore) to the moment
-   the deploy started.
+`deploy.sh` refuses to run beside another deploy (`/opt/combat-planner/.deploy.lock`) and refuses a
+tag without `deploy/deploy.sh`. It checks out the tag, pulls the image, snapshots the database
+through the running app into the `data` volume (`/data/backups/pre-<tag>-<UTC time>.db`, the newest
+3 stay), sets `APP_IMAGE` in `.env`, recreates the containers and retries
+`<BETTER_AUTH_URL>/api/health` 12 times, 5 s apart. On success it runs `docker image prune -af`.
+On failure it checks out the previous commit, restores the previous `APP_IMAGE` and recreates the
+containers. It runs from a copy of itself taken before the checkout, so a change to `deploy.sh`
+applies from the next deploy.
 
-Only the running release image stays on the 10 GB disk. A later rollback to an older tag pulls
-that image from ghcr.io again; when ghcr.io does not answer from the server, the image moves by
-hand as in [Runbook](#runbook) step 6. The script runs the copy of itself checked out before the
-deploy, so a change to step 5 takes effect from the deploy after the one that ships it.
+Run `docker image prune -af` by hand only while the stack is up: with no containers it also
+removes the `caddy` and `litestream` images, and the stack then needs Docker Hub and ghcr.io.
 
-`docker image prune -af` is never run by hand while the stack is down (e.g. during a
-[restore](#restore)): with no containers it removes the `caddy` and `litestream` images too, and
-the stack then needs Docker Hub and ghcr.io to start.
-
-Old code may not run on a schema migrated by a newer release: a rollback across a migration first
-restores the database to a moment before the newer release was deployed ([Restore](#restore),
-with `-timestamp`), then deploys the previous tag.
+The app migrates the database on every start, and a release's code may not run on a schema
+migrated by a newer one: a rollback to an older tag across a migration needs the database restored
+first ([Restore from the pre-deploy snapshot](#restore-from-the-pre-deploy-snapshot)).
 
 ## Deploy key
 
-One-time setup of the deploy button. The key is used only by the `deploy` workflow; its private
-half lives only on the operator's machine and in the GitHub secret, and is never printed or
-pasted anywhere. Prerequisite: the server runs a release that contains `deploy/deploy.sh`, deployed
-by hand ([Manual deploy](#manual-deploy)); `<tag>` below is that release.
+One-time setup of the deploy button. The private key lives only on the operator's machine and in
+the GitHub secret and is never printed or pasted. The key is created once; a new server reuses it
+(steps 2–4).
 
 1. On the operator's machine, create the key:
 
@@ -311,9 +236,8 @@ by hand ([Manual deploy](#manual-deploy)); `<tag>` below is that release.
    ssh-keygen -t ed25519 -N '' -C 'github-deploy' -f ~/.ssh/combat_planner_github_deploy
    ```
 
-2. Allow it on the server for `deploy/deploy.sh` only: `command=` runs the script whatever the
-   client asks, with the requested command (the tag) in `SSH_ORIGINAL_COMMAND`; `restrict` turns
-   off port, agent and X11 forwarding and the PTY. On the operator's machine:
+2. Allow it on the server for `deploy/deploy.sh` only (`command=` fixes the script, `restrict`
+   turns off forwarding and the PTY):
 
    ```sh
    printf 'command="/opt/combat-planner/deploy/deploy.sh",restrict %s\n' \
@@ -321,7 +245,8 @@ by hand ([Manual deploy](#manual-deploy)); `<tag>` below is that release.
      | ssh -i ~/.ssh/<key> deploy@<server-ip> 'cat >> ~/.ssh/authorized_keys'
    ```
 
-3. Read the server's host key and check it against the server's own:
+3. Read the server's host key and check it against the server's own; the two fingerprints must be
+   equal, otherwise stop:
 
    ```sh
    ssh-keyscan -t ed25519 <server-ip> > /tmp/combat_planner_known_hosts
@@ -329,10 +254,8 @@ by hand ([Manual deploy](#manual-deploy)); `<tag>` below is that release.
    ssh -i ~/.ssh/<key> deploy@<server-ip> 'ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub'
    ```
 
-   Both fingerprints are equal; otherwise stop.
-
 4. Create the GitHub environment `production` with the owner as its required reviewer, and its
-   three secrets:
+   three secrets (on a new server only `DEPLOY_HOST` and `DEPLOY_KNOWN_HOSTS` change):
 
    ```sh
    gh api -X PUT repos/clericlvl2/combat-planner-v2/environments/production --input - <<EOF
@@ -344,86 +267,201 @@ by hand ([Manual deploy](#manual-deploy)); `<tag>` below is that release.
    rm /tmp/combat_planner_known_hosts
    ```
 
-5. Test: `gh workflow run deploy -f tag=<tag>`, approve the run on GitHub; the same version
-   redeploys and the job ends green.
+5. Test: `gh workflow run deploy -f tag=<tag>` and approve the run; the job ends green.
 
-To revoke the key, delete its line from `/home/deploy/.ssh/authorized_keys` on the server and the
-secret `DEPLOY_SSH_KEY` on GitHub.
+Revoke the key by deleting its line from `/home/deploy/.ssh/authorized_keys` and the GitHub secret.
 
 ## Manual deploy
 
-For emergencies, e.g. when GitHub Actions is down, or for a tag without `deploy/deploy.sh`.
-Production runs released code only: the image and the `deploy/` files of the same release tag.
+For emergencies, e.g. when GitHub Actions is down. Production runs released code only: the image
+and the `deploy/` files of the same release tag. Never deploy a tag older than v0.3.0: it has no
+`deploy/deploy.sh`, and the deploy key can run nothing else. A manual deploy takes no lock and no
+automatic snapshot.
 
 As `deploy`, in `/opt/combat-planner/deploy`:
 
-1. Check out the release's files:
+1. Snapshot the database through the running app, before anything is recreated:
+
+   ```sh
+   docker compose exec -T app node -e "
+   const Database = require('better-sqlite3');
+   require('node:fs').mkdirSync('/data/backups', { recursive: true });
+   const db = new Database(process.env.DATABASE_PATH, { readonly: true, fileMustExist: true });
+   db.backup('/data/backups/pre-<tag>-manual.db').then(() => db.close(), (e) => {
+     console.error(e.message);
+     process.exit(1);
+   });
+   "
+   ```
+
+2. Check out the release's files:
 
    ```sh
    git fetch --tags origin && git checkout --detach <tag>
    ```
 
-2. `nano .env`: set the release tag, without the `v`, in `APP_IMAGE`.
-3. Pull the image and recreate the containers: a bind-mounted file such as `Caddyfile` reaches
-   its container only when the container is recreated.
+3. `nano .env`: set `APP_IMAGE` to `ghcr.io/clericlvl2/combat-planner-v2:<version>`.
+4. Pull the image and recreate the containers (a bind-mounted file such as `Caddyfile` reaches its
+   container only when the container is recreated):
 
    ```sh
    docker compose pull app && docker compose up -d --force-recreate --wait
+   curl -fsS https://<domain>/api/health
    ```
 
-4. `docker compose ps` shows `app` healthy; `curl -fsS https://<domain>/api/health` prints
-   `{"status":"ok"}`.
+Rollback is the same with the previous tag; across a migration restore first
+`pre-<tag>-manual.db` ([Restore from the pre-deploy snapshot](#restore-from-the-pre-deploy-snapshot),
+with that file) or the bucket with `-timestamp` before the manual deploy.
 
-Rollback is the same procedure with the previous tag; the rule on migrations under
-[Deploy](#deploy) applies.
+## Incidents
 
-## Restore drill
+Commands run as `deploy`, in `/opt/combat-planner/deploy`.
 
-Restores the replica into a side file and starts a throwaway app on it; production keeps running.
-As `deploy`, in `/opt/combat-planner/deploy`:
+### Site down
+
+The UptimeRobot alert on `/api/health`:
 
 ```sh
-docker compose run --rm litestream restore -o /data/restore-test.db /data/combat-planner.db
-docker compose run -d --rm --no-deps --name combat-planner-restore-test \
-  -p 127.0.0.1:3001:3000 -e DATABASE_PATH=/data/restore-test.db app
-sleep 10
-curl -fsS http://127.0.0.1:3001/api/health
-docker stop combat-planner-restore-test
+docker compose ps
+docker compose logs --tail=200 app caddy litestream
+df -h /var/lib/docker
+free -h
+docker compose up -d
+```
+
+- A container missing or restarting: read its log; the app names a wrong `.env` setting. After a
+  deploy: [Deploy exit codes](#deploy-exit-codes).
+- Disk full: `docker system df` and `du -xh / --max-depth=2 | sort -h | tail` find the consumer;
+  `docker image prune -af` only while all three containers exist. Then `docker compose up -d`.
+- The database damaged or lost: [Restore from the bucket](#restore-from-the-bucket).
+
+### A red row on /admin
+
+- «Сайт отвечает (/api/health)», «Перенаправление с www», «Сертификат TLS» (under 14 days left):
+  the public site as the server sees it; start with `docker compose logs caddy`, DNS and ports.
+- «База данных: SELECT 1», «quick_check»: the database does not answer or is corrupt; restore.
+- «Litestream»: no sync for over 5 min, errors in the last 15 min, or changes not uploaded for over
+  15 min; read `docker compose logs litestream` (bucket, key, network). Backups are stale
+  meanwhile.
+- «Вход через GitHub»: `GITHUB_CLIENT_ID` or `GITHUB_CLIENT_SECRET` is unset in `.env`.
+- «Очистка ссылок игроков»: no sweep for over 3 min; `docker compose restart app`.
+- «Ошибки за час»: read «Последние ошибки», then `docker compose logs app`.
+- Not seen by the monitor: «Нагрузка» (5-min load above 1.5 × cores), «Память приложения» (above
+  80% of the 512 MB limit), «Свободно на /data» (under 1 GB).
+
+### Deploy exit codes
+
+- **0**: deployed.
+- **The job fails before the script runs**: the workflow refused a tag without a GitHub Release, or
+  SSH exited 255 (host key mismatch against `DEPLOY_KNOWN_HOSTS`, wrong deploy key, server
+  unreachable). Nothing was changed on the server.
+- **1, `refused: …`**: nothing changed; the line names the cause (not a `vX.Y.Z` tag, another
+  deploy running, a tag without `deploy/deploy.sh`). Fix it and run again.
+- **1, `rolled back to <commit> (<image>)`**: the new release failed (pull, snapshot or health
+  check) and the previous one runs again. Find the cause in the job log and `docker compose logs
+  app`. The new release may have migrated the database before it failed; when the old release
+  misbehaves on it, restore the [pre-deploy snapshot](#restore-from-the-pre-deploy-snapshot).
+- **1, any other message**: a git command failed before the containers were touched.
+- **2**: the rollback is unhealthy too and the script restored nothing; the new release has
+  started and may have migrated the database. The checkout and `APP_IMAGE` are the previous
+  release's. Read `docker compose logs app caddy` first; restore only when the old release fails on
+  the database. The log prints the snapshot path and the copy command: follow
+  [Restore from the pre-deploy snapshot](#restore-from-the-pre-deploy-snapshot), or without a
+  snapshot line restore from the bucket with `-timestamp` set to the deploy start time in the log.
+
+### Restore from the pre-deploy snapshot
+
+`/data/backups/pre-<tag>-<UTC time>.db` in the `data` volume is the database exactly as it was
+before the deploy of `<tag>`. The newest 3 stay; `docker volume rm` deletes them all.
+
+1. Copy the snapshot out of the volume to the host, before `docker compose down` and
+   `docker volume rm`. The command works with the containers present or gone (`--entrypoint ls app
+   /data/backups` lists the snapshots):
+
+   ```sh
+   docker compose run --rm --no-deps -T --entrypoint cat app /data/backups/<snapshot>.db > /opt/combat-planner/<snapshot>.db
+   chmod 644 /opt/combat-planner/<snapshot>.db
+   ```
+
+2. Set the previous release as in [Manual deploy](#manual-deploy) steps 2–3 and do not start the
+   stack: the newer image would migrate the restored database again. After a `deploy.sh` rollback
+   this is already done.
+3. Replace the volume and put the snapshot in:
+
+   ```sh
+   docker compose down
+   docker volume rm combat-planner_data
+   docker compose run --rm --no-deps -v /opt/combat-planner:/restore:ro --entrypoint cp \
+     app /restore/<snapshot>.db /data/combat-planner.db
+   docker compose up -d --wait
+   curl -fsS https://<domain>/api/health
+   ```
+
+4. Changes after the snapshot (the seconds before the restart) are lost; delete the host copy once
+   the data checks out.
+5. `docker compose logs litestream` shows a sync and no errors and the «Litestream» row on `/admin`
+   is green within 5 min (15 min after an error); then run the [restore drill](#restore-drill).
+
+### Restore from the bucket
+
+The bucket holds the changes of the last 24 h (Litestream's default snapshot retention). Without
+`-timestamp`, `restore` returns the latest replicated state, which contains any damage older than
+5 min. With `-timestamp <RFC 3339, UTC>`, e.g. `2026-10-22T10:00:00Z`, it returns the last
+replicated state strictly before that moment, possibly a few minutes earlier. Choose the moment
+before the bad action, migration or deletion before anything is deleted: after 24 h the damaged
+state is the only one left.
+
+The release to run is the one that wrote the restored state, or a newer one; across a migration
+that is the older release ([Manual deploy](#manual-deploy) steps 2–3 before starting).
+
+**On a new server**: [First setup](#first-setup) steps 1–7 with the `<tag>` and `APP_IMAGE` of the
+last deployed release (the last green run of `gh run list --workflow deploy`, else the latest
+release) and the secrets and `DOMAIN` from the password manager, then create the `data` volume
+through `app`, so it belongs to uid 1000, and restore into it (`-timestamp <RFC 3339, UTC>` before
+the path for a moment before damage):
+
+```sh
+docker compose run --rm --no-deps --entrypoint true app
+docker compose run --rm --no-deps litestream restore /data/combat-planner.db
+```
+
+Then [First setup](#first-setup) step 8 onwards, after the `A` records point to the new server.
+Accounts, sessions, combats and player links work as before the loss, except for at most the last
+5 min of changes. Redo [Deploy key](#deploy-key) steps 2–4 with the existing key (its `.pub` line
+in `authorized_keys`, `DEPLOY_HOST`, `DEPLOY_KNOWN_HOSTS`); do not create a new key. Finish with
+the checks of step 5 of the snapshot procedure.
+
+**In place**: `restore` refuses to overwrite an existing database, so the volume is replaced, which
+deletes the pre-deploy snapshots with it. First copy out any snapshot still wanted (step 1 of the
+pre-deploy procedure) and, when the restore reverts a migration, set the previous release's
+checkout and `APP_IMAGE` as in [Manual deploy](#manual-deploy) steps 2–3. Then (without
+`-timestamp <…>` the latest replicated state comes back):
+
+```sh
+docker compose down
+docker volume rm combat-planner_data
+docker compose run --rm --no-deps --entrypoint true app
+docker compose run --rm --no-deps litestream restore -timestamp <RFC 3339, UTC> /data/combat-planner.db
+docker compose up -d --wait
+curl -fsS https://<domain>/api/health
+```
+
+Finish with the checks of step 5 of the snapshot procedure.
+
+### Restore drill
+
+Restores the replica into a side file and checks the data; production keeps running. Run it once
+after setup, then periodically (e.g. quarterly) and after any change to the bucket, the key or
+`litestream.yml`.
+
+```sh
+docker compose run --rm --no-deps litestream restore -o /data/restore-test.db /data/combat-planner.db
+docker compose run --rm --no-deps -e DATABASE_PATH=/data/restore-test.db app node -e "
+const db = require('better-sqlite3')(process.env.DATABASE_PATH, { readonly: true });
+console.log(db.pragma('integrity_check'));
+console.log(db.prepare('select (select count(*) from user) as users, (select count(*) from combats) as combats').get());
+"
 docker compose exec app rm -f /data/restore-test.db /data/restore-test.db-wal /data/restore-test.db-shm
 ```
 
-`restore` reads the bucket, endpoint and key from `litestream.yml` for the database path given;
-`curl` prints `{"status":"ok"}`.
-
-## Restore
-
-Rebuilds production from the bucket, e.g. on a new server, or rolls the database back to a
-moment before damage.
-
-The bucket holds the changes of the last 24 h (Litestream's default snapshot retention).
-Without `-timestamp`, `restore` returns the latest replicated state, which contains any damage
-older than 5 min. With `-timestamp <RFC 3339, UTC>` it returns the last replicated state strictly
-before that moment; for a moment older than a few minutes the state may be up to a few minutes
-earlier, never later. The moment before a bad action, migration or deletion is chosen before
-anything is deleted: after 24 h the damaged state is the only one left.
-
-1. Runbook steps 1–6.
-2. Step 7 with `BETTER_AUTH_SECRET` and `LINK_SECRET` from the password manager and the same
-   `DOMAIN`. Other values sign every user out and break every player link.
-3. Create the `data` volume through `app`, so it belongs to uid 1000, then restore into it:
-
-   ```sh
-   docker compose run --rm --no-deps --entrypoint true app
-   docker compose run --rm --no-deps litestream restore /data/combat-planner.db
-   ```
-
-   For a moment before damage:
-   `docker compose run --rm --no-deps litestream restore -timestamp <RFC 3339, UTC> /data/combat-planner.db`,
-   e.g. `-timestamp 2026-10-22T10:00:00Z`.
-
-   `restore` refuses to overwrite an existing database. To restore on a server whose database
-   is damaged, first `docker compose down`, then `docker volume rm combat-planner_data`, then
-   step 3.
-
-4. Runbook step 8 onwards. Accounts, sessions, combats and player links work as before the
-   loss, except for at most the last 5 min of changes.
+`integrity_check` prints `ok`; the counts match the app up to the last 5 min of changes.

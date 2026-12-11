@@ -208,8 +208,10 @@ describe('deploy.sh', () => {
       /\/data\/backups\/pre-v0\.2\.0-\d{8}T\d{6}Z\.db in the data volume/,
     );
     expect(result.output).toMatch(
-      /litestream restore -timestamp \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z \/data\/combat-planner\.db/,
+      /--entrypoint cat app \/data\/backups\/pre-v0\.2\.0-\d{8}T\d{6}Z\.db > \S+\/pre-v0\.2\.0-\d{8}T\d{6}Z\.db/,
     );
+    expect(result.output).toMatch(/-timestamp \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z/);
+    expect(result.output).toContain('no restore was attempted');
     expect(result.calls).not.toMatch(/volume rm|restore/);
   });
 });
