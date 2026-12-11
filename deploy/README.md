@@ -16,8 +16,10 @@ HTTPS on a domain and a continuous SQLite backup to Yandex Object Storage.
   with 413 and sends no `Via` header. It asks for `ADMIN_USER` and its password (checked against
   `ADMIN_PASSWORD_HASH`) on `/admin*` and answers 401 without them; it refuses to start while
   either variable is empty.
-- `litestream`: `litestream/litestream:0.5`, replicating `/data/combat-planner.db` to the bucket
-  every 10 s (`litestream.yml`), and serves Prometheus metrics on port 9090 inside the compose
+- `litestream`: `litestream/litestream:0.5` (0.5.20 or later), replicating
+  `/data/combat-planner.db` to the bucket every 5 min (`litestream.yml`). It checks the bucket for
+  expired files once an hour (`l0-retention-check-interval`): each check is a LIST request, and
+  Yandex Object Storage bills LIST requests beyond 10 000 a month. It serves Prometheus metrics on port 9090 inside the compose
   network only, read by the app's status page. It runs as uid 1000, like `app`, because it writes beside the
   database. It starts once `app` is healthy, so `app` creates the `data` volume with the right
   owner.
@@ -392,7 +394,7 @@ moment before damage.
 
 The bucket holds the changes of the last 24 h (Litestream's default snapshot retention).
 Without `-timestamp`, `restore` returns the latest replicated state, which contains any damage
-older than 10 s. With `-timestamp <RFC 3339, UTC>` it returns the last replicated state strictly
+older than 5 min. With `-timestamp <RFC 3339, UTC>` it returns the last replicated state strictly
 before that moment; for a moment older than a few minutes the state may be up to a few minutes
 earlier, never later. The moment before a bad action, migration or deletion is chosen before
 anything is deleted: after 24 h the damaged state is the only one left.
@@ -416,4 +418,4 @@ anything is deleted: after 24 h the damaged state is the only one left.
    step 3.
 
 4. Runbook step 8 onwards. Accounts, sessions, combats and player links work as before the
-   loss, up to the last replicated 10 s.
+   loss, except for at most the last 5 min of changes.

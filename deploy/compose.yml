@@ -53,7 +53,7 @@ services:
     restart: unless-stopped
 
   litestream:
-    image: litestream/litestream:0.5@sha256:4b02b9859a6b6b4087d8b8944e15f7e984bd7957cba322bbeee38b0e27b9656a
+    image: litestream/litestream:0.5@sha256:476fc859510fdf28362ba41919ac43e74d3a60ece4adba7db188d0e1f534587e
     command: replicate
     user: '1000:1000'
     environment:
