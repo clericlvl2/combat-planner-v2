@@ -20,13 +20,25 @@ const env: ApiEnv = {
   github: { clientId: 'id', clientSecret: 'secret' },
 };
 
-const metrics = (syncs: number, syncErrors = 0, uploadErrors = 0): string =>
+const metrics = (
+  syncs: number,
+  syncErrors = 0,
+  uploadErrors = 0,
+  replica?: { txid: number; puts: number },
+): string =>
   [
     '# HELP litestream_sync_count Number of sync operations performed',
     '# TYPE litestream_sync_count counter',
     `litestream_sync_count{db="/data/combat-planner.db"} ${syncs}`,
     `litestream_sync_error_count{db="/data/combat-planner.db"} ${syncErrors}`,
     `litestream_replica_operation_errors_total{code="500",operation="PUT",replica_type="s3"} ${uploadErrors}`,
+    ...(replica
+      ? [
+          `litestream_txid{db="/data/combat-planner.db"} ${replica.txid}`,
+          `litestream_replica_operation_total{operation="DELETE",replica_type="s3"} 7`,
+          `litestream_replica_operation_total{operation="PUT",replica_type="s3"} ${replica.puts}`,
+        ]
+      : []),
     '',
   ].join('\n');
 
@@ -205,7 +217,10 @@ describe('checker', () => {
 
     advance(MINUTE);
     await subject.run();
-    expect(byName(subject.rows(), 'Litestream').status).toBe('ok');
+    expect(byName(subject.rows(), 'Litestream')).toMatchObject({
+      status: 'problem',
+      detail: expect.stringMatching(/^ошибки за последние 15 мин/),
+    });
 
     advance(5 * MINUTE + 1);
     await subject.run();
@@ -213,6 +228,31 @@ describe('checker', () => {
       status: 'problem',
       detail: 'нет синхронизации больше 5 мин',
     });
+  });
+
+  it('turns Litestream red when changes wait for upload over 15 min and green once uploaded', async () => {
+    answer(METRICS, new Response(metrics(100, 0, 0, { txid: 10, puts: 5 })));
+    const subject = checker();
+    await subject.run();
+    expect(byName(subject.rows(), 'Litestream').status).toBe('ok');
+
+    advance(MINUTE);
+    answer(METRICS, new Response(metrics(160, 0, 0, { txid: 11, puts: 5 })));
+    await subject.run();
+    expect(byName(subject.rows(), 'Litestream').status).toBe('ok');
+
+    advance(15 * MINUTE + 1);
+    answer(METRICS, new Response(metrics(1060, 0, 0, { txid: 12, puts: 5 })));
+    await subject.run();
+    expect(byName(subject.rows(), 'Litestream')).toMatchObject({
+      status: 'problem',
+      detail: 'изменения не выгружаются в бакет больше 15 мин',
+    });
+
+    advance(MINUTE);
+    answer(METRICS, new Response(metrics(1120, 0, 0, { txid: 12, puts: 6 })));
+    await subject.run();
+    expect(byName(subject.rows(), 'Litestream').status).toBe('ok');
   });
 
   it('has no Litestream data until the metrics answer, then red once syncs are 5 min old', async () => {

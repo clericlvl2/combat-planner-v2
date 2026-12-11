@@ -10,6 +10,8 @@ export const LITESTREAM_METRICS_URL = 'http://litestream:9090/metrics';
 const REQUEST_TIMEOUT_MS = 5_000;
 const MIN_CERTIFICATE_DAYS = 14;
 const MAX_SYNC_AGE_MS = 5 * 60_000;
+const MAX_UPLOAD_LAG_MS = 15 * 60_000;
+const ERROR_HOLD_MS = 15 * 60_000;
 const MAX_SWEEP_AGE_MS = 3 * 60_000;
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
@@ -56,10 +58,11 @@ const NODE_PROBES: CheckProbes = {
   certificateExpiry,
 };
 
-const metricSum = (text: string, name: string): number | undefined => {
+const metricSum = (text: string, name: string, label?: string): number | undefined => {
   let sum: number | undefined;
   for (const line of text.split('\n')) {
     if (!line.startsWith(`${name}{`) && !line.startsWith(`${name} `)) continue;
+    if (label !== undefined && !line.includes(label)) continue;
     const value = Number(line.trim().split(/\s+/).at(-1));
     if (Number.isFinite(value)) sum = (sum ?? 0) + value;
   }
@@ -70,6 +73,10 @@ interface LitestreamState {
   synced?: number;
   errors?: number;
   lastSyncAt?: Date;
+  errorsAt?: Date;
+  puts?: number;
+  uploadedTxid?: number;
+  pendingSince?: Date;
 }
 
 const hostOf = (env: ApiEnv): string | undefined =>
@@ -207,10 +214,35 @@ export function createChecker({
     litestream.errors = errors;
     const value = `последняя синхронизация ${litestream.lastSyncAt ? clockTime(litestream.lastSyncAt) : '—'}, ошибок ${errors}`;
     const grown = previous.errors === undefined ? 0 : errors - previous.errors;
+    if (grown > 0) litestream.errorsAt = now();
+    const txid = metricSum(text, 'litestream_txid');
+    const puts = metricSum(text, 'litestream_replica_operation_total', 'operation="PUT"');
+    if (txid !== undefined && puts !== undefined) {
+      const restarted =
+        previous.puts === undefined || puts < previous.puts || txid < (previous.uploadedTxid ?? 0);
+      if (restarted || puts > (previous.puts ?? 0)) {
+        litestream.uploadedTxid = txid;
+        litestream.pendingSince = undefined;
+      } else if (txid > (previous.uploadedTxid ?? txid)) {
+        litestream.pendingSince ??= now();
+      }
+      litestream.puts = puts;
+    }
     if (grown > 0) return row(name, 'problem', value, `ошибок с прошлой проверки: +${grown}`);
     const age = syncAge();
     if (age === undefined || age > MAX_SYNC_AGE_MS)
       return row(name, 'problem', value, 'нет синхронизации больше 5 мин');
+    const pendingSince = litestream.pendingSince;
+    if (pendingSince && now().getTime() - pendingSince.getTime() > MAX_UPLOAD_LAG_MS)
+      return row(name, 'problem', value, 'изменения не выгружаются в бакет больше 15 мин');
+    const errorsAt = litestream.errorsAt;
+    if (errorsAt && now().getTime() - errorsAt.getTime() < ERROR_HOLD_MS)
+      return row(
+        name,
+        'problem',
+        value,
+        `ошибки за последние 15 мин, последняя в ${clockTime(errorsAt)}`,
+      );
     return row(name, 'ok', value);
   };
 
