@@ -105,6 +105,12 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
       acceptLanguage: c.req.header('accept-language'),
     });
 
+  const viewerLocale = async (c: Context): Promise<Locale> => {
+    const session = await sessionOf(c);
+    const accountLanguage = (session?.user as { language?: unknown } | undefined)?.language;
+    return isLocale(accountLanguage) ? accountLanguage : dispatchLocale(c);
+  };
+
   const language = (c: Context): Locale => c.req.param('lang') as Locale;
 
   const routes = new Hono()
@@ -115,10 +121,7 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
     })
     .get('/about', async (c) => {
       dispatchHeaders(c);
-      const session = await sessionOf(c);
-      const accountLanguage = (session?.user as { language?: unknown } | undefined)?.language;
-      const locale = isLocale(accountLanguage) ? accountLanguage : dispatchLocale(c);
-      return c.redirect(`/${locale}/about${search(c)}`, 302);
+      return c.redirect(`/${await viewerLocale(c)}/about${search(c)}`, 302);
     })
     .get(`/:lang{${LANGUAGE_PATTERN}}`, (c) => redirectTo(c, `/${language(c)}/`))
     .get(`/:lang{${LANGUAGE_PATTERN}}/about/`, (c) => redirectTo(c, `/${language(c)}/about`))
@@ -146,8 +149,10 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
     });
 
   const shell = async (c: Context) => {
-    const html = withOrigin(await read('index.html'), c);
+    const locale = await viewerLocale(c);
+    const html = withOrigin(await pageOrShell(`prerendered/${locale}/shell.html`), c);
     c.header('X-Robots-Tag', 'noindex');
+    c.header('Vary', 'Cookie, Accept-Language');
     c.header('Content-Type', HTML_TYPE);
     return c.body(html, isClientRoute(new URL(c.req.url).pathname) ? 200 : 404);
   };

@@ -6,7 +6,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const ABOUT_ENTRY = 'src/pages/about.tsx';
 
-const { renderPage, LOCALES } = await import(
+const { renderPage, renderShellHead, LOCALES } = await import(
   pathToFileURL(path.join(root, 'dist-ssr', 'prerender.js')).href
 );
 const shell = await readFile(path.join(dist, 'index.html'), 'utf8');
@@ -39,6 +39,12 @@ const withoutShellHead = shell
   .replace(/<meta\s+property="og:[^"]*"[\s\S]*?\/>\s*/g, '')
   .replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '');
 
+function localeShell(locale) {
+  return withoutShellHead
+    .replace(/<html lang="[^"]*"/, `<html lang="${locale}"`)
+    .replace('</head>', () => `  ${renderShellHead(locale)}\n  </head>`);
+}
+
 function document(locale, page, { body, head }) {
   const marker = page === 'about' ? ' data-prerendered="about"' : '';
   const extra = page === 'about' ? `\n    ${aboutAssets()}` : '';
@@ -63,5 +69,10 @@ for (const locale of LOCALES) {
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, document(locale, page, rendered));
   }
+  const shellTarget = path.join(dist, 'prerendered', locale, 'shell.html');
+  await mkdir(path.dirname(shellTarget), { recursive: true });
+  await writeFile(shellTarget, localeShell(locale));
 }
-console.log(`pre-rendered ${LOCALES.length * 2} pages into ${path.join(dist, 'prerendered')}`);
+console.log(
+  `pre-rendered ${LOCALES.length * 2} pages and ${LOCALES.length} shells into ${path.join(dist, 'prerendered')}`,
+);

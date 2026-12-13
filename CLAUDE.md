@@ -28,7 +28,7 @@ from the repository root.
   with `COMBAT_PLANNER_TEST_TIMERS=1` (shortened sharing timeouts). `e2e/layout.spec.ts` runs at
   440×956.
 - `pnpm build`: the web bundle into `apps/web/dist`, with the pre-rendered landing and About pages
-  of every locale in `dist/prerendered`.
+  and the shell of every locale in `dist/prerendered`.
 - `pnpm storybook` (port 6006), `pnpm storybook:build`.
 - `node scripts/test/run.mjs`: proves `check-stories` and `check-i18n` fail on their fixtures in
   `scripts/test/`.
@@ -109,10 +109,14 @@ from the repository root.
     On a pre-rendered About document (`<html data-prerendered="about">`) it renders only once the
     router is initialized, so the lazy route does not blank the page. In `pnpm dev` the `guestBoot`
     plugin in `apps/web/vite.config.ts` dispatches `GET /` like `apps/server/src/publicPages.ts`.
-  - `prerender.tsx` renders a locale's landing or About to a string and its head (title,
-    description, canonical, hreflang, Open Graph, JSON-LD) with the `%SITE_ORIGIN%` placeholder;
-    `scripts/prerender.mjs`, run by `pnpm build` after the SSR build into `dist-ssr`, writes
-    `dist/prerendered/<lang>/index.html` and `about/index.html` from `dist/index.html` and
+  - `head.ts` builds the head of a page in one language: title, description, Open Graph and, on
+    the landing and About, canonical, hreflang and (landing) JSON-LD. `FollowHead` in `main.tsx`
+    rewrites it on every navigation and every language change, so the tab title and the meta tags
+    follow the language shown.
+  - `prerender.tsx` renders a locale's landing or About to a string and its head from `head.ts`
+    with the `%SITE_ORIGIN%` placeholder; `scripts/prerender.mjs`, run by `pnpm build` after the
+    SSR build into `dist-ssr`, writes `dist/prerendered/<lang>/index.html`, `about/index.html`
+    and `shell.html` (the shell with the app head in that language) from `dist/index.html` and
     `dist/.vite/manifest.json`. `scripts/og-images.mjs` renders `public/og/<lang>.png` by hand.
   - `root.css` makes `#root` the phone column: at most 440×956, the size container `screen` and,
     like `.phone` in Storybook, the containing block of the fixed overlays; screen roots stay
@@ -140,8 +144,10 @@ from the repository root.
     `%SITE_ORIGIN%` placeholder in pre-rendered pages and the shell is replaced with the origin of
     `BETTER_AUTH_URL`, else of the request. `robots.txt` and `sitemap.xml` (twelve public URLs) are
     routes of the same origin. `/prerendered/*`, `/.vite/*` and `/index.html` answer 404;
-    `/assets/*` answers `Cache-Control: public, max-age=31536000, immutable`. The shell is served for the client
-    routes (200) and for any other path (404), both with `X-Robots-Tag: noindex`.
+    `/assets/*` answers `Cache-Control: public, max-age=31536000, immutable`. The shell,
+    `prerendered/<lang>/shell.html` in the account language or else the dispatch language
+    (`index.html` without it), is served for the client routes (200) and for any other path
+    (404), with `X-Robots-Tag: noindex` and `Vary: Cookie, Accept-Language`.
   - `sweeper.ts` runs every minute (`timers.ts`): marks a player link orphaned while its owner
     has no live session and turns it off after `LIMITS.orphanedLinkMinutes`; drops players
     watching without a hero past `LIMITS.watchingMinutes` and player streams without an action

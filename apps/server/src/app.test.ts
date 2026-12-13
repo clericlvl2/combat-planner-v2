@@ -31,6 +31,10 @@ writeFileSync(
   path.join(staticDir, 'prerendered', 'de', 'about', 'index.html'),
   '<!doctype html><html lang="de" data-prerendered="about"><link rel="canonical" href="%SITE_ORIGIN%/de/about"></html>',
 );
+writeFileSync(
+  path.join(staticDir, 'prerendered', 'de', 'shell.html'),
+  '<!doctype html><html lang="de"><title>Combat Planner — Kampftracker</title></html>',
+);
 writeFileSync(path.join(staticDir, 'assets', 'app.js'), 'export {};');
 writeFileSync(path.join(staticDir, '.vite', 'manifest.json'), '{}');
 
@@ -271,6 +275,17 @@ describe('shell and static files', () => {
       expect(html).not.toContain('data-boot');
     },
   );
+
+  it('serves the shell in the language of the request', async () => {
+    const { app, close } = start();
+    const response = await app.request('/combats', { headers: { 'accept-language': 'de' } });
+    close();
+    expect(response.status).toBe(200);
+    expect(response.headers.get('vary')).toBe('Cookie, Accept-Language');
+    const html = await response.text();
+    expect(html).toContain('<html lang="de">');
+    expect(html).toContain('<title>Combat Planner — Kampftracker</title>');
+  });
 
   it.each(['/auth/sign-in', '/auth/sign-up'])('serves the shell for %s', async (route) => {
     const response = await fetched(route);

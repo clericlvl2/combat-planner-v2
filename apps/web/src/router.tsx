@@ -151,6 +151,7 @@ export function createRoutes(
       id: 'root',
       path: '/',
       errorElement: <RouteError onShow={leaveDm} onReport={reportError} />,
+      HydrateFallback: () => null,
       children: [
         { id: 'home', index: true, loader: dispatchHome },
         ...LOCALES.map((lang): RouteObject => ({

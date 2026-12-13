@@ -25,6 +25,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { aboutLinks } from './about.ts';
 import { createErrorReporter } from './errorReports.ts';
+import { FollowHead } from './head.ts';
 import { hasLocaleCookie, localeCookieStorage, writeLocaleCookie } from './localeCookie.ts';
 import { browserStorage, playerKeysOf } from './playerId.ts';
 import { AppProviders } from './providers.tsx';
@@ -91,6 +92,7 @@ const app = (
     >
       <BindLanguage bind={bind} />
       <RouteLocale router={router} locale={currentLocale} remember={rememberLocale} />
+      <FollowHead router={router} />
       <RouterProvider router={router} />
       {asideElement && createPortal(<DesktopAside />, asideElement)}
     </AppProviders>
