@@ -172,6 +172,7 @@ if (timers === TEST_TIMERS) console.log(TEST_TIMERS_NOTICE);
 const { app, close } = createServerApp({
   databasePath,
   staticRoot: path.relative(process.cwd(), webDist),
+  siteOrigin: env.betterAuthUrl,
   env,
   timers,
   admin: variable('ADMIN_PAGE') === '1' ? { version: variable('APP_VERSION') ?? 'dev' } : undefined,

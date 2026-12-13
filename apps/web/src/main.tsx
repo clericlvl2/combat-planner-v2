@@ -9,12 +9,15 @@ import '@fontsource/noto-sans-jp/400.css';
 import '@fontsource/noto-sans-jp/500.css';
 import '@fontsource/noto-sans-jp/700.css';
 import './root.css';
+import { isLocale } from '@combat-planner/api/client';
+import type { Locale } from '@combat-planner/api/client';
 import { createHonoApiClient } from '@combat-planner/api/hono-client';
 import {
   DesktopAside,
   createQueryClient,
   guestLocale,
   resetToursFromUrl,
+  storedLocale,
 } from '@combat-planner/ui';
 import { StrictMode } from 'react';
 import { createPortal } from 'react-dom';
@@ -22,6 +25,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { aboutLinks } from './about.ts';
 import { createErrorReporter } from './errorReports.ts';
+import { hasLocaleCookie, localeCookieStorage, writeLocaleCookie } from './localeCookie.ts';
 import { browserStorage, playerKeysOf } from './playerId.ts';
 import { AppProviders } from './providers.tsx';
 import { BindLanguage, RouteLocale, languageBridge } from './routeLocale.ts';
@@ -34,8 +38,25 @@ const asideElement = document.getElementById('aside');
 
 resetToursFromUrl(browserStorage, window.location, window.history);
 
-const currentGuestLocale = () => guestLocale(browserStorage, navigator.languages);
-const locale = currentGuestLocale();
+const urlSegment = window.location.pathname.split('/')[1];
+const initialLocale: Locale = isLocale(urlSegment)
+  ? urlSegment
+  : guestLocale(browserStorage, navigator.languages);
+let tabLocale = initialLocale;
+const currentLocale = () => tabLocale;
+const rememberLocale = (next: Locale) => {
+  if (queryClient.getQueryData(['session'])) return;
+  tabLocale = next;
+};
+const localeStorage = localeCookieStorage(
+  browserStorage,
+  document,
+  window.location,
+  rememberLocale,
+);
+const chosenLocale = storedLocale(browserStorage);
+if (chosenLocale && !hasLocaleCookie(document))
+  writeLocaleCookie(document, window.location, chosenLocale);
 const api = createHonoApiClient({ baseUrl: '/api', playerKeys: playerKeysOf(browserStorage) });
 const errorReporter = createErrorReporter({
   send: (report) => api.reportError(report),
@@ -55,22 +76,35 @@ const router = createAppRouter({
   about: aboutLinks(import.meta.env),
   language,
   reportError: (error) => errorReporter.report(error),
+  guestLocale: currentLocale,
   guestAtBoot: document.documentElement.dataset.boot === 'guest',
 });
 
-createRoot(rootElement).render(
+const app = (
   <StrictMode>
     <AppProviders
       api={api}
       queryClient={queryClient}
-      locale={locale}
-      localeStorage={browserStorage}
+      locale={initialLocale}
+      localeStorage={localeStorage}
       tourStorage={browserStorage}
     >
       <BindLanguage bind={bind} />
-      <RouteLocale router={router} locale={currentGuestLocale} />
+      <RouteLocale router={router} locale={currentLocale} remember={rememberLocale} />
       <RouterProvider router={router} />
       {asideElement && createPortal(<DesktopAside />, asideElement)}
     </AppProviders>
-  </StrictMode>,
+  </StrictMode>
 );
+
+const mount = () => createRoot(rootElement).render(app);
+
+if (document.documentElement.dataset.prerendered === 'about' && !router.state.initialized) {
+  const unsubscribe = router.subscribe((state) => {
+    if (!state.initialized) return;
+    unsubscribe();
+    mount();
+  });
+} else {
+  mount();
+}

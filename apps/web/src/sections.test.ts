@@ -9,6 +9,9 @@ describe('sectionOf', () => {
     ['/settings', 'settings'],
     ['/account', 'account'],
     ['/about', 'about'],
+    ['/en/about', 'about'],
+    ['/ru/about', 'about'],
+    ['/en/', 'combats'],
   ])('maps %s to %s', (pathname, section) => {
     expect(sectionOf(pathname)).toBe(section);
   });

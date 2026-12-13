@@ -63,7 +63,7 @@ test('the landing returns to the browser language after a DM signs out in anothe
   await expect(page.getByRole('heading', { level: 1, name: t('Account:title', DE) })).toBeVisible();
   await page.getByRole('button', { name: t('Account:signOut', DE), exact: true }).click();
 
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/ru\/$/);
   await expect(page.getByRole('heading', { level: 1, name: t('Landing:title') })).toBeVisible();
 });
 

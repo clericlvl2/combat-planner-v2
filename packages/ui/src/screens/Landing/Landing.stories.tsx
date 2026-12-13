@@ -1,6 +1,7 @@
 import preview from '#.storybook/preview';
+import { useLocation } from 'react-router';
 import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
-import { expect, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { layout } from '../../layout.ts';
 import { scenario } from '../../api/scenarios.ts';
 import { storyT } from '../../storybook/storyT.ts';
@@ -12,11 +13,25 @@ const sourceUrl = 'https://github.com/clericlvl2/combat-planner-v2';
 
 const focusableSelector = 'a[href], button, input, select, textarea, [tabindex]';
 
+function LocationProbe() {
+  const { pathname } = useLocation();
+  return <span hidden data-location={pathname} />;
+}
+
+const locationOf = (canvasElement: HTMLElement): string | null | undefined =>
+  canvasElement.querySelector('[data-location]')?.getAttribute('data-location');
+
 const meta = preview.meta({
   title: 'Screens/Landing',
   component: Landing,
   decorators: [withRouter],
   args: { sourceUrl },
+  render: (args) => (
+    <>
+      <Landing {...args} />
+      <LocationProbe />
+    </>
+  ),
   parameters: {
     phoneFrame: true,
     scenario: scenario({ session: null }),
@@ -48,7 +63,10 @@ export const Default = meta.story({
       '/auth/sign-in',
     );
     await expect(canvas.getByText(t('players'))).toBeVisible();
-    await expect(canvas.getByRole('link', { name: t('about') })).toHaveAttribute('href', '/about');
+    await expect(canvas.getByRole('link', { name: t('about') })).toHaveAttribute(
+      'href',
+      `/${storyLocale(globals)}/about`,
+    );
     await expect(canvas.getByRole('link', { name: t('source') })).toHaveAttribute(
       'href',
       sourceUrl,
@@ -59,6 +77,22 @@ export const Default = meta.story({
         name: t('LanguageSheet:current', { name: localeNames[storyLocale(globals)] }),
       }),
     ).toBeVisible();
+  },
+});
+
+export const LanguageChoiceOpensItsPage = meta.story({
+  tags: ['!dev'],
+  play: async ({ canvas, canvasElement, globals }) => {
+    const t = storyT(globals, 'LanguageSheet');
+    const target = storyLocale(globals) === 'en' ? 'de' : 'en';
+    const name = localeNames[storyLocale(globals)];
+    await expect(locationOf(canvasElement)).toBe('/');
+    await userEvent.click(canvas.getByRole('button', { name: t('current', { name }) }));
+    await userEvent.click(await canvas.findByRole('radio', { name: localeNames[target] }));
+    await waitFor(() => expect(locationOf(canvasElement)).toBe(`/${target}/`));
+    await expect(
+      canvas.getByRole('link', { name: storyT({ locale: target }, 'Landing')('about') }),
+    ).toHaveAttribute('href', `/${target}/about`);
   },
 });
 

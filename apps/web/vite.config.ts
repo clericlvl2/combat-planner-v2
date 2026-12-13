@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { isLocale, localeFromRequest } from '@combat-planner/api/client';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
 import type { Plugin } from 'vite-plus';
@@ -25,16 +26,31 @@ const guestBoot = (): Plugin => ({
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
       const url = req.url ?? '';
-      if (req.method !== 'GET' || (url !== '/' && !url.startsWith('/?'))) {
+      const pathname = url.split('?')[0] ?? '';
+      const segment = pathname.split('/')[1] ?? '';
+      const isHome = pathname === '/';
+      const isLocaleHome =
+        isLocale(segment) && (pathname === `/${segment}` || pathname === `/${segment}/`);
+      if (req.method !== 'GET' || !(isHome || isLocaleHome)) {
         next();
         return;
       }
       try {
         res.setHeader('Cache-Control', 'no-store');
-        res.setHeader('Vary', 'Cookie');
+        res.setHeader('Vary', isHome ? 'Cookie, Accept-Language' : 'Cookie');
         if (await signedIn(req.headers.cookie)) {
           res.statusCode = 302;
           res.setHeader('Location', '/combats');
+          res.end();
+          return;
+        }
+        if (isHome) {
+          const locale = localeFromRequest({
+            cookieHeader: req.headers.cookie,
+            acceptLanguage: req.headers['accept-language'],
+          });
+          res.statusCode = 302;
+          res.setHeader('Location', `/${locale}/${new URL(url, 'http://dev').search}`);
           res.end();
           return;
         }
@@ -50,7 +66,10 @@ const guestBoot = (): Plugin => ({
 });
 
 export default defineConfig({
+  fmt: { ignorePatterns: ['**/dist-ssr/**'] },
+  lint: { ignorePatterns: ['**/dist-ssr/**'] },
   plugins: [react(), guestBoot()],
+  build: { manifest: true },
   envDir: '../..',
   define: {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(process.env.VITE_APP_VERSION || 'dev'),

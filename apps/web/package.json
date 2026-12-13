@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "vp build"
+    "build": "vp build && vp build --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs"
   },
   "dependencies": {
     "@combat-planner/api": "workspace:*",

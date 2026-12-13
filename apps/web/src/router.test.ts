@@ -24,7 +24,7 @@ import { NotFoundPage } from './pages/notFound.tsx';
 import { PlayerPage } from './pages/player.tsx';
 import { RouteError } from './routeError.tsx';
 import { AppProviders } from './providers.tsx';
-import { GUEST_BOOT, createRoutes, withViewTransitions } from './router.tsx';
+import { createRoutes, guestBoot, withViewTransitions } from './router.tsx';
 
 const COMBAT_ID = '01JA0000000000000000000001';
 const about = {
@@ -33,6 +33,7 @@ const about = {
 };
 
 const reportError = (): void => undefined;
+const guestLocale = () => 'en' as const;
 
 type MemoryRouter = ReturnType<typeof createMemoryRouter>;
 
@@ -63,6 +64,7 @@ async function open(
       about,
       language: Promise.resolve(createI18n('en')),
       reportError,
+      guestLocale,
     },
     () => router,
   );
@@ -126,16 +128,29 @@ describe('router', () => {
     expect(router.state.matches[1]?.route.element).toMatchObject({ type: DmPages });
   });
 
-  it('renders the landing on / without a session', async () => {
+  it('sends / without a session to the landing of the tab locale', async () => {
     const router = await open('/', false);
-    expect(router.state.location.pathname).toBe('/');
-    expect(routeIds(router)).toEqual(['root', 'home']);
+    expect(router.state.location.pathname).toBe('/en/');
+    expect(routeIds(router)).toEqual(['root', 'locale-en', 'home-en']);
     expect(leafElement(router).type).toBe(Landing);
     expect(leafElement(router).props).toEqual({ sourceUrl: about.sourceUrl });
     const html = render(router);
     expect(html).toContain('A combat tracker for 13th Age');
     expect(html).toContain('href="/auth/sign-up"');
     expect(html).toContain('href="/auth/sign-in"');
+    expect(html).toContain('href="/en/about"');
+  });
+
+  it('renders the landing of each locale route with its handle', async () => {
+    const router = await open('/de/', false);
+    expect(router.state.location.pathname).toBe('/de/');
+    expect(routeIds(router)).toEqual(['root', 'locale-de', 'home-de']);
+    expect(router.state.matches[1]?.route.handle).toEqual({ locale: 'de' });
+  });
+
+  it('sends a signed-in user from a landing to /combats', async () => {
+    const router = await open('/de/', true);
+    expect(router.state.location.pathname).toBe('/combats');
   });
 
   it('renders the landing at once when the page boots as a guest', async () => {
@@ -147,21 +162,23 @@ describe('router', () => {
         about,
         language: Promise.resolve(createI18n('en')),
         reportError,
+        guestLocale,
         guestAtBoot: true,
       },
       () => router,
     );
     const router: MemoryRouter = createMemoryRouter(routes, {
-      initialEntries: ['/'],
-      hydrationData: GUEST_BOOT,
+      initialEntries: ['/en/'],
+      hydrationData: guestBoot('en'),
     });
     routers.push(router);
     expect(router.state.initialized).toBe(true);
-    expect(routeIds(router)).toEqual(['root', 'home']);
+    expect(routeIds(router)).toEqual(['root', 'locale-en', 'home-en']);
     expect(leafElement(router).type).toBe(Landing);
     expect(render(router)).toContain('A combat tracker for 13th Age');
     expect(api.calls.map(({ method }) => method)).not.toContain('auth.session');
     await router.navigate('/about');
+    expect(router.state.location.pathname).toBe('/en/about');
     await router.navigate('/');
     expect(router.state.location.pathname).toBe('/combats');
     expect(leafElement(router).type).toBe(CombatList);
@@ -175,13 +192,14 @@ describe('router', () => {
         about,
         language: Promise.resolve(createI18n('en')),
         reportError,
+        guestLocale,
         guestAtBoot: true,
       },
       () => router,
     );
     const router: MemoryRouter = createMemoryRouter(routes, {
-      initialEntries: ['/'],
-      hydrationData: GUEST_BOOT,
+      initialEntries: ['/en/'],
+      hydrationData: guestBoot('en'),
     });
     routers.push(router);
     const signInRoute = () =>
@@ -194,12 +212,21 @@ describe('router', () => {
   });
 
   it.each([true, false])('renders About with the build values, signed in: %s', async (signedIn) => {
-    const router = await open('/about', signedIn);
-    expect(router.state.location.pathname).toBe('/about');
-    expect(routeIds(router)).toEqual(['root', 'about']);
+    const router = await open('/en/about', signedIn);
+    expect(router.state.location.pathname).toBe('/en/about');
+    expect(routeIds(router)).toEqual(['root', 'locale-en', 'about-en']);
     expect(leafElement(router).type).toBe(AboutPage);
     expect(leafElement(router).props).toEqual(about);
   });
+
+  it.each([true, false])(
+    'sends /about to About of the tab locale, signed in: %s',
+    async (signedIn) => {
+      const router = await open('/about', signedIn);
+      expect(router.state.location.pathname).toBe('/en/about');
+      expect(leafElement(router).type).toBe(AboutPage);
+    },
+  );
 
   it('passes the route param to the combat screen as combatId', async () => {
     const router = await open(`/combats/${COMBAT_ID}`, true);
@@ -255,15 +282,19 @@ describe('router', () => {
     expect(router.state.loaderData.play).toMatchObject({ token: null });
   });
 
-  it.each(['/missing', '/auth', '/auth/callback/github', `/combats/${COMBAT_ID}/play/extra`])(
-    'renders NotFound for %s',
-    async (path) => {
-      const router = await open(path, false);
-      expect(router.state.location.pathname).toBe(path);
-      expect(routeIds(router)).toEqual(['root', 'not-found']);
-      expect(leafElement(router).type).toBe(NotFoundPage);
-    },
-  );
+  it.each([
+    '/missing',
+    '/auth',
+    '/auth/callback/github',
+    `/combats/${COMBAT_ID}/play/extra`,
+    '/xx/about',
+    '/en/missing',
+  ])('renders NotFound for %s', async (path) => {
+    const router = await open(path, false);
+    expect(router.state.location.pathname).toBe(path);
+    expect(routeIds(router)).toEqual(['root', 'not-found']);
+    expect(leafElement(router).type).toBe(NotFoundPage);
+  });
 
   it('renders NotFound with Go home as its only button', async () => {
     const html = render(await open('/missing', false));

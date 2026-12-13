@@ -27,7 +27,8 @@ from the repository root.
   `E2E_PORT`, default 3000. `e2e/sharing.spec.ts` runs against a second server on `E2E_PORT + 1`
   with `COMBAT_PLANNER_TEST_TIMERS=1` (shortened sharing timeouts). `e2e/layout.spec.ts` runs at
   440×956.
-- `pnpm build`: the web bundle into `apps/web/dist`.
+- `pnpm build`: the web bundle into `apps/web/dist`, with the pre-rendered landing and About pages
+  of every locale in `dist/prerendered`.
 - `pnpm storybook` (port 6006), `pnpm storybook:build`.
 - `node scripts/test/run.mjs`: proves `check-stories` and `check-i18n` fail on their fixtures in
   `scripts/test/`.
@@ -87,17 +88,32 @@ from the repository root.
   follower; `withViewTransitions` makes every navigation a view transition), `providers.tsx`,
   `routeError.tsx`, `errorReports.ts` (uncaught errors and rejections to `POST /api/errors`, each
   message once, at most 5 per page load, never an `ApiError`).
-  - Every route but `root` (with `RouteError`) and `home` (`Landing`) loads its screen on demand:
-    `lazy: { element }` imports a module of `pages/` (`dm.tsx` for `dm`, `combats`, `library`,
-    `settings`, `account`; `combat.tsx`, `about.tsx`, `player.tsx`, `auth.ts` for `sign-in` and
-    `sign-up`, `notFound.tsx`), loaders stay eager. `root` and `home` stay eager because a lazy
-    route in the initial match leaves the router uninitialized, which defeats `GUEST_BOOT`. A
+  - Every route but `root` (with `RouteError`) and `home-<lang>` (`Landing`) loads its screen on
+    demand: `lazy: { element }` imports a module of `pages/` (`dm.tsx` for `dm`, `combats`,
+    `library`, `settings`, `account`; `combat.tsx`, `about.tsx`, `player.tsx`, `auth.ts` for
+    `sign-in` and `sign-up`, `notFound.tsx`), loaders stay eager. `root` and `home-<lang>` stay
+    eager because a lazy route in the initial match leaves the router uninitialized, which defeats
+    `guestBoot(locale)`. A
     route module imports screens from the `@combat-planner/ui` barrel; `main.tsx` and `router.tsx`
     import only what the first frame needs. `DmPages` prefetches `pages/combat.tsx` once mounted.
+  - Locale routes: `router.tsx` builds one layout route per locale (`locale-<lang>`, `handle: {
+    locale }`) with the children `home-<lang>` (`Landing`) and `about-<lang>`; `/` and `/about` are
+    loader-only redirects to the tab guest locale (`/about` to the DM's language when signed in).
+    `routeLocale.ts` sets i18n from `handle.locale` on public pages (the URL wins over the stored
+    choice and the DM's language) and remembers it as the tab guest locale, kept in memory in
+    `main.tsx`; a language chosen in any language sheet also becomes the tab guest locale. A
+    choice goes to `localStorage` and cookie `cp_locale` (`localeCookie.ts`); on the landing it
+    also opens `/<lang>/`.
   - `main.tsx` passes `guestAtBoot` when `<html>` carries `data-boot="guest"`; `router.tsx` then
-    hydrates the `home` route with `GUEST_BOOT`, so the landing renders on the first frame. In
-    `pnpm dev` the `guestBoot` plugin in `apps/web/vite.config.ts` answers `GET /` like
-    `apps/server/src/landing.ts`.
+    hydrates `home-<locale>` with `guestBoot(locale)`, so the landing renders on the first frame.
+    On a pre-rendered About document (`<html data-prerendered="about">`) it renders only once the
+    router is initialized, so the lazy route does not blank the page. In `pnpm dev` the `guestBoot`
+    plugin in `apps/web/vite.config.ts` dispatches `GET /` like `apps/server/src/publicPages.ts`.
+  - `prerender.tsx` renders a locale's landing or About to a string and its head (title,
+    description, canonical, hreflang, Open Graph, JSON-LD) with the `%SITE_ORIGIN%` placeholder;
+    `scripts/prerender.mjs`, run by `pnpm build` after the SSR build into `dist-ssr`, writes
+    `dist/prerendered/<lang>/index.html` and `about/index.html` from `dist/index.html` and
+    `dist/.vite/manifest.json`. `scripts/og-images.mjs` renders `public/og/<lang>.png` by hand.
   - `root.css` makes `#root` the phone column: at most 440×956, the size container `screen` and,
     like `.phone` in Storybook, the containing block of the fixed overlays; screen roots stay
     direct children of `#root`. A window wider than 440 shows the column as a phone frame
@@ -113,9 +129,19 @@ from the repository root.
 - `apps/server`: Node entry. It loads `.env`, creates or reads `secrets.json` next to the
   database, serves the API under `/api` and the built web app. It runs TypeScript through Node type
   stripping, with no build step.
-  - `landing.ts`: `GET /` answers a signed-in session with 302 to `/combats` and a guest with
-    `index.html` marked `data-boot="guest"`, both with `Cache-Control: no-store` and
-    `Vary: Cookie`.
+  - `publicPages.ts`: `GET /` answers 302 by the same order for people and crawlers: a session to
+    `/combats`, cookie `cp_locale`, the first supported `Accept-Language` entry by q-value, `/ru/`
+    without a header, `/en/` for an unsupported one (`localeFromRequest` in
+    `packages/api/src/locale.ts`); `GET /about` dispatches the same way to `/<lang>/about`. Both
+    answer `Cache-Control: no-store` and `Vary: Cookie, Accept-Language`. `/<lang>/` serves
+    `prerendered/<lang>/index.html` marked `data-boot="guest"` (a session gets 302 `/combats`),
+    `/<lang>/about` serves `prerendered/<lang>/about/index.html`; `/<lang>` and `/<lang>/about/`
+    answer 301 with the query kept. Without a pre-rendered file both fall back to the shell. The
+    `%SITE_ORIGIN%` placeholder in pre-rendered pages and the shell is replaced with the origin of
+    `BETTER_AUTH_URL`, else of the request. `robots.txt` and `sitemap.xml` (twelve public URLs) are
+    routes of the same origin. `/prerendered/*`, `/.vite/*` and `/index.html` answer 404;
+    `/assets/*` answers `Cache-Control: public, max-age=31536000, immutable`. The shell is served for the client
+    routes (200) and for any other path (404), both with `X-Robots-Tag: noindex`.
   - `sweeper.ts` runs every minute (`timers.ts`): marks a player link orphaned while its owner
     has no live session and turns it off after `LIMITS.orphanedLinkMinutes`; drops players
     watching without a hero past `LIMITS.watchingMinutes` and player streams without an action

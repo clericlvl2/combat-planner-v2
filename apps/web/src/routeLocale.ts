@@ -1,11 +1,12 @@
+import { isLocale } from '@combat-planner/api/client';
 import type { Locale } from '@combat-planner/ui';
 import { useEffect, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-export const OWN_LOCALE_ROUTES: readonly string[] = ['dm', 'play', 'about'];
+export const OWN_LOCALE_ROUTES: readonly string[] = ['dm', 'play'];
 
 export interface LocaleRouterState {
-  matches: readonly { route: { id: string } }[];
+  matches: readonly { route: { id: string; handle?: unknown } }[];
   errors: unknown;
   navigation: { state: string };
 }
@@ -20,6 +21,15 @@ export interface LanguageSwitch {
   changeLanguage(language: string): Promise<unknown>;
 }
 
+function urlLocaleOf({ matches }: LocaleRouterState): Locale | null {
+  for (const { route } of matches) {
+    const { handle } = route;
+    if (typeof handle !== 'object' || handle === null || !('locale' in handle)) continue;
+    if (isLocale(handle.locale)) return handle.locale;
+  }
+  return null;
+}
+
 const usesBrowserLocale = ({ matches, errors }: LocaleRouterState): boolean =>
   errors !== null || !matches.some(({ route }) => OWN_LOCALE_ROUTES.includes(route.id));
 
@@ -30,9 +40,17 @@ export function watchRouteLocale(
   router: LocaleRouter,
   i18n: LanguageSwitch,
   locale: () => Locale,
+  remember: (locale: Locale) => void = () => undefined,
 ): () => void {
   const apply = (state: LocaleRouterState) => {
-    if (state.navigation.state !== 'idle' || !usesBrowserLocale(state)) return;
+    if (state.navigation.state !== 'idle') return;
+    const fromUrl = state.errors === null ? urlLocaleOf(state) : null;
+    if (fromUrl) {
+      remember(fromUrl);
+      if (i18n.language !== fromUrl) void i18n.changeLanguage(fromUrl);
+      return;
+    }
+    if (!usesBrowserLocale(state)) return;
     const guest = locale();
     if (i18n.language !== guest) void i18n.changeLanguage(guest);
   };
@@ -43,11 +61,15 @@ export function watchRouteLocale(
 export interface RouteLocaleProps {
   router: LocaleRouter;
   locale: () => Locale;
+  remember?: (locale: Locale) => void;
 }
 
-export function RouteLocale({ router, locale }: RouteLocaleProps) {
+export function RouteLocale({ router, locale, remember }: RouteLocaleProps) {
   const { i18n } = useTranslation();
-  useEffect(() => watchRouteLocale(router, i18n, locale), [router, i18n, locale]);
+  useEffect(
+    () => watchRouteLocale(router, i18n, locale, remember),
+    [router, i18n, locale, remember],
+  );
   return null;
 }
 
