@@ -9,14 +9,14 @@ import '@fontsource/noto-sans-jp/400.css';
 import '@fontsource/noto-sans-jp/500.css';
 import '@fontsource/noto-sans-jp/700.css';
 import './root.css';
-import { isLocale } from '@combat-planner/api/client';
+import { browserLocale, isLocale } from '@combat-planner/api/client';
 import type { Locale } from '@combat-planner/api/client';
 import { createHonoApiClient } from '@combat-planner/api/hono-client';
 import {
   DesktopAside,
   createQueryClient,
-  guestLocale,
   resetToursFromUrl,
+  storeLocale,
   storedLocale,
 } from '@combat-planner/ui';
 import { StrictMode } from 'react';
@@ -26,12 +26,18 @@ import { RouterProvider } from 'react-router';
 import { aboutLinks } from './about.ts';
 import { createErrorReporter } from './errorReports.ts';
 import { FollowHead } from './head.ts';
-import { hasLocaleCookie, localeCookieStorage, writeLocaleCookie } from './localeCookie.ts';
+import {
+  hasLocaleCookie,
+  localeCookieStorage,
+  readLocaleCookie,
+  writeLocaleCookie,
+} from './localeCookie.ts';
 import { browserStorage, playerKeysOf } from './playerId.ts';
 import { AppProviders } from './providers.tsx';
 import { BindLanguage, RouteLocale, languageBridge } from './routeLocale.ts';
 import { createAppRouter } from './router.tsx';
 import { reloadOnStaleChunk } from './staleChunks.ts';
+import { createTabLocale, watchSession } from './tabLocale.ts';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Element #root is missing');
@@ -39,22 +45,18 @@ const asideElement = document.getElementById('aside');
 
 resetToursFromUrl(browserStorage, window.location, window.history);
 
+const deviceLocale = (): Locale | null =>
+  storedLocale(browserStorage) ?? readLocaleCookie(document);
+const cookieLocale = readLocaleCookie(document);
+if (storedLocale(browserStorage) === null && cookieLocale)
+  storeLocale(browserStorage, cookieLocale);
+const fallbackLocale = (): Locale => deviceLocale() ?? browserLocale(navigator.languages);
 const urlSegment = window.location.pathname.split('/')[1];
-const initialLocale: Locale = isLocale(urlSegment)
-  ? urlSegment
-  : guestLocale(browserStorage, navigator.languages);
-let tabLocale = initialLocale;
-const currentLocale = () => tabLocale;
-const rememberLocale = (next: Locale) => {
-  if (queryClient.getQueryData(['session'])) return;
-  tabLocale = next;
-};
-const localeStorage = localeCookieStorage(
-  browserStorage,
-  document,
-  window.location,
-  rememberLocale,
-);
+const initialLocale: Locale = isLocale(urlSegment) ? urlSegment : fallbackLocale();
+const hasSession = () => Boolean(queryClient.getQueryData(['session']));
+const tab = createTabLocale({ initial: initialLocale, fallback: fallbackLocale, hasSession });
+const currentLocale = tab.current;
+const localeStorage = localeCookieStorage(browserStorage, document, window.location, tab.choose);
 const chosenLocale = storedLocale(browserStorage);
 if (chosenLocale && !hasLocaleCookie(document))
   writeLocaleCookie(document, window.location, chosenLocale);
@@ -70,6 +72,10 @@ reloadOnStaleChunk(window, {
   reload: () => window.location.reload(),
 });
 const queryClient = createQueryClient();
+watchSession(queryClient.getQueryCache(), () => queryClient.getQueryData(['session']), {
+  onStart: tab.sessionStarted,
+  onEnd: tab.sessionEnded,
+});
 const { language, bind } = languageBridge();
 const router = createAppRouter({
   api,
@@ -91,7 +97,12 @@ const app = (
       tourStorage={browserStorage}
     >
       <BindLanguage bind={bind} />
-      <RouteLocale router={router} locale={currentLocale} remember={rememberLocale} />
+      <RouteLocale
+        router={router}
+        locale={currentLocale}
+        remember={tab.remember}
+        hasSession={hasSession}
+      />
       <FollowHead router={router} />
       <RouterProvider router={router} />
       {asideElement && createPortal(<DesktopAside />, asideElement)}

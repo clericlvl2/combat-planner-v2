@@ -23,7 +23,7 @@ export function SignUp({ onRedirect = assignLocation }: SignUpProps) {
   const { t } = useTranslation('SignUp');
   const navigate = useNavigate();
   const { signUp } = useAccount();
-  const { locale } = useLocaleChoice();
+  const { locale, choose } = useLocaleChoice();
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -63,7 +63,10 @@ export function SignUp({ onRedirect = assignLocation }: SignUpProps) {
     if (!ready) return;
     setSending(true);
     signUp({ displayName: name, email: address, password, language: locale })
-      .then(() => navigate('/combats'))
+      .then(() => {
+        choose(locale);
+        return navigate('/combats');
+      })
       .catch((error: unknown) => {
         setSending(false);
         if (hasCode(error, 'emailTaken')) setTakenEmail(address);
@@ -127,7 +130,7 @@ export function SignUp({ onRedirect = assignLocation }: SignUpProps) {
       >
         {t('submit')}
       </Button>
-      <SocialButtons onRedirect={onRedirect} />
+      <SocialButtons onRedirect={onRedirect} onStart={() => choose(locale)} />
     </AuthScreen>
   );
 }

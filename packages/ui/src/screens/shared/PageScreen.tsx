@@ -14,6 +14,7 @@ export interface PageScreenProps {
   section: DrawerSection;
   openToGuests?: boolean;
   signedOutPath?: string;
+  overlays?: ReactNode;
   children: ReactNode;
 }
 
@@ -22,6 +23,7 @@ export function PageScreen({
   section,
   openToGuests = false,
   signedOutPath = '/auth/sign-in',
+  overlays,
   children,
 }: PageScreenProps) {
   const navigate = useNavigate();
@@ -44,6 +46,7 @@ export function PageScreen({
       <ScrollList className={classes.content} contentClassName={classes.inner}>
         {children}
       </ScrollList>
+      {overlays}
       <ScreenToast />
       {guest ? null : (
         <Drawer

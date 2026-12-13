@@ -72,6 +72,7 @@ export const Default = meta.story({
       sourceUrl,
     );
     await expect(canvas.getByText(t('About:legal'))).toBeVisible();
+    await expect(canvas.getByText(t('About:legal'))).toHaveAttribute('lang', 'en');
     await expect(
       canvas.getByRole('button', {
         name: t('LanguageSheet:current', { name: localeNames[storyLocale(globals)] }),

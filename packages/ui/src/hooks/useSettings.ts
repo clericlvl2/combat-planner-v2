@@ -3,7 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApi } from '../api/ApiProvider.tsx';
-import { locales } from '../provider.tsx';
+import { locales, useLocaleStorage } from '../provider.tsx';
+import { storeLocale } from '../localeChoice.ts';
 import { queryKeys } from './queryKeys.ts';
 import { getSettings, settingsActions } from './settings.ts';
 import type { SettingsActions } from './settings.ts';
@@ -20,6 +21,7 @@ export function useSettings(): SettingsState {
   const queryClient = useQueryClient();
   const { show, t } = useToasts();
   const { i18n } = useTranslation();
+  const storage = useLocaleStorage();
   const query = useQuery({ queryKey: queryKeys.settings, queryFn: () => getSettings(api) });
   const actions = useMemo(
     () =>
@@ -31,9 +33,10 @@ export function useSettings(): SettingsState {
           apply: (locale) => {
             void i18n.changeLanguage(locale);
           },
+          store: (locale) => storeLocale(storage, locale),
         },
       ),
-    [api, queryClient, show, t, i18n],
+    [api, queryClient, show, t, i18n, storage],
   );
   return { settings: query.data, status: query.status, error: query.error, ...actions };
 }

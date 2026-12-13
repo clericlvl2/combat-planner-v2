@@ -13,12 +13,15 @@ export interface LocationLike {
   protocol: string;
 }
 
-export function hasLocaleCookie(jar: CookieJar): boolean {
-  return jar.cookie.split(';').some((part) => {
+export function readLocaleCookie(jar: CookieJar): Locale | null {
+  for (const part of jar.cookie.split(';')) {
     const [name, value] = part.split('=').map((piece) => piece.trim());
-    return name === LOCALE_COOKIE && isLocale(value);
-  });
+    if (name === LOCALE_COOKIE && isLocale(value)) return value;
+  }
+  return null;
 }
+
+export const hasLocaleCookie = (jar: CookieJar): boolean => readLocaleCookie(jar) !== null;
 
 export function writeLocaleCookie(jar: CookieJar, location: LocationLike, locale: Locale): void {
   const secure = location.protocol === 'https:' ? '; Secure' : '';

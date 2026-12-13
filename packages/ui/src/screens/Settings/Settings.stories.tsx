@@ -1,7 +1,12 @@
 import preview from '#.storybook/preview';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { scenario } from '../../api/scenarios.ts';
+import { useLocaleChoice } from '../../hooks/useLocaleChoice.ts';
 import { fakeApiOf } from '../../storybook/withApi.tsx';
 import { Settings } from './Settings.tsx';
 import { storyT } from '../../storybook/storyT.ts';
@@ -13,6 +18,22 @@ const session = {
   displayName: 'Ferry DM',
   language: 'en' as const,
 };
+
+function StoredLocaleProbe() {
+  const { chosen } = useLocaleChoice();
+  const queryClient = useQueryClient();
+  const [, refresh] = useState(0);
+  useTranslation();
+  useLocation();
+  useEffect(
+    () => queryClient.getQueryCache().subscribe(() => refresh((count) => count + 1)),
+    [queryClient],
+  );
+  return <span hidden data-stored-locale={chosen() ?? ''} />;
+}
+
+const storedLocaleOf = (canvasElement: HTMLElement): string | null | undefined =>
+  canvasElement.querySelector('[data-stored-locale]')?.getAttribute('data-stored-locale');
 
 const englishScenario = scenario({ session });
 
@@ -68,9 +89,15 @@ export const SavingFailed = meta.story({
 
 export const SwitchesLanguage = meta.story({
   tags: ['!dev'],
+  render: (args) => (
+    <>
+      <Settings {...args} />
+      <StoredLocaleProbe />
+    </>
+  ),
   globals: { locale: 'ru' },
   parameters: { scenario: scenario({ session, settings: { language: 'ru' } }) },
-  play: async ({ canvas, globals, loaded }) => {
+  play: async ({ canvas, canvasElement, globals, loaded }) => {
     const english = storyT({ ...globals, locale: 'en' }, 'Settings');
     await waitFor(() =>
       expect(fakeApiOf(loaded).calls.map((call) => call.method)).toContain('settings.get'),
@@ -84,5 +111,6 @@ export const SwitchesLanguage = meta.story({
     await expect(canvas.getByText(english('languageNote'))).toBeVisible();
     const updates = fakeApiOf(loaded).calls.filter((call) => call.method === 'settings.update');
     await expect(updates.map((call) => call.args)).toEqual([[{ language: 'en' }]]);
+    await waitFor(() => expect(storedLocaleOf(canvasElement)).toBe('en'));
   },
 });

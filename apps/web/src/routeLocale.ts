@@ -41,6 +41,7 @@ export function watchRouteLocale(
   i18n: LanguageSwitch,
   locale: () => Locale,
   remember: (locale: Locale) => void = () => undefined,
+  hasSession: () => boolean = () => false,
 ): () => void {
   const apply = (state: LocaleRouterState) => {
     if (state.navigation.state !== 'idle') return;
@@ -50,7 +51,7 @@ export function watchRouteLocale(
       if (i18n.language !== fromUrl) void i18n.changeLanguage(fromUrl);
       return;
     }
-    if (!usesBrowserLocale(state)) return;
+    if (!usesBrowserLocale(state) || hasSession()) return;
     const guest = locale();
     if (i18n.language !== guest) void i18n.changeLanguage(guest);
   };
@@ -62,13 +63,14 @@ export interface RouteLocaleProps {
   router: LocaleRouter;
   locale: () => Locale;
   remember?: (locale: Locale) => void;
+  hasSession?: () => boolean;
 }
 
-export function RouteLocale({ router, locale, remember }: RouteLocaleProps) {
+export function RouteLocale({ router, locale, remember, hasSession }: RouteLocaleProps) {
   const { i18n } = useTranslation();
   useEffect(
-    () => watchRouteLocale(router, i18n, locale, remember),
-    [router, i18n, locale, remember],
+    () => watchRouteLocale(router, i18n, locale, remember, hasSession),
+    [router, i18n, locale, remember, hasSession],
   );
   return null;
 }

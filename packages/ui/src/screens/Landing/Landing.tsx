@@ -94,7 +94,9 @@ export function Landing({ sourceUrl }: LandingProps) {
             {t('Landing:source')}
           </a>
         </div>
-        <p className={classes.legal}>{t('About:legal')}</p>
+        <p className={classes.legal} lang="en">
+          {t('About:legal')}
+        </p>
       </footer>
       <div className={classes.overlays}>
         <LanguageSheet

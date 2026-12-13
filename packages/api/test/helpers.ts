@@ -141,7 +141,9 @@ export const createBrowser = (app: { request: AppType['request'] }): Browser => 
     request: async (route, init = {}) => {
       const headers = new Headers(init.headers);
       if (cookies.size > 0) {
-        headers.set('cookie', [...cookies].map(([name, value]) => `${name}=${value}`).join('; '));
+        const jar = [...cookies].map(([name, value]) => `${name}=${value}`).join('; ');
+        const own = headers.get('cookie');
+        headers.set('cookie', own ? `${own}; ${jar}` : jar);
       }
       const response = await app.request(route, { ...init, headers });
       for (const cookie of response.headers.getSetCookie()) {

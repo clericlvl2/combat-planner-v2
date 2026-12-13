@@ -37,6 +37,8 @@ test('a guest who switches to English on sign-in signs up with language en', asy
   await page.getByLabel(t('SignUp:password', EN)).fill(PASSWORD);
   await page.getByRole('button', { name: t('SignUp:submit', EN) }).click();
   await expect(page).toHaveURL(/\/combats$/);
+  const cookies = await page.context().cookies();
+  expect(cookies.find(({ name }) => name === 'cp_locale')?.value).toBe('en');
 
   const session = await page.request.get('/api/auth/get-session');
   expect(await session.json()).toMatchObject({ user: { language: 'en' } });
@@ -128,4 +130,81 @@ test('a deleted account lands on sign-in with the toast and its credentials stop
   await signIn(page, email, password);
   await expect(page.getByText(t('SignIn:wrongCredentials'))).toBeVisible();
   await expect(page).toHaveURL(/\/auth\/sign-in$/);
+});
+
+test('the device language set in Settings is the one after sign-out and on /', async ({ page }) => {
+  const JA = { lng: 'ja' } as const;
+  await page.context().setExtraHTTPHeaders({ 'x-forwarded-for': uniqueClientIp() });
+  await page.goto('/ja/');
+  await page.getByRole('link', { name: t('Landing:signUp', JA) }).click();
+  await expect(page).toHaveURL(/\/auth\/sign-up$/);
+  await page.getByLabel(t('SignUp:displayName', JA)).fill('Dana');
+  await page.getByLabel(t('SignUp:email', JA)).fill(uniqueEmail());
+  await page.getByLabel(t('SignUp:password', JA)).fill(PASSWORD);
+  await page.getByRole('button', { name: t('SignUp:submit', JA) }).click();
+  await expect(page).toHaveURL(/\/combats$/);
+
+  await page.goto('/settings');
+  const saved = patchResponse(page, '/api/settings');
+  await page
+    .getByRole('radiogroup', { name: t('Settings:language', JA) })
+    .getByRole('radio', { name: 'English' })
+    .click();
+  await saved;
+  await expect(
+    page.getByRole('heading', { level: 1, name: t('Settings:title', EN) }),
+  ).toBeVisible();
+
+  await page.goto('/account');
+  await page.getByRole('button', { name: t('Account:signOut', EN), exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/$/);
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/en\/$/);
+});
+
+test('signing in to an account in another language leaves the device language', async ({
+  page,
+  browser,
+}) => {
+  const { email, password } = await signUp(page);
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 568 },
+    locale: 'de-DE',
+    extraHTTPHeaders: { 'x-forwarded-for': uniqueClientIp() },
+  });
+  try {
+    const other = await context.newPage();
+    await other.goto('/auth/sign-in');
+    await other.getByLabel(t('SignIn:email', DE)).fill(email);
+    await other.getByLabel(t('SignIn:password', DE)).fill(password);
+    await other.getByRole('button', { name: t('SignIn:submit', DE), exact: true }).click();
+    await expect(other).toHaveURL(/\/combats$/);
+    await expect(
+      other.getByRole('heading', { level: 1, name: t('CombatList:title') }),
+    ).toBeVisible();
+
+    await other.goto('/account');
+    await other.getByRole('button', { name: t('Account:signOut'), exact: true }).click();
+    await expect(other).toHaveURL(/\/de\/$/);
+  } finally {
+    await context.close();
+  }
+});
+
+test('a DM tab that signs out follows the language saved in another tab', async ({ page }) => {
+  await signUp(page);
+  const other = await page.context().newPage();
+  await other.goto('/account');
+  await expect(other.getByRole('heading', { level: 1, name: t('Account:title') })).toBeVisible();
+
+  await page.goto('/settings');
+  const saved = patchResponse(page, '/api/settings');
+  await page
+    .getByRole('radiogroup', { name: t('Settings:language') })
+    .getByRole('radio', { name: 'Deutsch' })
+    .click();
+  await saved;
+
+  await other.getByRole('button', { name: t('Account:signOut'), exact: true }).click();
+  await expect(other).toHaveURL(/\/de\/$/);
 });

@@ -1,13 +1,15 @@
 import preview from '#.storybook/preview';
 import { ApiError } from '@combat-planner/api/client';
 import type { QueryClient } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { scenario } from '../../api/scenarios.ts';
 import type { FakeAccount } from '../../api/scenarios.ts';
+import { useLocaleChoice } from '../../hooks/useLocaleChoice.ts';
 import { queryKeys } from '../../hooks/queryKeys.ts';
 import { useToasts } from '../../hooks/useToasts.ts';
 import { fakeApiOf } from '../../storybook/withApi.tsx';
@@ -36,6 +38,21 @@ function LocationProbe() {
   const { pathname } = useLocation();
   return <span hidden data-location={pathname} />;
 }
+
+function StoredLocaleProbe() {
+  const { chosen } = useLocaleChoice();
+  const [, refresh] = useState(0);
+  useTranslation();
+  useLocation();
+  useEffect(() => {
+    const timer = setInterval(() => refresh((count) => count + 1), 50);
+    return () => clearInterval(timer);
+  }, []);
+  return <span hidden data-stored-locale={chosen() ?? ''} />;
+}
+
+const storedLocaleOf = (canvasElement: HTMLElement): string | null | undefined =>
+  canvasElement.querySelector('[data-stored-locale]')?.getAttribute('data-stored-locale');
 
 function SeedDeletedToast({ children }: { children: ReactNode }) {
   const { show, t } = useToasts();
@@ -308,5 +325,23 @@ export const SocialSignInWaits = meta.story({
     await userEvent.click(google);
     await waitFor(() => expect(google).toHaveAttribute('aria-busy', 'true'));
     await expect(canvas.getByRole('button', { name: t('github') })).toBeDisabled();
+  },
+});
+
+export const SocialButtonLeavesDeviceLanguage = meta.story({
+  tags: ['!dev'],
+  parameters: { scenario: withSocial },
+  render: (args) => (
+    <>
+      <SignIn {...args} />
+      <StoredLocaleProbe />
+    </>
+  ),
+  play: async ({ args, canvas, canvasElement, globals }) => {
+    const t = storyT(globals, 'SignIn');
+    await userEvent.click(await canvas.findByRole('button', { name: t('github') }));
+    await waitFor(() => expect(args.onRedirect).toHaveBeenCalledOnce());
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    await expect(storedLocaleOf(canvasElement)).toBe('');
   },
 });

@@ -43,7 +43,9 @@ from the repository root.
   their sweep timeouts), `combatFile.ts` (`toCombatFile` exports the combat as `restartedCombat`
   leaves it; `fromCombatFile` imports it under new ids). No I/O.
 - `packages/api`: the Hono app and its client.
-  - `app.ts` mounts sub-apps: `auth` (Better Auth, email plus optional Google/GitHub),
+  - `app.ts` mounts sub-apps: `auth` (Better Auth, email plus optional Google/GitHub; a new
+    account's language is the sign-up form language for email, and for a social sign-up cookie
+    `cp_locale`, else `Accept-Language` by q-value, else `ru`),
     `auth-providers` (the configured social sign-ins), `combats` behind `requireUser` (CRUD,
     `actions` dispatch, `events` SSE, and `link`: `/combats/:id/link`, `/link/reissue`,
     `/link/stop` for signed player links), `play` (player view and hero claims), `presets`,
@@ -99,11 +101,26 @@ from the repository root.
   - Locale routes: `router.tsx` builds one layout route per locale (`locale-<lang>`, `handle: {
     locale }`) with the children `home-<lang>` (`Landing`) and `about-<lang>`; `/` and `/about` are
     loader-only redirects to the tab guest locale (`/about` to the DM's language when signed in).
-    `routeLocale.ts` sets i18n from `handle.locale` on public pages (the URL wins over the stored
-    choice and the DM's language) and remembers it as the tab guest locale, kept in memory in
-    `main.tsx`; a language chosen in any language sheet also becomes the tab guest locale. A
-    choice goes to `localStorage` and cookie `cp_locale` (`localeCookie.ts`); on the landing it
-    also opens `/<lang>/`.
+    `routeLocale.ts` sets i18n from `handle.locale` on public pages (the URL wins over the device
+    language and the account language). A page without a URL language (sign-in, sign-up, 404,
+    error, expired link) shows the tab language to a guest; while a session is cached, 404 and the
+    error page keep the current language, and a fresh load of a 404 by a signed-in DM shows the
+    account language (the `notFound` loader reads the cached session and applies its language). The
+    device language is `localStorage` `combat-planner.locale` and cookie `cp_locale` (one value;
+    where only one holds a locale, that one counts); only an action on this device writes it: a
+    language sheet choice, a successful Settings language save, a successful email sign-up and a
+    social button on the sign-up screen (`localeCookie.ts`). Signing in and a failed Settings save
+    do not write it. `tabLocale.ts` keeps the tab language in memory: at start the URL language,
+    else the device language, else the browser language; a guest's follows viewed public pages and
+    explicit choices; when a session appears or ends it resets to the device language, else the
+    browser language, and while the session lasts only an explicit choice changes it. A viewed URL
+    language is not persisted. After sign-out, an expired session or account deletion the person
+    sees the device language, else the browser language, also after a reload of `/`. A DM page
+    shows the account language and follows a changed `session.language` on a session refetch
+    without a reload, waiting while a Settings language save is in flight (it runs as a TanStack
+    mutation under key `settings`). On the landing a choice also opens `/<lang>/`, on a guest
+    About `/<lang>/about`. The Fire Opal Media notice (`About:legal`) stays English (`lang="en"`).
+    Other open guest tabs follow only after a reload.
   - `main.tsx` passes `guestAtBoot` when `<html>` carries `data-boot="guest"`; `router.tsx` then
     hydrates `home-<locale>` with `guestBoot(locale)`, so the landing renders on the first frame.
     On a pre-rendered About document (`<html data-prerendered="about">`) it renders only once the
