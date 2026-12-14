@@ -7,7 +7,7 @@ import type {
 } from '@combat-planner/domain';
 import { followClaims } from '@combat-planner/domain';
 import type { Combat } from '@combat-planner/domain';
-import { and, count, eq, gt, isNotNull } from 'drizzle-orm';
+import { and, count, eq, gt, isNotNull, lt } from 'drizzle-orm';
 import type { DmCombat } from '../client.ts';
 import { dmDocument, lastActionsOf } from '../combats/log.ts';
 import type { LastActions } from '../combats/log.ts';
@@ -15,6 +15,7 @@ import type { Executor, Transaction } from '../combats/store.ts';
 import { findCombatRow, saveCombat } from '../combats/store.ts';
 import { combats, players, session } from '../db/schema.ts';
 import { broadcast, broadcastDocument } from '../live/registry.ts';
+import { USAGE_DAYS } from '../stats/store.ts';
 
 export interface SharedCombat {
   combatId: CombatId;
@@ -94,6 +95,11 @@ export const liveSessionIds = (db: Executor, now: string): Set<string> =>
       .all()
       .map((row) => row.id),
   );
+
+export const deleteExpiredSessions = (db: Executor, now: string): void => {
+  const cutoff = new Date(Date.parse(now) - USAGE_DAYS * 86_400_000);
+  db.delete(session).where(lt(session.expiresAt, cutoff)).run();
+};
 
 export const lastActionAt = (db: Executor, combatId: CombatId): string | undefined =>
   db.select({ updatedAt: combats.updatedAt }).from(combats).where(eq(combats.id, combatId)).get()
