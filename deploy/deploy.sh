@@ -107,7 +107,7 @@ echo "deploying $tag ($new_image) over $previous_commit ($previous_image)"
 
 git -C "$root" fetch --tags origin
 if ! git -C "$root" cat-file -e "refs/tags/$tag^{commit}:deploy/deploy.sh" 2>/dev/null; then
-  echo "refused: $tag has no deploy/deploy.sh, so the next deploy could not run; deploy it by hand (deploy/README.md, Manual deploy)" >&2
+  echo "refused: $tag has no deploy/deploy.sh, so the next deploy could not run" >&2
   exit 1
 fi
 git -C "$root" checkout --detach "refs/tags/$tag"
@@ -140,14 +140,15 @@ if roll_back; then
   exit 1
 fi
 
+snapshot_file="$(basename "$snapshot")"
 cat >&2 <<EOF
-rollback to $previous_commit ($previous_image) is not healthy either; the database is untouched.
+rollback to $previous_commit ($previous_image) is not healthy either; no restore was attempted.
+Read the logs first: docker compose logs app caddy
+Restore only when the previous release fails on the database. The checkout and APP_IMAGE are already the previous release's.
 Snapshot taken before the deploy, if the log above shows one: $snapshot in the data volume.
-Point-in-time restore to the moment before the deploy (deploy/README.md, Restore), as deploy in $deploy_dir:
-  docker compose down
-  docker volume rm combat-planner_data
-  docker compose run --rm --no-deps --entrypoint true app
-  docker compose run --rm --no-deps litestream restore -timestamp $started_at /data/combat-planner.db
-  docker compose up -d
+Copy it out of the volume before docker compose down or docker volume rm, as deploy in $deploy_dir:
+  docker compose run --rm --no-deps -T --entrypoint cat app $snapshot > $root/$snapshot_file
+Then follow deploy/README.md, Incidents, Restore from the pre-deploy snapshot.
+Without a snapshot line above, restore from the bucket to the deploy start instead (deploy/README.md, Restore from the bucket, with -timestamp $started_at).
 EOF
 exit 2
