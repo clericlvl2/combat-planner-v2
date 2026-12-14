@@ -4,13 +4,16 @@ import {
   createI18n,
   createQueryClient,
   scenario,
+  settingsActions,
 } from '@combat-planner/ui';
+import type { Locale } from '@combat-planner/api/client';
 import type { ReactElement } from 'react';
 import { RouterContextProvider, createMemoryRouter } from 'react-router';
 import type { LoaderFunctionArgs, RouteObject } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { createRoutes } from './router.tsx';
 import { watchRouteLocale } from './routeLocale.ts';
+import type { LocaleRouter, LocaleRouterState } from './routeLocale.ts';
 
 const COMBAT_ID = '01JA0000000000000000000001';
 const BROWSER_LOCALE = 'de';
@@ -61,6 +64,7 @@ async function start(
   prepare(api);
   const queryClient = createQueryClient();
   const i18n = createI18n(BROWSER_LOCALE);
+  let tab: Locale = BROWSER_LOCALE;
   const routes = createRoutes(
     {
       api,
@@ -68,13 +72,22 @@ async function start(
       about: { version: '2.0.0', sourceUrl: 'https://s.example' },
       language: Promise.resolve(i18n),
       reportError: () => undefined,
+      guestLocale: () => tab,
     },
     () => router,
   );
   routes[0]?.children?.find(({ id }) => id === 'dm')?.children?.push(...dmChildren);
   const router: MemoryRouter = createMemoryRouter(routes, { initialEntries: [path] });
   cleanups.push(
-    watchRouteLocale(router, i18n, () => BROWSER_LOCALE),
+    watchRouteLocale(
+      router,
+      i18n,
+      () => tab,
+      (next) => {
+        tab = next;
+      },
+      () => Boolean(queryClient.getQueryData(['session'])),
+    ),
     () => router.dispose(),
   );
   await settled(router);
@@ -123,11 +136,13 @@ const loaderArgs = {
   context: new RouterContextProvider(),
 } as LoaderFunctionArgs;
 
-const SESSION_LANGUAGE_PAGES: readonly string[] = ['dm', 'about'];
-
-const showsPageOutsideDm = (route: { id: string; element?: unknown; children?: unknown }) =>
-  !SESSION_LANGUAGE_PAGES.includes(route.id) &&
-  (route.element !== undefined || route.children !== undefined);
+const pagesOutsideDm = (routes: RouteObject[]): RouteObject[] =>
+  routes
+    .filter(({ id }) => id !== 'dm')
+    .flatMap((route) => {
+      const handle = route.handle as { locale?: string } | undefined;
+      return handle?.locale ? (route.children ?? []) : [route];
+    });
 
 const holdSession = (api: FakeApiClient): (() => void) => {
   const session = api.auth.session.bind(api.auth);
@@ -155,10 +170,23 @@ describe('watchRouteLocale', () => {
   });
 
   it('restores the browser language when a player leaves for a system page', async () => {
-    const { router, i18n } = await start(`/combats/${COMBAT_ID}/play?t=token-1`);
+    const { router, i18n } = await start(`/combats/${COMBAT_ID}/play?t=token-1`, false);
     await i18n.changeLanguage('ja');
     await go(router, '/missing');
     expect(i18n.language).toBe(BROWSER_LOCALE);
+  });
+
+  it('keeps the account language on a system page while a session is cached', async () => {
+    const { router, i18n } = await start('/combats');
+    expect(i18n.language).toBe(DM_LANGUAGE);
+    await go(router, '/missing');
+    expect(i18n.language).toBe(DM_LANGUAGE);
+  });
+
+  it('shows the account language on a system page loaded fresh by a signed-in DM', async () => {
+    const { router, i18n } = await start('/missing');
+    expect(router.state.location.pathname).toBe('/missing');
+    expect(i18n.language).toBe(DM_LANGUAGE);
   });
 
   it('leaves the language of DM and player routes to their pages', async () => {
@@ -199,7 +227,7 @@ describe('watchRouteLocale', () => {
 
   it('shows a DM route entered from a system page in the DM language from the first frame', async () => {
     const { router, i18n } = await start('/missing');
-    expect(i18n.language).toBe(BROWSER_LOCALE);
+    await i18n.changeLanguage(BROWSER_LOCALE);
     const firstFrames = recordDmFirstFrames(router, i18n);
     await go(router, '/library');
     expect(firstFrames).toEqual([DM_LANGUAGE]);
@@ -213,9 +241,40 @@ describe('watchRouteLocale', () => {
     await vi.waitFor(() => expect(i18n.language).toBe(DM_LANGUAGE));
   });
 
+  it('applies a changed session language on a DM page and ignores a repeated one', async () => {
+    const { api, queryClient, i18n } = await start('/combats');
+    expect(i18n.language).toBe(DM_LANGUAGE);
+    await i18n.changeLanguage('ja');
+    await queryClient.refetchQueries({ queryKey: ['session'] });
+    await tick();
+    expect(i18n.language).toBe('ja');
+    await api.settings.update({ language: 'fr' });
+    await queryClient.refetchQueries({ queryKey: ['session'] });
+    await vi.waitFor(() => expect(i18n.language).toBe('fr'));
+  });
+
+  it('applies a changed session language only after a Settings save settles', async () => {
+    const { api, queryClient, i18n } = await start('/combats');
+    const actions = settingsActions(
+      api,
+      { queryClient, show: () => 'toast', t: ((key: string) => key) as never },
+      { current: () => 'ru', apply: () => undefined, store: () => undefined },
+    );
+    api.holdNextExchange();
+    const saving = actions.update({ language: 'es' });
+    await tick();
+    expect(queryClient.isMutating({ mutationKey: ['settings'] })).toBe(1);
+    await queryClient.refetchQueries({ queryKey: ['session'] });
+    await tick();
+    expect(i18n.language).toBe(DM_LANGUAGE);
+    api.releaseReplies();
+    await saving;
+    await vi.waitFor(() => expect(i18n.language).toBe('es'));
+  });
+
   it('leaves the language alone when a late session arrives after the DM route is left', async () => {
     const { queryClient, router, i18n } = await start('/combats', true, failSessionOnce);
-    await go(router, '/missing');
+    await go(router, `/combats/${COMBAT_ID}/play?t=token-1`);
     await queryClient.refetchQueries({ queryKey: ['session'] });
     await tick();
     expect(i18n.language).toBe(BROWSER_LOCALE);
@@ -244,13 +303,15 @@ describe('watchRouteLocale', () => {
 
   it('stops the late-session follower in the loader of every top-level page outside DM', async () => {
     const { router: probe } = await start('/combats');
-    const pageIds = (probe.routes[0]?.children ?? [])
-      .filter(showsPageOutsideDm)
-      .map(({ id }) => id);
+    const pageIds = pagesOutsideDm(probe.routes[0]?.children ?? [])
+      .map(({ id }) => id)
+      .filter((id) => id !== 'not-found');
     expect(pageIds.length).toBeGreaterThan(0);
     for (const pageId of pageIds) {
       const { queryClient, router, i18n } = await start('/combats', true, failSessionOnce);
-      const loader = router.routes[0]?.children?.find(({ id }) => id === pageId)?.loader;
+      const loader = pagesOutsideDm(router.routes[0]?.children ?? []).find(
+        ({ id }) => id === pageId,
+      )?.loader;
       expect(typeof loader, pageId).toBe('function');
       if (typeof loader !== 'function') continue;
       await (async () => loader(loaderArgs))().catch(() => undefined);
@@ -261,13 +322,32 @@ describe('watchRouteLocale', () => {
     }
   });
 
-  it.each([
-    [true, DM_LANGUAGE],
-    [false, BROWSER_LOCALE],
-  ])('opens About in the session language, signed in: %s', async (signedIn, language) => {
-    const { router, i18n } = await start('/about', signedIn);
-    expect(router.state.location.pathname).toBe('/about');
-    expect(i18n.language).toBe(language);
+  it.each([true, false])('opens About in the URL language, signed in: %s', async (signedIn) => {
+    const { router, i18n } = await start('/ja/about', signedIn);
+    expect(router.state.location.pathname).toBe('/ja/about');
+    expect(i18n.language).toBe('ja');
+  });
+
+  it('opens a landing in the URL language', async () => {
+    const { router, i18n } = await start('/fr/', false);
+    expect(router.state.location.pathname).toBe('/fr/');
+    expect(i18n.language).toBe('fr');
+  });
+
+  it('takes the locale of the last public page as the tab locale', async () => {
+    const { router, i18n } = await start('/fr/about', false);
+    await go(router, '/auth/sign-in');
+    expect(i18n.language).toBe('fr');
+    await go(router, '/');
+    expect(router.state.location.pathname).toBe('/fr/');
+    expect(i18n.language).toBe('fr');
+  });
+
+  it('keeps the URL language for a signed-in DM and leaves it for DM pages', async () => {
+    const { router, i18n } = await start('/de/about', true);
+    expect(i18n.language).toBe('de');
+    await go(router, '/combats');
+    expect(i18n.language).toBe(DM_LANGUAGE);
   });
 
   it('leaves the language alone when a DM navigation is aborted', async () => {
@@ -275,11 +355,54 @@ describe('watchRouteLocale', () => {
     const release = holdSession(api);
     const entering = router.navigate('/combats');
     await tick();
-    await go(router, '/missing');
+    await go(router, `/combats/${COMBAT_ID}/play?t=token-2`);
     release();
     await entering;
     await tick();
-    expect(router.state.location.pathname).toBe('/missing');
+    expect(router.state.location.pathname).toBe(`/combats/${COMBAT_ID}/play`);
+    expect(i18n.language).toBe(BROWSER_LOCALE);
+  });
+
+  it.each([true, false])('on a browser-locale page with a session %s', (hasSession) => {
+    const state: LocaleRouterState = {
+      matches: [{ route: { id: 'not-found' } }],
+      errors: null,
+      navigation: { state: 'idle' },
+    };
+    const router: LocaleRouter = { state, subscribe: () => () => undefined };
+    const changed: string[] = [];
+    const i18n = {
+      language: 'ja',
+      changeLanguage: async (next: string) => {
+        changed.push(next);
+      },
+    };
+    const stop = watchRouteLocale(
+      router,
+      i18n,
+      () => 'de',
+      undefined,
+      () => hasSession,
+    );
+    stop();
+    expect(changed).toEqual(hasSession ? [] : ['de']);
+  });
+
+  it('stops the late-session follower in the not-found loader', async () => {
+    const { queryClient, router, i18n } = await start('/combats', true, failSessionOnce);
+    const loader = router.routes[0]?.children?.find(({ id }) => id === 'not-found')?.loader;
+    expect(typeof loader).toBe('function');
+    if (typeof loader !== 'function') return;
+    const controller = new AbortController();
+    controller.abort();
+    const args = {
+      ...loaderArgs,
+      request: new Request('http://localhost/missing', { signal: controller.signal }),
+    } as LoaderFunctionArgs;
+    await (async () => loader(args))();
+    await queryClient.refetchQueries({ queryKey: ['session'] });
+    await tick();
+    expect(router.state.location.pathname).toBe('/combats');
     expect(i18n.language).toBe(BROWSER_LOCALE);
   });
 

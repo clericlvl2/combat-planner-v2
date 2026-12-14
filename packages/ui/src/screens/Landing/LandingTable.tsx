@@ -25,6 +25,7 @@ export interface LandingSize {
 
 export interface LandingTableProps {
   size: LandingSize;
+  measured: boolean;
   scroller: HTMLElement | null;
 }
 
@@ -264,7 +265,7 @@ const playerDelays: Record<PhoneId, number> = {
   jonas: STAGE_PLAYER_DELAYS.jonas,
 };
 
-export function LandingTable({ size, scroller }: LandingTableProps) {
+export function LandingTable({ size, measured, scroller }: LandingTableProps) {
   const { t } = useTranslation('Landing');
   const motion = useMotion();
   const [scene, setScene] = useState<HTMLDivElement | null>(null);
@@ -284,6 +285,7 @@ export function LandingTable({ size, scroller }: LandingTableProps) {
       style={layout.height === null ? undefined : { height: layout.height }}
       aria-hidden="true"
       data-landing-stage=""
+      data-measured={measured ? '' : undefined}
     >
       <div className={classes.plane}>
         {host && pulse > 0 ? (

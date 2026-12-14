@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vite-plus/test';
+import { isLocale, localeFromRequest, parseAcceptLanguage } from './locale.ts';
+
+describe('isLocale', () => {
+  it('accepts the six locales only', () => {
+    expect(['en', 'de', 'es', 'fr', 'ja', 'ru'].every(isLocale)).toBe(true);
+    expect(isLocale('zh')).toBe(false);
+    expect(isLocale(undefined)).toBe(false);
+  });
+});
+
+describe('parseAcceptLanguage', () => {
+  it('orders primary subtags by q-value and drops q=0', () => {
+    expect(parseAcceptLanguage('en;q=0.5, DE-de, fr;q=0, ru;q=0.9')).toEqual(['de', 'ru', 'en']);
+  });
+
+  it('keeps the header order of equal q-values', () => {
+    expect(parseAcceptLanguage('ja,ru,en')).toEqual(['ja', 'ru', 'en']);
+  });
+
+  it('returns nothing for a missing or empty header', () => {
+    expect(parseAcceptLanguage(null)).toEqual([]);
+    expect(parseAcceptLanguage('')).toEqual([]);
+    expect(parseAcceptLanguage(undefined)).toEqual([]);
+  });
+});
+
+describe('localeFromRequest', () => {
+  it('prefers the cookie', () => {
+    expect(
+      localeFromRequest({ cookieHeader: 'a=b; cp_locale=fr', acceptLanguage: 'de-DE,de;q=0.9' }),
+    ).toBe('fr');
+  });
+
+  it('ignores a cookie outside the locales', () => {
+    expect(localeFromRequest({ cookieHeader: 'cp_locale=zh', acceptLanguage: 'de' })).toBe('de');
+  });
+
+  it('takes the first supported language by q-value', () => {
+    expect(localeFromRequest({ acceptLanguage: 'zh-CN,es;q=0.4,de;q=0.8' })).toBe('de');
+  });
+
+  it('skips q=0 entries', () => {
+    expect(localeFromRequest({ acceptLanguage: 'de;q=0,fr;q=0.1' })).toBe('fr');
+  });
+
+  it('answers ru without a header or with an empty one', () => {
+    expect(localeFromRequest({})).toBe('ru');
+    expect(localeFromRequest({ acceptLanguage: '' })).toBe('ru');
+  });
+
+  it('answers en when no language is supported', () => {
+    expect(localeFromRequest({ acceptLanguage: 'zh-CN' })).toBe('en');
+  });
+});

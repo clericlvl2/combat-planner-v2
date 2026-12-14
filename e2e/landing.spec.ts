@@ -40,7 +40,7 @@ test('a guest on the landing taps Create account and reaches sign-up', async ({ 
   await expect(page.getByRole('heading', { level: 1, name: t('SignUp:title') })).toBeVisible();
 });
 
-test('a signed-in DM on / reaches the combat list and lands on / after signing out', async ({
+test('a signed-in DM on / reaches the combat list and lands on /ru/ after signing out', async ({
   page,
 }) => {
   await signUp(page);
@@ -53,7 +53,7 @@ test('a signed-in DM on / reaches the combat list and lands on / after signing o
 
   await page.goto('/account');
   await page.getByRole('button', { name: t('Account:signOut'), exact: true }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/ru\/$/);
   await expect(page.getByRole('heading', { level: 1, name: t('Landing:title') })).toBeVisible();
 });
 
@@ -63,14 +63,40 @@ test('a guest opens About from the landing and goes back', async ({ page }) => {
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { level: 1, name: t('About:title') })).toBeVisible();
   await page.getByRole('button', { name: t('PageHeader:back') }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/ru\/$/);
   await expect(page.getByRole('heading', { level: 1, name: t('Landing:title') })).toBeVisible();
 });
 
 test('/about opens without a session', async ({ page }) => {
   await page.goto('/about');
+  await expect(page).toHaveURL(/\/ru\/about$/);
   await expect(page.getByRole('heading', { level: 1, name: t('About:title') })).toBeVisible();
   await expect(page.getByText(t('About:legal'))).toBeVisible();
+});
+
+test('a language chosen on the landing opens its page and is the one / returns to', async ({
+  page,
+}) => {
+  const EN = { lng: 'en' } as const;
+  await page.goto('/');
+  await page.getByRole('button', { name: t('LanguageSheet:current', { name: 'Русский' }) }).click();
+  await page.getByRole('radio', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: t('Landing:title', EN) })).toBeVisible();
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/en\/$/);
+});
+
+test('a public page in another language keeps its language and is pre-rendered', async ({
+  page,
+}) => {
+  const DE = { lng: 'de' } as const;
+  const served = await page.request.get('/de/about');
+  expect(await served.text()).toContain('data-prerendered="about"');
+  await page.goto('/de/about');
+  await expect(page).toHaveURL(/\/de\/about$/);
+  await expect(page.getByRole('heading', { level: 1, name: t('About:title', DE) })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
 });
 
 test.describe('on a desktop window', () => {
@@ -97,6 +123,6 @@ test.describe('on a desktop window', () => {
     expect(scrim).toEqual({ x: 0, y: 0, width: 1280, height: 844 });
     await page.mouse.click(target.x + target.width / 2, target.y + target.height / 2);
     await expect(sheet).toBeHidden();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/ru\/$/);
   });
 });

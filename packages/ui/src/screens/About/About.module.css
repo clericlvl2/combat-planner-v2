@@ -83,3 +83,7 @@
   margin-top: auto;
   text-align: center;
 }
+
+.language {
+  align-self: center;
+}

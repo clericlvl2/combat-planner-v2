@@ -22,9 +22,10 @@ const providerIcons: Record<SocialProvider, Icon> = {
 
 export interface SocialButtonsProps {
   onRedirect: Redirect;
+  onStart?: () => void;
 }
 
-export function SocialButtons({ onRedirect }: SocialButtonsProps) {
+export function SocialButtons({ onRedirect, onStart }: SocialButtonsProps) {
   const { t } = useTranslation('SignIn');
   const { providers, socialSignIn } = useAccount();
   const [busy, setBusy] = useState<SocialProvider | null>(null);
@@ -37,6 +38,7 @@ export function SocialButtons({ onRedirect }: SocialButtonsProps) {
     sending.current = true;
     setBusy(provider);
     setFailed(false);
+    onStart?.();
     socialSignIn(provider, signedInUrl())
       .then(({ url }) => onRedirect(url))
       .catch(() => {

@@ -1,8 +1,12 @@
 import preview from '#.storybook/preview';
 import type { TFunction } from 'i18next';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { scenario } from '../../api/scenarios.ts';
+import { useLocaleChoice } from '../../hooks/useLocaleChoice.ts';
 import type { FakeAccount } from '../../api/scenarios.ts';
 import { fakeApiOf } from '../../storybook/withApi.tsx';
 import { storyLocale } from '../../storybook/withLocale.tsx';
@@ -19,6 +23,21 @@ const ferryAccount: FakeAccount = {
 };
 
 const signedOut = scenario({ session: null, accounts: [ferryAccount] });
+
+function StoredLocaleProbe() {
+  const { chosen } = useLocaleChoice();
+  const [, refresh] = useState(0);
+  useTranslation();
+  useLocation();
+  useEffect(() => {
+    const timer = setInterval(() => refresh((count) => count + 1), 50);
+    return () => clearInterval(timer);
+  }, []);
+  return <span hidden data-stored-locale={chosen() ?? ''} />;
+}
+
+const storedLocaleOf = (canvasElement: HTMLElement): string | null | undefined =>
+  canvasElement.querySelector('[data-stored-locale]')?.getAttribute('data-stored-locale');
 
 type Canvas = ReturnType<typeof within>;
 
@@ -39,6 +58,12 @@ const meta = preview.meta({
   component: SignUp,
   decorators: [withRouter],
   args: { onRedirect: fn() },
+  render: (args) => (
+    <>
+      <SignUp {...args} />
+      <StoredLocaleProbe />
+    </>
+  ),
   parameters: {
     phoneFrame: true,
     scenario: signedOut,
@@ -166,6 +191,31 @@ export const SendsChosenLanguage = meta.story({
           .map((call) => call.args[0]),
       ).toEqual([expect.objectContaining({ email: 'nova@ferry.games', language: target })]),
     );
+  },
+});
+
+export const StoresShownLanguageOnSuccess = meta.story({
+  tags: ['!dev'],
+  play: async ({ canvas, canvasElement, globals }) => {
+    const t = storyT(globals, 'SignUp');
+    await expect(storedLocaleOf(canvasElement)).toBe('');
+    await fill(canvas, 'Nova', 'nova@ferry.games', 'ferry-crossing', t);
+    await userEvent.click(canvas.getByRole('button', { name: t('submit') }));
+    await waitFor(() => expect(storedLocaleOf(canvasElement)).toBe(storyLocale(globals)));
+  },
+});
+
+export const SocialButtonStoresShownLanguage = meta.story({
+  tags: ['!dev'],
+  parameters: {
+    scenario: scenario({ session: null, accounts: [ferryAccount], providers: ['github'] }),
+  },
+  play: async ({ args, canvas, canvasElement, globals }) => {
+    const t = storyT(globals, 'SignUp');
+    await expect(storedLocaleOf(canvasElement)).toBe('');
+    await userEvent.click(await canvas.findByRole('button', { name: t('SignIn:github') }));
+    await waitFor(() => expect(args.onRedirect).toHaveBeenCalledOnce());
+    await waitFor(() => expect(storedLocaleOf(canvasElement)).toBe(storyLocale(globals)));
   },
 });
 

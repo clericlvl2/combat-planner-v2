@@ -7,6 +7,7 @@ import type { JSONParsed } from 'hono/utils/types';
 import { z } from 'zod';
 import type { ApiAppEnv } from '../app.ts';
 import { SOCIAL_PROVIDERS, acceptLanguages, browserLocale } from '../client.ts';
+import { localeFromRequest } from '../locale.ts';
 import type { SocialProvider } from '../client.ts';
 import type { AppDatabase } from '../db/index.ts';
 import * as schema from '../db/schema.ts';
@@ -85,9 +86,18 @@ const boundedDisplayName = (
   return bounded;
 };
 
-const acceptLanguageOf = (
+const headersOf = (
   context: { headers?: Headers; request?: Request } | null | undefined,
-): string | null => (context?.headers ?? context?.request?.headers)?.get('accept-language') ?? null;
+): Headers | undefined => context?.headers ?? context?.request?.headers;
+
+const languageOf = (
+  context: { path?: string; headers?: Headers; request?: Request } | null | undefined,
+) => {
+  const headers = headersOf(context);
+  const acceptLanguage = headers?.get('accept-language') ?? null;
+  if (context?.path === EMAIL_SIGN_UP) return browserLocale(acceptLanguages(acceptLanguage));
+  return localeFromRequest({ cookieHeader: headers?.get('cookie') ?? null, acceptLanguage });
+};
 
 export interface CreateAuthOptions {
   db: AppDatabase;
@@ -125,7 +135,7 @@ export function createAuth({ db, env, originCheck }: CreateAuthOptions) {
           before: async (user, context) => ({
             data: {
               name: boundedDisplayName(user.name, context?.path, user.email),
-              language: browserLocale(acceptLanguages(acceptLanguageOf(context))),
+              language: languageOf(context),
             },
           }),
         },

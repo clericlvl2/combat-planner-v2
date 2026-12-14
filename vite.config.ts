@@ -30,6 +30,7 @@ export default defineConfig({
     ignorePatterns: [
       '.claude/**',
       '**/dist/**',
+      '**/dist-ssr/**',
       '**/storybook-static/**',
       '.design-sync/previews/**',
     ],

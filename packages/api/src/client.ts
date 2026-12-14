@@ -26,25 +26,20 @@ import {
   ulidSchema,
 } from '@combat-planner/domain';
 import { z } from 'zod';
+import { localeSchema } from './locale.ts';
+import type { Locale } from './locale.ts';
 
-export const LOCALES = ['en', 'de', 'es', 'fr', 'ja', 'ru'] as const;
-export const localeSchema = z.enum(LOCALES);
-export type Locale = z.infer<typeof localeSchema>;
-
-export function browserLocale(languages: readonly string[]): Locale {
-  for (const language of languages) {
-    const primary = language.toLowerCase().split('-')[0];
-    const locale = LOCALES.find((candidate) => candidate === primary);
-    if (locale) return locale;
-  }
-  return 'en';
-}
-
-export const acceptLanguages = (header: string | null): string[] =>
-  (header ?? '')
-    .split(',')
-    .map((part) => part.split(';')[0]?.trim() ?? '')
-    .filter((language) => language !== '');
+export {
+  LOCALES,
+  LOCALE_COOKIE,
+  acceptLanguages,
+  browserLocale,
+  isLocale,
+  localeFromRequest,
+  localeSchema,
+  parseAcceptLanguage,
+} from './locale.ts';
+export type { Locale, LocaleRequest } from './locale.ts';
 
 export const BODY_LIMIT_BYTES = 64 * 1024;
 

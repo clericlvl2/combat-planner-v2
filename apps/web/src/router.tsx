@@ -1,4 +1,5 @@
-import type { ApiClient, Session } from '@combat-planner/api/client';
+import { LOCALES } from '@combat-planner/api/client';
+import type { ApiClient, Locale, Session } from '@combat-planner/api/client';
 import { Landing } from '@combat-planner/ui';
 import type { QueryClient } from '@tanstack/react-query';
 import type { ReactElement } from 'react';
@@ -21,6 +22,7 @@ export const SIGN_IN_PATH = '/auth/sign-in';
 export const HOME_PATH = '/combats';
 
 const SESSION_KEY = ['session'] as const;
+const SETTINGS_KEY = ['settings'] as const;
 
 export interface AboutLinks {
   version: string;
@@ -33,10 +35,13 @@ export interface AppRouteOptions {
   about: AboutLinks;
   language: Promise<LanguageSwitch>;
   reportError: (error: unknown) => void;
+  guestLocale: () => Locale;
   guestAtBoot?: boolean;
 }
 
-export const GUEST_BOOT: HydrationState = { loaderData: { home: null } };
+export const guestBoot = (locale: Locale): HydrationState => ({
+  loaderData: { [`home-${locale}`]: null },
+});
 
 export type RouterStateGetter = () => { state: LocaleRouterState };
 
@@ -51,7 +56,7 @@ const dm = () => import('./pages/dm.tsx');
 const auth = () => import('./pages/auth.ts');
 
 export function createRoutes(
-  { api, queryClient, about, language, reportError }: AppRouteOptions,
+  { api, queryClient, about, language, reportError, guestLocale }: AppRouteOptions,
   router: RouterStateGetter,
 ): RouteObject[] {
   const cachedSession = (): Promise<Session | null | undefined> =>
@@ -76,14 +81,16 @@ export function createRoutes(
     stopFollowing = () => undefined;
   };
 
-  const followSessionLanguage = () => {
-    const unsubscribe = queryClient.getQueryCache().subscribe(() => {
+  const followSessionLanguage = (initial: string | undefined) => {
+    let applied = initial;
+    stopFollowing = queryClient.getQueryCache().subscribe(() => {
       const session = queryClient.getQueryData<Session | null>(SESSION_KEY);
-      if (session === undefined || !showsDmPage(router().state)) return;
-      leaveDm();
-      if (session) void applySessionLanguage(session);
+      if (!session || !showsDmPage(router().state)) return;
+      if (queryClient.isMutating({ mutationKey: SETTINGS_KEY }) > 0 || session.language === applied)
+        return;
+      applied = session.language;
+      void applySessionLanguage(session);
     });
-    stopFollowing = unsubscribe;
   };
 
   const requireSession = async ({ request }: LoaderFunctionArgs) => {
@@ -92,22 +99,20 @@ export function createRoutes(
     if (request.signal.aborted) return null;
     if (session === null) throw redirect(SIGN_IN_PATH);
     if (session === undefined) {
-      followSessionLanguage();
+      followSessionLanguage(undefined);
       return null;
     }
     const i18n = await language;
     if (request.signal.aborted) return null;
     if (i18n.language !== session.language) await i18n.changeLanguage(session.language);
+    if (request.signal.aborted) return null;
+    followSessionLanguage(session.language);
     return null;
   };
 
-  const optionalSession = async ({ request }: LoaderFunctionArgs) => {
+  const readSession = async () => {
     leaveDm();
-    const session = await cachedSession();
-    if (request.signal.aborted || !session) return null;
-    const i18n = await language;
-    if (request.signal.aborted) return null;
-    if (i18n.language !== session.language) await i18n.changeLanguage(session.language);
+    await cachedSession();
     return null;
   };
 
@@ -117,8 +122,23 @@ export function createRoutes(
     return null;
   };
 
-  const notFound = () => {
+  const dispatchHome = async () => {
     leaveDm();
+    if (await freshSession()) throw redirect(HOME_PATH);
+    throw redirect(`/${guestLocale()}/`);
+  };
+
+  const dispatchAbout = async () => {
+    leaveDm();
+    const session = await cachedSession();
+    throw redirect(`/${session ? session.language : guestLocale()}/about`);
+  };
+
+  const notFound = async ({ request }: LoaderFunctionArgs) => {
+    leaveDm();
+    const session = await cachedSession();
+    if (request.signal.aborted || !session) return null;
+    await applySessionLanguage(session);
     return null;
   };
 
@@ -139,13 +159,34 @@ export function createRoutes(
       id: 'root',
       path: '/',
       errorElement: <RouteError onShow={leaveDm} onReport={reportError} />,
+      HydrateFallback: () => null,
       children: [
-        {
-          id: 'home',
-          index: true,
-          loader: requireGuest,
-          element: <Landing sourceUrl={about.sourceUrl} />,
-        },
+        { id: 'home', index: true, loader: dispatchHome },
+        ...LOCALES.map((lang): RouteObject => ({
+          id: `locale-${lang}`,
+          path: lang,
+          caseSensitive: true,
+          handle: { locale: lang },
+          children: [
+            {
+              id: `home-${lang}`,
+              index: true,
+              loader: requireGuest,
+              element: <Landing sourceUrl={about.sourceUrl} />,
+            },
+            {
+              id: `about-${lang}`,
+              path: 'about',
+              loader: readSession,
+              lazy: {
+                element: page(
+                  () => import('./pages/about.tsx'),
+                  ({ AboutPage }) => <AboutPage {...about} />,
+                ),
+              },
+            },
+          ],
+        })),
         {
           id: 'dm',
           loader: requireSession,
@@ -184,17 +225,7 @@ export function createRoutes(
             },
           ],
         },
-        {
-          id: 'about',
-          path: 'about',
-          loader: optionalSession,
-          lazy: {
-            element: page(
-              () => import('./pages/about.tsx'),
-              ({ AboutPage }) => <AboutPage {...about} />,
-            ),
-          },
-        },
+        { id: 'about', path: 'about', loader: dispatchAbout },
         {
           id: 'play',
           path: 'combats/:id/play',
@@ -242,7 +273,7 @@ export function createAppRouter(options: AppRouteOptions): DataRouter {
   const router: DataRouter = createBrowserRouter(
     createRoutes(options, () => router),
     {
-      hydrationData: options.guestAtBoot ? GUEST_BOOT : undefined,
+      hydrationData: options.guestAtBoot ? guestBoot(options.guestLocale()) : undefined,
     },
   );
   return withViewTransitions(router);

@@ -110,6 +110,7 @@ export { useCombatLink } from './hooks/useCombatLink.ts';
 export { useCombatList } from './hooks/useCombatList.ts';
 export { useConnection } from './hooks/useConnection.ts';
 export { usePresets } from './hooks/usePresets.ts';
+export { settingsActions } from './hooks/settings.ts';
 export { useSettings } from './hooks/useSettings.ts';
 export { useTags } from './hooks/useTags.ts';
 export { useToasts } from './hooks/useToasts.ts';

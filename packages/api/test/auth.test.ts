@@ -440,29 +440,37 @@ describe('social sign-in', () => {
     }
   });
 
-  it('gives a GitHub account the language of the callback Accept-Language header', async () => {
-    const withGithub = createTestApp({
-      env: { github: { clientId: 'github-id', clientSecret: 'github-secret' } },
-    });
-    try {
-      const browser = createBrowser(withGithub.app);
-      const started = await browse(browser, 'POST', '/auth/sign-in/social', {
-        provider: 'github',
-        callbackURL: '/combats',
+  it.each([
+    [{ 'accept-language': 'de-DE,de;q=0.9,en;q=0.8' }, 'de'],
+    [{ cookie: 'cp_locale=ja', 'accept-language': 'de-DE,de;q=0.9' }, 'ja'],
+    [{ 'accept-language': 'en;q=0.4,fr;q=0.9' }, 'fr'],
+    [{}, 'ru'],
+  ])(
+    'gives a GitHub account the language of the callback headers %j: %s',
+    async (headers, language) => {
+      const withGithub = createTestApp({
+        env: { github: { clientId: 'github-id', clientSecret: 'github-secret' } },
       });
-      const { url } = (await started.json()) as { url: string };
-      const state = new URL(url).searchParams.get('state');
-      githubFetch('Octo');
-      const callback = await browser.request(
-        `/auth/callback/github?code=github-code&state=${encodeURIComponent(state ?? '')}`,
-        { method: 'GET', headers: { 'accept-language': 'de-DE,de;q=0.9,en;q=0.8' } },
-      );
-      expect(callback.status).toBe(302);
-      expect(await sessionOf(browser)).toMatchObject({ email: GITHUB_EMAIL, language: 'de' });
-    } finally {
-      withGithub.close();
-    }
-  });
+      try {
+        const browser = createBrowser(withGithub.app);
+        const started = await browse(browser, 'POST', '/auth/sign-in/social', {
+          provider: 'github',
+          callbackURL: '/combats',
+        });
+        const { url } = (await started.json()) as { url: string };
+        const state = new URL(url).searchParams.get('state');
+        githubFetch('Octo');
+        const callback = await browser.request(
+          `/auth/callback/github?code=github-code&state=${encodeURIComponent(state ?? '')}`,
+          { method: 'GET', headers },
+        );
+        expect(callback.status).toBe(302);
+        expect(await sessionOf(browser)).toMatchObject({ email: GITHUB_EMAIL, language });
+      } finally {
+        withGithub.close();
+      }
+    },
+  );
 });
 
 describe('sign-up language', () => {

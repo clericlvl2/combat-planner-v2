@@ -6,6 +6,10 @@
   perspective-origin: 50% 35%;
   pointer-events: none;
   user-select: none;
+
+  &:not([data-measured]) {
+    visibility: hidden;
+  }
 }
 
 .plane {

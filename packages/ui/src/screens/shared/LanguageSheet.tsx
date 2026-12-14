@@ -11,24 +11,32 @@ import { localeNames } from '../Settings/localeNames.ts';
 export interface LanguageSheetProps {
   opened: boolean;
   onClose: () => void;
+  onChoose?: (locale: Locale) => void;
 }
 
 const options = locales.map((locale) => ({ value: locale, label: localeNames[locale] }));
 
 const arrowKeys: ReadonlySet<string> = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
-export function LanguageSheet({ opened, onClose }: LanguageSheetProps) {
+export function LanguageSheet({ opened, onClose, onChoose }: LanguageSheetProps) {
   const { t } = useTranslation('LanguageSheet');
   const { locale, choose } = useLocaleChoice();
   const movedByArrow = useRef(false);
+  const pending = useRef<Locale | null>(null);
+  const close = () => {
+    const next = pending.current;
+    pending.current = null;
+    if (next) onChoose?.(next);
+    onClose();
+  };
 
   return (
     <Sheet
       opened={opened}
       title={t('title')}
-      onClose={onClose}
+      onClose={close}
       actions={
-        <Button variant="primary" fullWidth onClick={onClose} data-sheet-action="">
+        <Button variant="primary" fullWidth onClick={close} data-sheet-action="">
           {t('done')}
         </Button>
       }
@@ -47,7 +55,8 @@ export function LanguageSheet({ opened, onClose }: LanguageSheetProps) {
           const keepOpen = movedByArrow.current;
           movedByArrow.current = false;
           choose(next);
-          if (!keepOpen) onClose();
+          pending.current = next;
+          if (!keepOpen) close();
         }}
       />
     </Sheet>

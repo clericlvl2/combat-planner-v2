@@ -6,8 +6,8 @@ import { secureHeaders } from 'hono/secure-headers';
 import type { CheckProbes } from './admin/checks.ts';
 import { startChecker } from './admin/checks.ts';
 import { createAdminApp } from './admin/routes.ts';
-import { landingRoute } from './landing.ts';
 import type { ServerProbes } from './admin/server-stats.ts';
+import { publicPages } from './publicPages.ts';
 import { startSweeper } from './sweeper.ts';
 import type { SharingTimers } from './timers.ts';
 import { PRODUCTION_TIMERS } from './timers.ts';
@@ -22,6 +22,7 @@ export interface AdminPageOptions {
 export interface ServerAppOptions {
   databasePath: string;
   staticRoot: string;
+  siteOrigin?: string;
   env: ApiEnv;
   timers?: SharingTimers;
   admin?: AdminPageOptions;
@@ -51,6 +52,7 @@ const securityHeaders = secureHeaders({
 export function createServerApp({
   databasePath,
   staticRoot,
+  siteOrigin,
   env,
   timers = PRODUCTION_TIMERS,
   admin,
@@ -94,13 +96,21 @@ export function createServerApp({
       }),
     );
   }
+  const pages = publicPages({ auth, staticRoot, siteOrigin });
   app
     .all('/api/health/checks', (c) => c.notFound())
     .all('/admin', (c) => c.notFound())
     .all('/admin/*', (c) => c.notFound())
-    .get('/', landingRoute({ auth, staticRoot }))
+    .route('/', pages.routes)
+    .all('/prerendered/*', (c) => c.notFound())
+    .all('/.vite/*', (c) => c.notFound())
+    .all('/index.html', (c) => c.notFound())
+    .use('/assets/*', async (c, next) => {
+      await next();
+      if (c.res.status === 200) c.header('Cache-Control', 'public, max-age=31536000, immutable');
+    })
     .use('/*', serveStatic({ root: staticRoot }))
-    .get('/*', serveStatic({ root: staticRoot, path: 'index.html' }));
+    .get('/*', pages.shell);
   return {
     app,
     checker: started?.checker,

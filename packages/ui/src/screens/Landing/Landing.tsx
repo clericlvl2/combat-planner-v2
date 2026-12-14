@@ -1,7 +1,7 @@
 import { IconBrandGithub, IconInfoCircle, IconLanguage } from '@tabler/icons-react';
 import { useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { Button } from '../../atoms/Button/Button.tsx';
 import { Logo } from '../../atoms/Logo/Logo.tsx';
 import { useLocaleChoice } from '../../hooks/useLocaleChoice.ts';
@@ -18,8 +18,9 @@ export interface LandingProps {
 
 const phoneSize: LandingSize = { width: 384, height: 832 };
 
-function useSize(element: HTMLElement | null): LandingSize {
+function useSize(element: HTMLElement | null): { size: LandingSize; measured: boolean } {
   const [size, setSize] = useState<LandingSize>(phoneSize);
+  const [measured, setMeasured] = useState(false);
   useLayoutEffect(() => {
     if (!element) return;
     const measure = () => {
@@ -28,13 +29,14 @@ function useSize(element: HTMLElement | null): LandingSize {
       setSize((current) =>
         current.width === next.width && current.height === next.height ? current : next,
       );
+      setMeasured(true);
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
   }, [element]);
-  return size;
+  return { size, measured };
 }
 
 export function Landing({ sourceUrl }: LandingProps) {
@@ -42,7 +44,8 @@ export function Landing({ sourceUrl }: LandingProps) {
   const { locale } = useLocaleChoice();
   const [languageOpen, setLanguageOpen] = useState(false);
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
-  const size = useSize(root);
+  const { size, measured } = useSize(root);
+  const navigate = useNavigate();
   const languageName = localeNames[locale];
 
   return (
@@ -78,11 +81,11 @@ export function Landing({ sourceUrl }: LandingProps) {
           </div>
           <p className={classes.players}>{t('Landing:players')}</p>
         </div>
-        <LandingTable size={size} scroller={root} />
+        <LandingTable size={size} measured={measured} scroller={root} />
       </div>
       <footer className={classes.footer}>
         <div className={classes.links}>
-          <Link className={classes.link} to="/about">
+          <Link className={classes.link} to={`/${locale}/about`}>
             <IconInfoCircle size={iconSizes.S} stroke={2} aria-hidden="true" />
             {t('Landing:about')}
           </Link>
@@ -91,10 +94,16 @@ export function Landing({ sourceUrl }: LandingProps) {
             {t('Landing:source')}
           </a>
         </div>
-        <p className={classes.legal}>{t('About:legal')}</p>
+        <p className={classes.legal} lang="en">
+          {t('About:legal')}
+        </p>
       </footer>
       <div className={classes.overlays}>
-        <LanguageSheet opened={languageOpen} onClose={() => setLanguageOpen(false)} />
+        <LanguageSheet
+          opened={languageOpen}
+          onClose={() => setLanguageOpen(false)}
+          onChoose={(next) => void navigate(`/${next}/`, { replace: true, viewTransition: false })}
+        />
       </div>
     </div>
   );
