@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
+import { routePath } from 'hono/route';
 import { authProvidersApp, createAuth, createAuthApp } from './auth/index.ts';
 import type { AuthInstance } from './auth/index.ts';
 import { requireUser } from './auth/require-user.ts';
@@ -77,7 +78,7 @@ export function createApiApp({ db, env, auth, instance: given, rateLimit = true 
         recordError(db, 'server', {
           message: error.message || error.name,
           stack: error.stack,
-          path: c.req.routePath,
+          path: routePath(c),
         });
       } catch (recordFailure) {
         console.error('error report not stored', recordFailure);

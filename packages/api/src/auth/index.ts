@@ -4,6 +4,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { APIError } from 'better-auth/api';
 import { Hono } from 'hono';
 import type { JSONParsed } from 'hono/utils/types';
+import { routePath } from 'hono/route';
 import { z } from 'zod';
 import type { ApiAppEnv } from '../app.ts';
 import { SOCIAL_PROVIDERS, acceptLanguages, browserLocale } from '../client.ts';
@@ -225,7 +226,7 @@ const withMethod = async (auth: AuthInstance, response: Response): Promise<Respo
 
 export function createAuthApp(auth: AuthInstance) {
   return new Hono<ApiAppEnv, AuthRoutes>().on(['GET', 'POST'], WILDCARD, async (c) => {
-    const request = rebase(c.req.raw, c.req.routePath);
+    const request = rebase(c.req.raw, routePath(c));
     const response = await auth.handler(request);
     const path = new URL(request.url).pathname.slice(AUTH_BASE_PATH.length);
     if (path === EMAIL_SIGN_UP && !response.ok) return withEmailTaken(response);

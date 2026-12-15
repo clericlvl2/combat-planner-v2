@@ -1,4 +1,5 @@
 import type { Context, MiddlewareHandler } from 'hono';
+import { routePath } from 'hono/route';
 
 export const RATE_LIMIT_WINDOW_MS = 60_000;
 
@@ -46,9 +47,8 @@ export const clientIpOf = (forwardedFor: string | undefined, socketAddress: stri
 };
 
 const relativePath = (c: Context): string => {
-  const mounted = c.req.routePath.endsWith(WILDCARD)
-    ? c.req.routePath.slice(0, -WILDCARD.length)
-    : '';
+  const route = routePath(c);
+  const mounted = route.endsWith(WILDCARD) ? route.slice(0, -WILDCARD.length) : '';
   return c.req.path.slice(mounted.length) || '/';
 };
 
