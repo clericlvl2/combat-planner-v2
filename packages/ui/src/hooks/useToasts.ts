@@ -18,6 +18,6 @@ export function useToasts(): Toasts {
   const { t } = useTranslation('Toast');
   const toasts = useSyncExternalStore(store.subscribe, store.toasts, store.toasts);
   const show = useCallback((input: ToastInput) => store.show(input, motion), [store, motion]);
-  const translate = useCallback<Translate>((key, options) => t(key, options), [t]);
+  const translate = useCallback<Translate>((key, options) => t(key, options ?? {}), [t]);
   return { toasts, show, dismiss: store.dismiss, t: translate };
 }
