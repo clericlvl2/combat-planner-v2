@@ -46,7 +46,7 @@ export function usePlayerToasts(): (event: PlayerEvent) => void {
   );
   return useCallback(
     (event: PlayerEvent) => {
-      const message = t(toastKeys[event.kind], toastOptions(event));
+      const message = t(toastKeys[event.kind], toastOptions(event) ?? {});
       if (event.kind !== 'playerClaimed' && event.kind !== 'playerReleased') {
         show({ message, kind: eventKinds[event.kind] });
         return;

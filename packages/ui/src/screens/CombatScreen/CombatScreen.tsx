@@ -290,7 +290,7 @@ export function CombatScreen({
   const undoMessage = (summary: UndoSummary): string | null => {
     if (!isUndoable(summary.action)) return null;
     return undoLabel(summary.action, {
-      t: (labelKey, options) => t(labelKey, options),
+      t: (labelKey, options) => t(labelKey, options ?? {}),
       unitName: summary.unitName ?? undefined,
       condition: (condition: Condition) => tRow(condition),
     });
