@@ -45,7 +45,7 @@ export function t(key: string, options?: TOptions): string {
   if (!instance.exists(key, options)) {
     throw new Error(`Missing ${options?.lng ?? LOCALE} translation: ${key}`);
   }
-  return String(instance.t(key, options));
+  return String(instance.t(key, options ?? {}));
 }
 
 export function escapeRegExp(text: string): string {

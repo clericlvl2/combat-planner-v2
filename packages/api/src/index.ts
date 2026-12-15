@@ -34,6 +34,7 @@ export { announceReissue, reissueGeneration } from './link/reissue.ts';
 export { findCombatRow } from './combats/store.ts';
 export {
   announceRemoval,
+  deleteExpiredSessions,
   lastActionAt,
   listSharedCombats,
   listWatchingPlayers,

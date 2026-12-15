@@ -17,6 +17,9 @@ image_repository='ghcr.io/clericlvl2/combat-planner-v2'
 health_attempts=12
 health_interval=5
 kept_snapshots=3
+pull_attempts=3
+pull_timeout=300
+pull_interval=30
 
 tag="${SSH_ORIGINAL_COMMAND:-}"
 if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -38,15 +41,13 @@ env_value() {
 
 set_app_image() {
   local line="APP_IMAGE=$1" next
-  next="$(mktemp "$deploy_dir/.env.XXXXXX")"
+  next="$(mktemp "$deploy_dir/.env.XXXXXX")" || return 1
   if grep -q '^APP_IMAGE=' "$env_file"; then
     awk -v line="$line" '/^APP_IMAGE=/ { print line; next } { print }' "$env_file" >"$next"
   else
-    cat "$env_file" >"$next"
-    printf '%s\n' "$line" >>"$next"
-  fi
-  cat "$next" >"$env_file"
-  rm -f "$next"
+    cat "$env_file" >"$next" && printf '%s\n' "$line" >>"$next"
+  fi || { rm -f "$next"; return 1; }
+  mv -f "$next" "$env_file" || { rm -f "$next"; return 1; }
 }
 
 health_url() {
@@ -110,14 +111,66 @@ if ! git -C "$root" cat-file -e "refs/tags/$tag^{commit}:deploy/deploy.sh" 2>/de
   echo "refused: $tag has no deploy/deploy.sh, so the next deploy could not run" >&2
   exit 1
 fi
-git -C "$root" checkout --detach "refs/tags/$tag"
+if ! git -C "$root" cat-file -e "refs/tags/$tag^{commit}:deploy/compose.yml" 2>/dev/null; then
+  echo "refused: $tag has no deploy/compose.yml, so it could not be deployed" >&2
+  exit 1
+fi
 
-roll_forward() {
-  APP_IMAGE="$new_image" docker compose pull app || return 1
-  docker compose exec -T app node -e "$snapshot_script" "$snapshot" "$kept_snapshots" || return 1
+tag_compose() {
+  git -C "$root" show "refs/tags/$tag:deploy/compose.yml"
+}
+
+pull_with_retries() {
+  local attempt
+  for ((attempt = 1; attempt <= pull_attempts; attempt++)); do
+    if tag_compose | APP_IMAGE="$new_image" timeout -k 30 "$pull_timeout" \
+      docker compose --project-directory "$deploy_dir" -f - pull "$@"; then
+      return 0
+    fi
+    echo "pull attempt $attempt of $pull_attempts failed" >&2
+    if ((attempt < pull_attempts)); then
+      sleep "$pull_interval"
+    fi
+  done
+  return 1
+}
+
+pull_images() {
+  pull_with_retries --policy missing caddy litestream || return 1
+  pull_with_retries app || return 1
+}
+
+take_snapshot() {
+  if [[ -n "$(docker compose ps -q --status running app)" ]]; then
+    timeout -k 30 300 docker compose exec -T app node -e "$snapshot_script" "$snapshot" "$kept_snapshots"
+  else
+    timeout -k 30 300 docker compose run --rm --no-deps -T --entrypoint node app -e "$snapshot_script" "$snapshot" "$kept_snapshots"
+  fi
+}
+
+failed_step=''
+
+prepare() {
+  tag_compose | APP_IMAGE="$new_image" docker compose --project-directory "$deploy_dir" -f - config -q ||
+    { failed_step=config; return 1; }
+  pull_images || { failed_step=pull; return 1; }
+  take_snapshot || { failed_step=snapshot; return 1; }
   echo "snapshot: $snapshot in the data volume"
+}
+
+if ! prepare; then
+  echo "deploy of $tag stopped before any change ($failed_step failed); no container was touched, the checkout is still $previous_commit" >&2
+  exit 1
+fi
+
+if ! git -C "$root" checkout --detach "refs/tags/$tag"; then
+  echo "deploy of $tag stopped before any change (checkout failed); no container was touched, the checkout is still $previous_commit" >&2
+  exit 1
+fi
+
+switch_release() {
   set_app_image "$new_image" || return 1
-  docker compose up -d --force-recreate --wait || return 1
+  docker compose up -d --force-recreate --wait --pull never || return 1
   healthy || return 1
 }
 
@@ -128,7 +181,7 @@ roll_back() {
   healthy || return 1
 }
 
-if roll_forward; then
+if switch_release; then
   docker image prune -af || echo 'warning: image prune failed; the deploy itself succeeded' >&2
   echo "deployed $tag at $(git -C "$root" rev-parse HEAD)"
   exit 0

@@ -37,7 +37,7 @@ const labelOf = (action: Action, lng = 'en') => {
   if (!isUndoable(action)) throw new Error(`${action.type} is not undoable`);
   const t = i18n.getFixedT(lng, 'CombatScreen');
   return undoLabel(action, {
-    t: (key, options) => t(key, options),
+    t: (key, options) => t(key, options ?? {}),
     unitName: 'Orc Berserker',
     condition,
   });

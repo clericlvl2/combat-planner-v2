@@ -2,6 +2,7 @@ import {
   announceReissue,
   announceRemoval,
   closeEndedDmStreams,
+  deleteExpiredSessions,
   deleteOldErrors,
   deleteOldStats,
   findCombatRow,
@@ -96,6 +97,7 @@ export function sweep(db: AppDatabase, now: string, timeouts: SharingTimeouts): 
   attempt('ended DM streams', () => closeEndedDmStreams(db, now));
   attempt('daily stats', () => deleteOldStats(db, now));
   attempt('error reports', () => deleteOldErrors(db, now));
+  attempt('expired sessions', () => deleteExpiredSessions(db, now));
 }
 
 export function startSweeper(
