@@ -409,3 +409,18 @@ describe('error reports sweep', () => {
     expect(messages.at(-1)).toBe('recent 499');
   });
 });
+
+describe('expired sessions sweep', () => {
+  it('deletes sessions expired longer than 14 days and keeps the rest', () => {
+    const now = Date.parse('2026-10-16T12:00:00.000Z');
+    const day = 24 * 60 * MINUTE;
+    const old = now - 21 * day - MINUTE;
+    const expired = now - 21 * day + MINUTE;
+    const live = now - day;
+    sqlite.prepare('delete from session').run();
+    for (const createdAt of [old, expired, live]) addSession(createdAt);
+    sweep(db, new Date(now).toISOString(), SHARING_TIMEOUTS);
+    const ids = sqlite.prepare('select id from session order by createdAt').pluck().all();
+    expect(ids).toEqual([`session-${expired}`, `session-${live}`]);
+  });
+});

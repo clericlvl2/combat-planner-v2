@@ -25,8 +25,17 @@ echo "git $*" >> "$FAKE_LOG"
 case "$1" in
   rev-parse) cat "$FAKE_HEAD" ;;
   fetch) ;;
-  cat-file) [ -z "\${FAKE_TAG_WITHOUT_SCRIPT:-}" ] ;;
+  cat-file)
+    case "$*" in
+      *:deploy/compose.yml) [ -z "\${FAKE_TAG_WITHOUT_COMPOSE:-}" ] ;;
+      *) [ -z "\${FAKE_TAG_WITHOUT_SCRIPT:-}" ] ;;
+    esac
+    ;;
+  show)
+    [ -z "\${FAKE_SHOW_FAILS:-}" ] || exit 1
+    printf 'services:\\n  app:\\n    image: stub\\n' ;;
   checkout)
+    [ -z "\${FAKE_CHECKOUT_FAILS:-}" ] || exit 1
     printf '%s\\n' "\${3#refs/tags/}" > "$FAKE_HEAD"
     printf 'echo MUTATED\\nexit 99\\n' > "$FAKE_ROOT/deploy/deploy.sh"
     ;;
@@ -38,7 +47,34 @@ echo "docker $*" >> "$FAKE_LOG"
 if [ "$1 $2" = 'compose up' ]; then
   sed -n 's/^APP_IMAGE=//p' "$FAKE_ROOT/deploy/.env" > "$FAKE_RUNNING"
 fi
+if [ "$1 $2" = 'compose ps' ]; then
+  [ -n "\${FAKE_APP_NOT_RUNNING:-}" ] || echo app-container
+  exit 0
+fi
+case " $* " in
+  *' up '*'--pull never'*)
+    [ -z "\${FAKE_UP_FAILS:-}" ] || exit 1
+    ;;
+esac
 if [ "$1 $2" = 'compose exec' ] && [ -n "\${FAKE_SNAPSHOT_FAILS:-}" ]; then exit 1; fi
+if [ "$1 $2" = 'compose run' ] && [ -n "\${FAKE_SNAPSHOT_FAILS:-}" ]; then exit 1; fi
+case " $* " in
+  *' config '*)
+    echo "APP_IMAGE=$APP_IMAGE" >> "$FAKE_LOG"
+    cat > /dev/null
+    [ -z "\${FAKE_CONFIG_FAILS:-}" ] || exit 1
+    ;;
+  *' pull --policy missing caddy litestream '*)
+    echo "APP_IMAGE=$APP_IMAGE" >> "$FAKE_LOG"
+    cat > /dev/null
+    ;;
+  *' pull app '*)
+    echo "APP_IMAGE=$APP_IMAGE" >> "$FAKE_LOG"
+    cat > /dev/null
+    pulls="$(grep -c '^docker .* pull app$' "$FAKE_LOG")"
+    [ "$pulls" -gt "\${FAKE_PULL_FAILS:-0}" ] || exit 1
+    ;;
+esac
 exit 0
 `,
   curl: `#!/usr/bin/env bash
@@ -53,7 +89,18 @@ exit 0
 [ -z "\${FAKE_LOCKED:-}" ]
 `,
   sleep: `#!/usr/bin/env bash
+echo "sleep $*" >> "$FAKE_LOG"
 exit 0
+`,
+  timeout: `#!/usr/bin/env bash
+echo "timeout $*" >> "$FAKE_LOG"
+if [ "$1" = -k ]; then shift 2; fi
+shift
+exec "$@"
+`,
+  awk: `#!/usr/bin/env bash
+[ -z "\${FAKE_AWK_FAILS:-}" ] || exit 1
+exec /usr/bin/awk "$@"
 `,
 };
 
@@ -122,7 +169,9 @@ function setUp() {
       temp: readdirSync(temp),
     };
   };
-  return { run };
+  const readEnv = () => readFileSync(path.join(root, 'deploy/.env'), 'utf8');
+  const deployFiles = () => readdirSync(path.join(root, 'deploy'), { encoding: 'utf8' });
+  return { run, readEnv, deployFiles };
 }
 
 describe('deploy.sh', () => {
@@ -153,6 +202,15 @@ describe('deploy.sh', () => {
     expect(result.calls).not.toContain('docker');
   });
 
+  it('refuses a tag without the compose file and changes nothing', () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_TAG_WITHOUT_COMPOSE: '1' });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('has no deploy/compose.yml');
+    expect(result.calls).not.toContain('checkout');
+    expect(result.calls).not.toContain('docker');
+  });
+
   it('deploys the files and the image of the tag', () => {
     const { run } = setUp();
     const result = run('v0.2.0');
@@ -162,9 +220,30 @@ describe('deploy.sh', () => {
     expect(result.env).toContain(`APP_IMAGE=${newImage}\n`);
     expect(result.env).not.toContain(previousImage);
     expect(result.env).toContain("ADMIN_PASSWORD_HASH='$2a$14$hash'\n");
-    expect(result.calls).toMatch(
-      /git -C \S+ fetch --tags origin\n[\s\S]*git -C \S+ checkout --detach refs\/tags\/v0\.2\.0\ndocker compose pull app\ndocker compose exec -T app node -e [\s\S]*\/data\/backups\/pre-v0\.2\.0-\d{8}T\d{6}Z\.db 3\ndocker compose up -d --force-recreate --wait\ncurl -fsS --max-time 5 -o \/dev\/null https:\/\/planner\.example\.test\/api\/health\ndocker image prune -af\n/,
-    );
+    const fragments = [
+      /git -C \S+ fetch --tags origin\n/,
+      /git -C \S+ cat-file -e \S+:deploy\/compose\.yml\n/,
+      /docker compose --project-directory \S+ -f - config -q\n/,
+      /docker compose --project-directory \S+ -f - pull --policy missing caddy litestream\n/,
+      /docker compose --project-directory \S+ -f - pull app\n/,
+      /docker compose ps -q --status running app\n/,
+      /docker compose exec -T app node -e [\s\S]*\/data\/backups\/pre-v0\.2\.0-\d{8}T\d{6}Z\.db 3\n/,
+      /git -C \S+ checkout --detach refs\/tags\/v0\.2\.0\n/,
+      /docker compose up -d --force-recreate --wait --pull never\n/,
+      /curl -fsS --max-time 5 -o \/dev\/null https:\/\/planner\.example\.test\/api\/health\n/,
+      /docker image prune -af\n/,
+    ];
+    let position = 0;
+    for (const fragment of fragments) {
+      const found = result.calls.slice(position).match(fragment);
+      expect(found, String(fragment)).not.toBeNull();
+      position += found.index + found[0].length;
+    }
+    expect(result.calls.match(new RegExp(`^APP_IMAGE=${newImage}$`, 'gm'))).toHaveLength(3);
+    expect(result.calls).toMatch(/show refs\/tags\/v0\.2\.0:deploy\/compose\.yml\n/);
+    expect(result.calls).toContain('timeout -k 30 300 docker compose --project-directory');
+    expect(result.calls).toContain('timeout -k 30 300 docker compose exec -T app');
+    expect(result.calls).not.toContain('compose run');
     expect(result.output).toContain('deployed v0.2.0 at v0.2.0');
   });
 
@@ -191,13 +270,114 @@ describe('deploy.sh', () => {
     expect(result.temp).toEqual([]);
   });
 
-  it('rolls back when the snapshot fails, before the new image starts', () => {
+  it('retries the pull and deploys when a later attempt succeeds', () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_PULL_FAILS: '2' });
+    expect(result.status).toBe(0);
+    expect(result.calls.match(/^docker .* pull app$/gm)).toHaveLength(3);
+    expect(result.calls.match(/^sleep 30$/gm)).toHaveLength(2);
+    expect(result.head).toBe('v0.2.0');
+  });
+
+  it('stops before any change when every pull attempt fails', () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_PULL_FAILS: '3' });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('stopped before any change (pull failed)');
+    expect(result.calls.match(/^docker .* pull app$/gm)).toHaveLength(3);
+    expect(result.calls).not.toContain('compose exec');
+    expect(result.head).toBe('previous-commit');
+    expect(result.env).toContain(`APP_IMAGE=${previousImage}\n`);
+    expect(result.calls).not.toContain('checkout');
+    expect(result.calls).not.toContain('compose up');
+    expect(result.calls).not.toContain('image prune');
+    expect(result.temp).toEqual([]);
+  });
+
+  it("stops before any change when the tag's compose file is invalid", () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_CONFIG_FAILS: '1' });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('stopped before any change (config failed)');
+    expect(result.calls).not.toMatch(/^docker .* pull /m);
+    expect(result.calls).not.toContain('timeout');
+    expect(result.calls).not.toContain('compose exec');
+    expect(result.head).toBe('previous-commit');
+    expect(result.env).toContain(`APP_IMAGE=${previousImage}\n`);
+    expect(result.calls).not.toContain('checkout');
+    expect(result.calls).not.toContain('compose up');
+    expect(result.calls).not.toContain('image prune');
+    expect(result.temp).toEqual([]);
+  });
+
+  it('snapshots through a one-off container when the app is not running', () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_APP_NOT_RUNNING: '1' });
+    expect(result.status).toBe(0);
+    expect(result.calls).toContain(
+      'timeout -k 30 300 docker compose run --rm --no-deps -T --entrypoint node app',
+    );
+    expect(result.calls).not.toContain('compose exec');
+    expect(result.output).toContain('deployed v0.2.0');
+  });
+
+  it('stops before any change when git show fails inside the config step', () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_SHOW_FAILS: '1' });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('stopped before any change (config failed)');
+    expect(result.head).toBe('previous-commit');
+    expect(result.env).toContain(`APP_IMAGE=${previousImage}\n`);
+    expect(result.calls).not.toContain('compose up');
+  });
+
+  it('stops before any change when the checkout fails', () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_CHECKOUT_FAILS: '1' });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('stopped before any change (checkout failed)');
+    expect(result.head).toBe('previous-commit');
+    expect(result.env).toContain(`APP_IMAGE=${previousImage}\n`);
+    expect(result.calls).not.toContain('compose up');
+    expect(result.calls).not.toContain('image prune');
+    expect(result.temp).toEqual([]);
+  });
+
+  it('rolls back when the recreate with the new image fails', () => {
+    const { run } = setUp();
+    const result = run('v0.2.0', { FAKE_UP_FAILS: '1' });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('rolled back to previous-commit');
+    expect(result.head).toBe('previous-commit');
+    expect(result.env).toContain(`APP_IMAGE=${previousImage}\n`);
+    expect(result.calls).not.toContain('image prune');
+  });
+
+  it('leaves .env byte-identical when it cannot be rewritten', () => {
+    const { run, readEnv, deployFiles } = setUp();
+    const before = readEnv();
+    const result = run('v0.2.0', { FAKE_AWK_FAILS: '1' });
+    expect(result.status).toBe(2);
+    expect(result.env).toBe(before);
+    expect(result.calls).not.toContain('compose up');
+    expect(result.calls).not.toContain('image prune');
+    expect(result.temp).toEqual([]);
+    expect(deployFiles().filter((name) => name.startsWith('.env.'))).toEqual([]);
+  });
+
+  it('stops before any change when the snapshot fails', () => {
     const { run } = setUp();
     const result = run('v0.2.0', { FAKE_SNAPSHOT_FAILS: '1' });
     expect(result.status).toBe(1);
+    expect(result.output).toContain('stopped before any change (snapshot failed)');
+    expect(result.calls).toContain('compose exec -T app');
+    expect(result.calls).not.toContain('compose run');
     expect(result.head).toBe('previous-commit');
     expect(result.env).toContain(`APP_IMAGE=${previousImage}\n`);
-    expect(result.calls.match(/compose up/g)).toHaveLength(1);
+    expect(result.calls).not.toContain('checkout');
+    expect(result.calls).not.toContain('compose up');
+    expect(result.calls).not.toContain('image prune');
+    expect(result.temp).toEqual([]);
   });
 
   it('prints the restore steps and leaves the database alone when the rollback is unhealthy too', () => {

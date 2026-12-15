@@ -169,7 +169,7 @@ from the repository root.
     has no live session and turns it off after `LIMITS.orphanedLinkMinutes`; drops players
     watching without a hero past `LIMITS.watchingMinutes` and player streams without an action
     for `LIMITS.idleStreamHours`; closes DM streams of ended sessions; deletes daily stats and
-    error reports past retention.
+    error reports past retention and sessions expired more than 14 days ago.
   - With `ADMIN_PAGE=1`: the status page `/admin` (`src/admin/`, version from `APP_VERSION`,
     default `dev`) and `GET /api/health/checks` (200 while no check is red, else 503); without
     it both answer 404. `/admin` has no login of its own.

@@ -122,7 +122,9 @@ Commands run as root: log in as `root` until step 1 restarts SSH, afterwards as 
 6. **Registry check.** As `deploy`: `docker pull "$(sed -n 's/^APP_IMAGE=//p' .env)"`. When ghcr.io
    does not answer from the server, move the image by hand: `docker pull
    --platform linux/amd64 <image>`, `docker save <image> | gzip` and `scp` on the operator's
-   machine (the image is multi-arch), `docker load` on the server.
+   machine (the image is multi-arch), `docker load` on the server. Also `docker pull` the `caddy`
+   and `litestream` images of `compose.yml` (Docker Hub): a `docker save`/`docker load` copy
+   carries no repo digest and does not satisfy a digest-pinned image.
 
 7. **Secrets.** As `deploy`, run `openssl rand -hex 32` twice, then `nano .env` and fill in:
    - `DOMAIN`: the bare domain, e.g. `planner.example.com`;
@@ -209,13 +211,20 @@ as `deploy` through the deploy key ([Deploy key](#deploy-key)); the script's out
 and its exit code the result ([Deploy exit codes](#deploy-exit-codes)).
 
 `deploy.sh` refuses to run beside another deploy (`/opt/combat-planner/.deploy.lock`) and refuses a
-tag without `deploy/deploy.sh`. It checks out the tag, pulls the image, snapshots the database
+tag without `deploy/deploy.sh` or `deploy/compose.yml`. It touches nothing until the tag's images
+are local and the data is saved: it validates the tag's `compose.yml` (`config`) and pulls its
+images in two pulls: `caddy` and `litestream` with `--policy missing` (digest-pinned, Docker Hub),
+then `app` with the default policy (ghcr.io, so a re-pushed tag is refreshed). Each pull has 3
+attempts of up to 5 min (`timeout -k 30`), 30 s apart. Relative paths in the tag's `compose.yml`
+resolve against the running checkout during `config` and `pull`. It then snapshots the database
 through the running app into the `data` volume (`/data/backups/pre-<tag>-<UTC time>.db`, the newest
-3 stay), sets `APP_IMAGE` in `.env`, recreates the containers and retries
+3 stay; limited to 5 min), through a one-off `docker compose run` when the app is not running. Only
+then it checks out the tag (a failed checkout stops the deploy before any change), sets `APP_IMAGE` in `.env`, recreates the containers with `--pull never` and retries
 `<BETTER_AUTH_URL>/api/health` 12 times, 5 s apart. On success it runs `docker image prune -af`.
-On failure it checks out the previous commit, restores the previous `APP_IMAGE` and recreates the
-containers. It runs from a copy of itself taken before the checkout, so a change to `deploy.sh`
-applies from the next deploy.
+On failure after the checkout it checks out the previous commit, restores the previous `APP_IMAGE`
+and recreates the containers. It runs from a copy of itself taken before the checkout, so a change
+to `deploy.sh` applies from the next deploy: the release that ships a `deploy.sh` change deploys
+with the previous script.
 
 Run `docker image prune -af` by hand only while the stack is up: with no containers it also
 removes the `caddy` and `litestream` images, and the stack then needs Docker Hub and ghcr.io.
@@ -305,7 +314,7 @@ As `deploy`, in `/opt/combat-planner/deploy`:
    container only when the container is recreated):
 
    ```sh
-   docker compose pull app && docker compose up -d --force-recreate --wait
+   docker compose pull --policy missing && docker compose up -d --force-recreate --wait
    curl -fsS https://<domain>/api/health
    ```
 
@@ -356,9 +365,14 @@ docker compose up -d
   SSH exited 255 (host key mismatch against `DEPLOY_KNOWN_HOSTS`, wrong deploy key, server
   unreachable). Nothing was changed on the server.
 - **1, `refused: …`**: nothing changed; the line names the cause (not a `vX.Y.Z` tag, another
-  deploy running, a tag without `deploy/deploy.sh`). Fix it and run again.
-- **1, `rolled back to <commit> (<image>)`**: the new release failed (pull, snapshot or health
-  check) and the previous one runs again. Find the cause in the job log and `docker compose logs
+  deploy running, a tag without `deploy/deploy.sh` or `deploy/compose.yml`). Fix it and run again.
+- **1, `stopped before any change (config|pull|snapshot|checkout failed)`**: no container, checkout
+  or `.env` was changed. `config`: the tag's `compose.yml` is invalid, or the tag needs a variable
+  that the server's `deploy/.env` lacks. `pull`: the registry is not
+  reachable from the server (step 6 of [First setup](#first-setup)). `snapshot`: read
+  `docker compose logs app`.
+- **1, `rolled back to <commit> (<image>)`**: the new release failed (recreate or health check)
+  and the previous one runs again. Find the cause in the job log and `docker compose logs
   app`. The new release may have migrated the database before it failed; when the old release
   misbehaves on it, restore the [pre-deploy snapshot](#restore-from-the-pre-deploy-snapshot).
 - **1, any other message**: a git command failed before the containers were touched.
