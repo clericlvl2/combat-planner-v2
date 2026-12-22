@@ -19,16 +19,16 @@ importers:
         version: 1.65.2
       '@storybook/addon-docs':
         specifier: 10.6.3
-        version: 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))
+        version: 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))
       '@storybook/addon-mcp':
         specifier: 10.6.3
-        version: 10.6.3(e893d566c7ac66608c75f159c4ac3b5c)
+        version: 10.6.3(bb2e3c780a95427646f0a40a3c764398)
       '@storybook/addon-vitest':
         specifier: 10.6.3
-        version: 10.6.3(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))(vitest@5.1.0)
+        version: 10.6.3(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))(vitest@5.1.0)
       '@storybook/react-vite':
         specifier: 10.6.3
-        version: 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))(typescript@7.0.2)
+        version: 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))(typescript@7.1.2)
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
@@ -37,13 +37,13 @@ importers:
         version: 6.0.2
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+        version: 6.3.1(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       '@vitest/browser-playwright':
         specifier: 5.1.0
-        version: 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0)
+        version: 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0)
       i18next:
-        specifier: ^27.2.12
-        version: 27.2.12(typescript@7.0.2)
+        specifier: ^27.2.15
+        version: 27.2.15(typescript@7.1.2)
       playwright:
         specifier: 1.65.2
         version: 1.65.2
@@ -58,22 +58,22 @@ importers:
         version: 7.0.1(postcss@8.5.35)
       storybook:
         specifier: 10.6.3
-        version: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+        version: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       storybook-addon-remix-react-router:
         specifier: ^7.0.1
-        version: 7.0.1(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))
+        version: 7.0.1(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vite:
         specifier: npm:@voidzero-dev/vite-plus-core@1.5.1
-        version: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+        version: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
       vite-plus:
         specifier: 1.5.1
-        version: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)
+        version: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)
       vitest:
         specifier: 5.1.0
-        version: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+        version: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
 
   apps/server:
     dependencies:
@@ -84,20 +84,20 @@ importers:
         specifier: workspace:*
         version: link:../../packages/domain
       '@hono/node-server':
-        specifier: ^2.1.11
-        version: 2.1.11(hono@5.0.1)
+        specifier: ^2.1.13
+        version: 2.1.13(hono@5.0.3)
       better-auth:
-        specifier: ^1.7.30
-        version: 1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
+        specifier: ^1.7.31
+        version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9)
+        version: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10)
       hono:
-        specifier: ^5.0.1
-        version: 5.0.1
+        specifier: ^5.0.3
+        version: 5.0.3
     devDependencies:
       '@types/better-sqlite3':
         specifier: ^9.6.0
@@ -128,16 +128,16 @@ importers:
         version: 5.3.1
       '@mantine/core':
         specifier: ^9.9.1
-        version: 9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/hooks':
         specifier: ^9.9.1
         version: 9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-query':
-        specifier: ^5.108.7
-        version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^5.108.9
+        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
       i18next:
-        specifier: ^27.2.12
-        version: 27.2.12(typescript@7.0.2)
+        specifier: ^27.2.15
+        version: 27.2.15(typescript@7.1.2)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -146,29 +146,29 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-i18next:
         specifier: ^18.0.3
-        version: 18.0.3(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.3(@types/react@19.3.4)(i18next@27.2.15(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-router:
-        specifier: ^8.5.4
-        version: 8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^8.5.5
+        version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ulid:
         specifier: ^3.0.2
         version: 3.0.2
     devDependencies:
       '@types/react':
-        specifier: ^19.3.3
-        version: 19.3.3
+        specifier: ^19.3.4
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+        version: 6.3.1(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       vite:
         specifier: npm:@voidzero-dev/vite-plus-core@1.5.1
-        version: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+        version: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
       vite-plus:
         specifier: 1.5.1
-        version: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)
+        version: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)
 
   packages/api:
     dependencies:
@@ -177,19 +177,19 @@ importers:
         version: link:../domain
       '@hono/zod-validator':
         specifier: ^0.9.1
-        version: 0.9.1(hono@5.0.1)(zod@4.6.7)
+        version: 0.9.1(hono@5.0.3)(zod@4.6.7)
       better-auth:
-        specifier: ^1.7.30
-        version: 1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
+        specifier: ^1.7.31
+        version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9)
+        version: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10)
       hono:
-        specifier: ^5.0.1
-        version: 5.0.1
+        specifier: ^5.0.3
+        version: 5.0.3
       ulid:
         specifier: ^3.0.2
         version: 3.0.2
@@ -235,19 +235,19 @@ importers:
         version: 5.3.1
       '@mantine/core':
         specifier: ^9.9.1
-        version: 9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/hooks':
         specifier: ^9.9.1
         version: 9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tabler/icons-react':
-        specifier: ^3.57.0
-        version: 3.57.0(react@19.3.1)
+        specifier: ^3.60.0
+        version: 3.60.0(react@19.3.1)
       '@tanstack/react-query':
-        specifier: ^5.108.7
-        version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^5.108.9
+        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
       i18next:
-        specifier: ^27.2.12
-        version: 27.2.12(typescript@7.0.2)
+        specifier: ^27.2.15
+        version: 27.2.15(typescript@7.1.2)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -256,23 +256,23 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-i18next:
         specifier: ^18.0.3
-        version: 18.0.3(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.3(@types/react@19.3.4)(i18next@27.2.15(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-qr-code:
         specifier: ^2.2.0
         version: 2.2.0(react@19.3.1)
       react-router:
-        specifier: ^8.5.4
-        version: 8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^8.5.5
+        version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ulid:
         specifier: ^3.0.2
         version: 3.0.2
     devDependencies:
       '@types/react':
-        specifier: ^19.3.3
-        version: 19.3.3
+        specifier: ^19.3.4
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
 
 packages:
 
@@ -350,8 +350,8 @@ packages:
     resolution: {integrity: sha512-mE7CnaDw8d6YZeACu9N6OVAI/XJ0G4QmWGBfQ0jC+1UOvZheAwPeygLhDZ1sCce9lR4q/NuCfa4r6Jqs86Mgcg==}
     engines: {node: '>=6.9.0'}
 
-  '@better-auth/core@1.7.30':
-    resolution: {integrity: sha512-Pt9k3Ovf23BTkBIJWmcC0DQtnE+5tkL6Tw5mIRCBQcd3qEos+Bfac23FYYlRM+vN3h8T3Fk6vuAuUGdInPNV/w==}
+  '@better-auth/core@1.7.31':
+    resolution: {integrity: sha512-CaviFqhCgLB4gBqxFMwE41nxh1AULmtCaddDyZsppAGMm0NDYiLVIQNoLpN80X8qO9CfXheEZth4t1PCX0LAVg==}
     peerDependencies:
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       '@better-fetch/fetch': 1.3.3
@@ -364,46 +364,46 @@ packages:
       '@opentelemetry/api':
         optional: true
 
-  '@better-auth/drizzle-adapter@1.7.30':
-    resolution: {integrity: sha512-aj59o3KfdnzlgFpoCEg0cgLTCqxq0o5i9YGhjMb4d9csvCCxmIzO/4KA22d+qYtk4bFraFE4nscRQg1pcKbtWA==}
+  '@better-auth/drizzle-adapter@1.7.31':
+    resolution: {integrity: sha512-UyqcnIVP2lFqMxKsCJBjs0KWYiVhXu7pF6iYBHdVgn2r5ID9CizpOhf5IciMncph+rGkLrl/w33wNPWiLaSxwg==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       drizzle-orm: ^0.45.2 || >=1.0.0-rc.1 <2.0.0
     peerDependenciesMeta:
       drizzle-orm:
         optional: true
 
-  '@better-auth/kysely-adapter@1.7.30':
-    resolution: {integrity: sha512-Nu/wJ0cWyzm6XNwlEJnyS8JkabwDGz5QAdXsxYcN3pUWZYYSLYI5pmeVpn32DS+0NTieachiaHYHNTQk9SjaMA==}
+  '@better-auth/kysely-adapter@1.7.31':
+    resolution: {integrity: sha512-n4W1oA5781PsQ4bIn2GFDENYDRUVIG4J31NGiQzYUvsWRhoobFXyJD6y1/KcIi0GYPp+9DTSfYJATavTawgATw==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       kysely: ^0.28.17 || ^0.29.0
     peerDependenciesMeta:
       kysely:
         optional: true
 
-  '@better-auth/memory-adapter@1.7.30':
-    resolution: {integrity: sha512-0I1KKw0nISSo0W8lwMPdZf8dv13vQ1AKlwpwoB+1L6UOBG5YjXjD1blePFNB9KGYDQ+FqS1Xt9xHIG5QtrbcUg==}
+  '@better-auth/memory-adapter@1.7.31':
+    resolution: {integrity: sha512-G21P3oW3WPKsPnA+gMWWWuRTUYPuq/gG6R2/ih24I0dJuXQ3Gy6MRG5N4owez2zEMXcHPBuFo8Ci9Ij8ltwgKA==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
 
-  '@better-auth/mongo-adapter@1.7.30':
-    resolution: {integrity: sha512-ShSBIT0PtmjMql4HWtGB/QhwE16eF9fRb3bqXz7gCf5nHIh1Qd5Vq+NotMiHWP7m8Mdqy67ftUHcw2bi69MQ6w==}
+  '@better-auth/mongo-adapter@1.7.31':
+    resolution: {integrity: sha512-n+/2quaeF/4Y6Zl9ydxnZ9IShBafnZxjYJ+FJTvd6IF6L8ZWB7NJoomc5gjdglYqunNEjRoKScPSyCZ4DJLlwg==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       mongodb: ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       mongodb:
         optional: true
 
-  '@better-auth/prisma-adapter@1.7.30':
-    resolution: {integrity: sha512-PwdWdJrhe51dH5SX1h0LvLVMao9IXEfeXhGGCGmEk9cOTC9wCUT/N16xditxFDSnehkFIJoeyoy3dj3HFu2FwQ==}
+  '@better-auth/prisma-adapter@1.7.31':
+    resolution: {integrity: sha512-1t5hg4R6ALmtk905vUSdW/L/scPONvFDpZ+Cq5TEIhNu3U/FGlhfD5TSOdD+IoYuRr9pSr7FgEKbllLbg/q3OQ==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       '@prisma/client': ^5.0.0 || ^6.0.0 || ^7.0.0
       prisma: ^5.0.0 || ^6.0.0 || ^7.0.0
@@ -413,15 +413,15 @@ packages:
       prisma:
         optional: true
 
-  '@better-auth/telemetry@1.7.30':
-    resolution: {integrity: sha512-lTHM9/lDjzJ8qXgYH6TxcrPJ0yPKOZuQxFwNjTt7aaKi6iv4yP7szc/tHycswieg+ePhiSjBkqmzJLI5QbGllA==}
+  '@better-auth/telemetry@1.7.31':
+    resolution: {integrity: sha512-FF3sZjJpBwfU7WQTHpfuvFLALz1Z3H6jvH+heqkwXWQQ8EoLDxJ6Xcw1hyeOkQ4skhvTfqWAMq34CZOQqG0WRQ==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       '@better-fetch/fetch': 1.3.3
 
-  '@better-auth/utils@0.5.2':
-    resolution: {integrity: sha512-EGmQ2H+kKxmGoCZdRJTwQXQfTxN7N8x+ILYxRv42EscBNtHIyvSTRzeB/8GNfq26O3AK0ypqGhLc2cVQAyw7og==}
+  '@better-auth/utils@0.5.3':
+    resolution: {integrity: sha512-UnfEmnnjA7guhVS3Z4R4y1yOA1AZPoST/4W/BVTSQK3cEjnnmh7QEStC7cGMkV2J3jRS1EoyfnnohzatpC/nTw==}
 
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
@@ -800,8 +800,8 @@ packages:
   '@fontsource/unbounded@5.3.1':
     resolution: {integrity: sha512-X1xvgcIEPHZ3CdsDlp/s7F8LNNg6IzuIuGKqd8QU6MHcrD9J2+AL3kcb/KO8M+4mS4aS9fEnKrEGWDt4sSK0Ew==}
 
-  '@hono/node-server@2.1.11':
-    resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
+  '@hono/node-server@2.1.13':
+    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
@@ -876,8 +876,8 @@ packages:
     resolution: {integrity: sha512-8GB6VZwFrAex77/Mu3UBHhoTKxod8lc0yXxoGyhhyp9uXDLBVE4LoIQCJyOcQInmU7s7GcT0jqa3Vm7aTu7Xww==}
     engines: {node: '>= 20.19.0'}
 
-  '@noble/hashes@2.5.0':
-    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+  '@noble/hashes@2.5.1':
+    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
     engines: {node: '>= 20.19.0'}
 
   '@oxc-parser/binding-android-arm-eabi@0.127.0':
@@ -1514,19 +1514,19 @@ packages:
       typescript:
         optional: true
 
-  '@tabler/icons-react@3.57.0':
-    resolution: {integrity: sha512-0qd1e536Ds01WW8ZzsCQKKVuDja0IRleJ7F5kCwu5sNOOBL/943K7hykKfJaYe6d5k1kwpRaZD3/0S1nAQuQPw==}
+  '@tabler/icons-react@3.60.0':
+    resolution: {integrity: sha512-A9FnJKTUQV76akd5hs+v6VdyJYa7fm6lJqzHAuRovCnB2a0S4F9CaM5awhazHiP9JSGk+hGHBj4WZs0X7g5MEQ==}
     peerDependencies:
       react: '>= 16'
 
-  '@tabler/icons@3.57.0':
-    resolution: {integrity: sha512-hopwQR9//iYIT/f6eyoDuXRkE2T9HuaX7EnAWytzEXlzCDll4OC676pPLiUsnNwg0WuLO1YHPvkUlDZ3wwE3Ow==}
+  '@tabler/icons@3.60.0':
+    resolution: {integrity: sha512-2oeGU2JMCYa8H4jBDmXYRywgKJokKq649wlYFK4M0u0yCYciPKNTujL8O+ENF/wIqviI3nECRvv9s5Yy7nrjhQ==}
 
-  '@tanstack/query-core@5.108.7':
-    resolution: {integrity: sha512-xtKF9iDnfshAv9PCytGLAjt7CmZASPhDLa+7CacrrvvAo4ZEMyIlYxM0hcXHsWjoMzbLuPlqcgungQibpaDsyA==}
+  '@tanstack/query-core@5.108.9':
+    resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
 
-  '@tanstack/react-query@5.108.7':
-    resolution: {integrity: sha512-vM3UWn7Q+0GYWrYl3ijwJMr6M77tbZfxNZjnsgT2yYAbr3D5jL7JqfLS/yWCICeAc3TWLCIvshTxH0i3+vqL5A==}
+  '@tanstack/react-query@5.108.9':
+    resolution: {integrity: sha512-YXyY8FDAJhBCoHvvHjbNCHsjIOgUMNMMmzrV+SMGzkMrLtxFOgPP7C0bvtEOQhYFmNqWVQa07xf93IbaX8aiww==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -1618,128 +1618,134 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/resolve@1.20.6':
     resolution: {integrity: sha512-A4STmOXPhMUtHH+S6ymgE2GiBSMqf4oTvcQZMcHzokuTLVYzXTB8ttjcgxOVaAp2lGwEdzZ0J+cRbbeevQj1UQ==}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
-    resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [aix]
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
-    resolution: {integrity: sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==}
+  '@typescript/typescript-android-arm64@7.1.2':
+    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.0.2':
-    resolution: {integrity: sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==}
+  '@typescript/typescript-darwin-x64@7.1.2':
+    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
-    resolution: {integrity: sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==}
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [freebsd]
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
-    resolution: {integrity: sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==}
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [freebsd]
 
-  '@typescript/typescript-linux-arm64@7.0.2':
-    resolution: {integrity: sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==}
+  '@typescript/typescript-linux-arm64@7.1.2':
+    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.0.2':
-    resolution: {integrity: sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==}
+  '@typescript/typescript-linux-arm@7.1.2':
+    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-loong64@7.0.2':
-    resolution: {integrity: sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==}
+  '@typescript/typescript-linux-loong64@7.1.2':
+    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
     engines: {node: '>=16.20.0'}
     cpu: [loong64]
     os: [linux]
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
-    resolution: {integrity: sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==}
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
     engines: {node: '>=16.20.0'}
     cpu: [mips64el]
     os: [linux]
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
-    resolution: {integrity: sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==}
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [linux]
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
-    resolution: {integrity: sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==}
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
     engines: {node: '>=16.20.0'}
     cpu: [riscv64]
     os: [linux]
 
-  '@typescript/typescript-linux-s390x@7.0.2':
-    resolution: {integrity: sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==}
+  '@typescript/typescript-linux-s390x@7.1.2':
+    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
     engines: {node: '>=16.20.0'}
     cpu: [s390x]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.0.2':
-    resolution: {integrity: sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==}
+  '@typescript/typescript-linux-x64@7.1.2':
+    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==}
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [netbsd]
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
-    resolution: {integrity: sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+T/FyA==}
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [netbsd]
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-APT8+ClYnuYm1u9+kgGXoMj2VzWzcymwh2gNSQVySHfkRDGOTVkoWLjCmOQSaO+PoqQ57B0flRp9SA+7GnnkzQ==}
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [openbsd]
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
-    resolution: {integrity: sha512-yX7s+Q0Dln0Dt9tEzZsAjXXR/+ytBM7AlglaqyeMPxQszJ1JhlJdZ6jLA+IzldHtflX81em7lDao1xXu+aRRkg==}
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [openbsd]
 
-  '@typescript/typescript-sunos-x64@7.0.2':
-    resolution: {integrity: sha512-dLJDGaLZ1D4HPQn62u1n8mBDkJREwMsAkCdkwd4Ieqw+x3TUyTsqY0YiBCtE6H6OzzgGk3iuZ3vFWRS+E8/d1g==}
+  '@typescript/typescript-sunos-x64@7.1.2':
+    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [sunos]
 
-  '@typescript/typescript-win32-arm64@7.0.2':
-    resolution: {integrity: sha512-Gyl1Vy6OsWesLzmq+EP0Fb7b4Nid5232AvcA2SFcdYreldpNtYFFofPjnt62y9hQy7VTaZp65ICJjuAQRaVcIQ==}
+  '@typescript/typescript-win32-arm64@7.1.2':
+    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-x64@7.0.2':
-    resolution: {integrity: sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g==}
+  '@typescript/typescript-win32-x64@7.1.2':
+    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -2055,8 +2061,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  better-auth@1.7.30:
-    resolution: {integrity: sha512-bUt7ZTJzSMkfWRclG1BQavhI4JQnPyucsnL35e27se8n6hUcr7j08oZ7bO4jiT7A58D/4iQLF0d4+u2i/0ifeA==}
+  better-auth@1.7.31:
+    resolution: {integrity: sha512-TfrkmNSNjK+EqOr3yyul66CpYbuNo9mjQdjcZLkbwKugdgWQTX8v39QOpSrL/awmMGgFJ5K8P+qPZumqv8qR6g==}
     peerDependencies:
       '@lynx-js/react': '*'
       '@prisma/client': ^5.0.0 || ^6.0.0 || ^7.0.0
@@ -2421,15 +2427,15 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@5.0.1:
-    resolution: {integrity: sha512-siurwv4W+0FS3eK2HSrvq01HB3HPC4dQCKtjiKVArZfCFgZldKjAqjrSJwjGTFY3oDjOrholT29hcV/VzMiiWw==}
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
     engines: {node: '>=22.12.0'}
 
   html-parse-stringify@4.0.1:
     resolution: {integrity: sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==}
 
-  i18next@27.2.12:
-    resolution: {integrity: sha512-4jpNA4vesbGXIvhT4Y6DjdjhrqLFGIzFdFbg5KiOtkFk33dHRcllrfb5bJHLSK2ZSOFIhfqAYZtBZJ2MaEQrnw==}
+  i18next@27.2.15:
+    resolution: {integrity: sha512-DugSlmNSb3gaEa7Hm+DZgAJGx8D6U35fadkAbVHTwxL6JGOPX3yS7QfkAFwxzThl2xOoVk1CSRdaLazQ7wm+Ww==}
     engines: {node: '>=22'}
     peerDependencies:
       typescript: ^5 || ^6 || ^7
@@ -2481,8 +2487,8 @@ packages:
   jsonc-parser@3.3.1:
     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
 
-  kysely@0.29.9:
-    resolution: {integrity: sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==}
+  kysely@0.29.10:
+    resolution: {integrity: sha512-iA90P/U8gpUd2LNn3rm4Y+aZnOdBkN+AWzHHgBPe8tVNC3BtOvmMY1uYngwFSK/bZ71a9b6EXY8hoEwAt2rgNA==}
     engines: {node: '>=22.0.0'}
 
   lightningcss-android-arm64@1.33.0:
@@ -2827,8 +2833,8 @@ packages:
       '@types/react':
         optional: true
 
-  react-router@8.5.4:
-    resolution: {integrity: sha512-3ZBpdF373JnGSbLLCleX0lLtBlazee2wglvSiyA1R0WARYs/hXHgWpkvkPBaysDYXnAYtRoaOsZtrwAV5SrQlQ==}
+  react-router@8.5.5:
+    resolution: {integrity: sha512-32uuYM/Yc647w2J5x/nbT+WNZbdoqGdUegH0Pg51nXEGdrt5VppHQzQ1V4cACcFMpdf00ohQw16eCGZwpJvATg==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@types/react': '>=19.2.0'
@@ -3036,8 +3042,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  typescript@7.0.2:
-    resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
+  typescript@7.1.2:
+    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -3298,55 +3304,55 @@ snapshots:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
 
-  '@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)':
+  '@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)':
     dependencies:
-      '@better-auth/utils': 0.5.2
+      '@better-auth/utils': 0.5.3
       '@better-fetch/fetch': 1.3.3
       '@standard-schema/spec': 1.1.0
       better-call: 1.4.6(zod@4.6.7)
       jose: 6.3.1
-      kysely: 0.29.9
+      kysely: 0.29.10
       nanostores: 1.5.5
       zod: 4.6.7
 
-  '@better-auth/drizzle-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9))':
+  '@better-auth/drizzle-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10))':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.3
     optionalDependencies:
-      drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9)
+      drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10)
 
-  '@better-auth/kysely-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(kysely@0.29.9)':
+  '@better-auth/kysely-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(kysely@0.29.10)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.3
     optionalDependencies:
-      kysely: 0.29.9
+      kysely: 0.29.10
 
-  '@better-auth/memory-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)':
+  '@better-auth/memory-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.3
 
-  '@better-auth/mongo-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)':
+  '@better-auth/mongo-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.3
 
-  '@better-auth/prisma-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)':
+  '@better-auth/prisma-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.3
 
-  '@better-auth/telemetry@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)':
+  '@better-auth/telemetry@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.3
       '@better-fetch/fetch': 1.3.3
 
-  '@better-auth/utils@0.5.2':
+  '@better-auth/utils@0.5.3':
     dependencies:
-      '@noble/hashes': 2.5.0
+      '@noble/hashes': 2.5.1
 
   '@better-fetch/fetch@1.3.3': {}
 
@@ -3583,22 +3589,22 @@ snapshots:
 
   '@fontsource/unbounded@5.3.1': {}
 
-  '@hono/node-server@2.1.11(hono@5.0.1)':
+  '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
-      hono: 5.0.1
+      hono: 5.0.3
 
-  '@hono/zod-validator@0.9.1(hono@5.0.1)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@5.0.3)(zod@4.6.7)':
     dependencies:
-      hono: 5.0.1
+      hono: 5.0.3
       zod: 4.6.7
 
-  '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(typescript@7.0.2)':
+  '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(typescript@7.1.2)':
     dependencies:
       glob: 13.0.7
-      react-docgen-typescript: 2.4.0(typescript@7.0.2)
-      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+      react-docgen-typescript: 2.4.0(typescript@7.1.2)
+      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -3619,7 +3625,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@mantine/core@9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/core@9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/hooks': 9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3627,7 +3633,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-number-format: 5.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-remove-scroll: 2.7.2(@types/react@19.3.3)(react@19.3.1)
+      react-remove-scroll: 2.7.2(@types/react@19.3.4)(react@19.3.1)
       type-fest: 5.10.0
     transitivePeerDependencies:
       - '@types/react'
@@ -3637,10 +3643,10 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1)':
+  '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.14
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       react: 19.3.1
 
   '@mjackson/form-data-parser@0.4.0':
@@ -3669,7 +3675,7 @@ snapshots:
 
   '@noble/ciphers@2.5.0': {}
 
-  '@noble/hashes@2.5.0': {}
+  '@noble/hashes@2.5.1': {}
 
   '@oxc-parser/binding-android-arm-eabi@0.127.0':
     optional: true
@@ -3954,51 +3960,51 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-docs@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))':
+  '@storybook/addon-docs@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))':
     dependencies:
-      '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
+      '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@storybook/icons': 2.2.0(react@19.3.1)
-      '@storybook/react-dom-shim': 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))
+      '@storybook/react-dom-shim': 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       ts-dedent: 2.3.0
       unplugin: 2.3.11
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@storybook/addon-mcp@10.6.3(e893d566c7ac66608c75f159c4ac3b5c)':
+  '@storybook/addon-mcp@10.6.3(bb2e3c780a95427646f0a40a3c764398)':
     dependencies:
-      '@tmcp/adapter-valibot': 0.1.7(tmcp@1.20.1(typescript@7.0.2))(valibot@1.6.0(typescript@7.0.2))
-      '@tmcp/transport-http': 0.8.6(tmcp@1.20.1(typescript@7.0.2))
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
-      tmcp: 1.20.1(typescript@7.0.2)
-      valibot: 1.6.0(typescript@7.0.2)
+      '@tmcp/adapter-valibot': 0.1.7(tmcp@1.20.1(typescript@7.1.2))(valibot@1.6.0(typescript@7.1.2))
+      '@tmcp/transport-http': 0.8.6(tmcp@1.20.1(typescript@7.1.2))
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
+      tmcp: 1.20.1(typescript@7.1.2)
+      valibot: 1.6.0(typescript@7.1.2)
     optionalDependencies:
-      '@storybook/addon-vitest': 10.6.3(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))(vitest@5.1.0)
+      '@storybook/addon-vitest': 10.6.3(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))(vitest@5.1.0)
     transitivePeerDependencies:
       - '@tmcp/auth'
       - typescript
 
-  '@storybook/addon-vitest@10.6.3(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))(vitest@5.1.0)':
+  '@storybook/addon-vitest@10.6.3(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))(vitest@5.1.0)':
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     optionalDependencies:
-      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)
-      '@vitest/browser-playwright': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0)
-      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)
+      '@vitest/browser-playwright': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0)
+      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     transitivePeerDependencies:
       - react
 
-  '@storybook/builder-vite@10.6.3(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))':
+  '@storybook/builder-vite@10.6.3(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))':
     dependencies:
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       ts-dedent: 2.3.0
-      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
 
   '@storybook/global@5.0.0': {}
 
@@ -4006,69 +4012,69 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/react-dom-shim@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))':
+  '@storybook/react-dom-shim@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
 
-  '@storybook/react-vite@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))(typescript@7.0.2)':
+  '@storybook/react-vite@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))(typescript@7.1.2)':
     dependencies:
-      '@joshwooding/vite-plugin-react-docgen-typescript': 0.7.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(typescript@7.0.2)
+      '@joshwooding/vite-plugin-react-docgen-typescript': 0.7.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(typescript@7.1.2)
       '@rollup/pluginutils': 5.6.1
-      '@storybook/builder-vite': 10.6.3(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))
-      '@storybook/react': 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))(typescript@7.0.2)
+      '@storybook/builder-vite': 10.6.3(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))
+      '@storybook/react': 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))(typescript@7.1.2)
       empathic: 2.1.0
       magic-string: 1.4.5
       react: 19.3.1
       react-docgen: 8.0.5
       react-dom: 19.3.1(react@19.3.1)
       resolve: 1.22.14
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       tsconfig-paths: 4.2.0
-      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
       - rollup
       - supports-color
 
-  '@storybook/react@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))(typescript@7.0.2)':
+  '@storybook/react@10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))(typescript@7.1.2)':
     dependencies:
       '@storybook/global': 5.0.0
-      '@storybook/react-dom-shim': 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)))
+      '@storybook/react-dom-shim': 10.6.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)))
       react: 19.3.1
       react-docgen: 8.0.5
-      react-docgen-typescript: 2.4.0(typescript@7.0.2)
+      react-docgen-typescript: 2.4.0(typescript@7.1.2)
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
-      typescript: 7.0.2
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
+      typescript: 7.1.2
     transitivePeerDependencies:
       - supports-color
 
-  '@tabler/icons-react@3.57.0(react@19.3.1)':
+  '@tabler/icons-react@3.60.0(react@19.3.1)':
     dependencies:
-      '@tabler/icons': 3.57.0
+      '@tabler/icons': 3.60.0
       react: 19.3.1
 
-  '@tabler/icons@3.57.0': {}
+  '@tabler/icons@3.60.0': {}
 
-  '@tanstack/query-core@5.108.7': {}
+  '@tanstack/query-core@5.108.9': {}
 
-  '@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.7
+      '@tanstack/query-core': 5.108.9
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   '@testing-library/dom@10.4.2':
     dependencies:
@@ -4094,22 +4100,22 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@tmcp/adapter-valibot@0.1.7(tmcp@1.20.1(typescript@7.0.2))(valibot@1.6.0(typescript@7.0.2))':
+  '@tmcp/adapter-valibot@0.1.7(tmcp@1.20.1(typescript@7.1.2))(valibot@1.6.0(typescript@7.1.2))':
     dependencies:
       '@standard-schema/spec': 1.1.0
-      '@valibot/to-json-schema': 1.8.1(valibot@1.6.0(typescript@7.0.2))
-      tmcp: 1.20.1(typescript@7.0.2)
-      valibot: 1.6.0(typescript@7.0.2)
+      '@valibot/to-json-schema': 1.8.1(valibot@1.6.0(typescript@7.1.2))
+      tmcp: 1.20.1(typescript@7.1.2)
+      valibot: 1.6.0(typescript@7.1.2)
 
-  '@tmcp/session-manager@0.2.2(tmcp@1.20.1(typescript@7.0.2))':
+  '@tmcp/session-manager@0.2.2(tmcp@1.20.1(typescript@7.1.2))':
     dependencies:
-      tmcp: 1.20.1(typescript@7.0.2)
+      tmcp: 1.20.1(typescript@7.1.2)
 
-  '@tmcp/transport-http@0.8.6(tmcp@1.20.1(typescript@7.0.2))':
+  '@tmcp/transport-http@0.8.6(tmcp@1.20.1(typescript@7.1.2))':
     dependencies:
-      '@tmcp/session-manager': 0.2.2(tmcp@1.20.1(typescript@7.0.2))
+      '@tmcp/session-manager': 0.2.2(tmcp@1.20.1(typescript@7.1.2))
       esm-env: 1.2.2
-      tmcp: 1.20.1(typescript@7.0.2)
+      tmcp: 1.20.1(typescript@7.1.2)
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
@@ -4164,125 +4170,128 @@ snapshots:
     dependencies:
       undici-types: 7.24.6
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
   '@types/resolve@1.20.6': {}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
+  '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
+  '@typescript/typescript-android-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.0.2':
+  '@typescript/typescript-darwin-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
+  '@typescript/typescript-darwin-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
+  '@typescript/typescript-freebsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.0.2':
+  '@typescript/typescript-freebsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.0.2':
+  '@typescript/typescript-linux-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-loong64@7.0.2':
+  '@typescript/typescript-linux-arm@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
+  '@typescript/typescript-linux-loong64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
+  '@typescript/typescript-linux-mips64el@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
+  '@typescript/typescript-linux-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-s390x@7.0.2':
+  '@typescript/typescript-linux-riscv64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-x64@7.0.2':
+  '@typescript/typescript-linux-s390x@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
+  '@typescript/typescript-linux-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
+  '@typescript/typescript-netbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
+  '@typescript/typescript-netbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
+  '@typescript/typescript-openbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-sunos-x64@7.0.2':
+  '@typescript/typescript-openbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-arm64@7.0.2':
+  '@typescript/typescript-sunos-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-x64@7.0.2':
+  '@typescript/typescript-win32-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
   '@typescript/typescript6@6.0.2':
     dependencies:
       '@typescript/old': typescript@6.0.3
 
-  '@valibot/to-json-schema@1.8.1(valibot@1.6.0(typescript@7.0.2))':
+  '@valibot/to-json-schema@1.8.1(valibot@1.6.0(typescript@7.1.2))':
     dependencies:
-      valibot: 1.6.0(typescript@7.0.2)
+      valibot: 1.6.0(typescript@7.1.2)
 
-  '@vitejs/plugin-react@6.3.1(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))':
+  '@vitejs/plugin-react@6.3.1(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
 
-  '@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0)':
+  '@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0)':
     dependencies:
-      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)
-      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)
+      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       playwright: 1.65.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     transitivePeerDependencies:
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser-preview@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)':
+  '@vitest/browser-preview@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)':
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.15(@testing-library/dom@10.4.2)
-      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)
-      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)
+      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     transitivePeerDependencies:
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)':
+  '@vitest/browser@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       '@vitest/ui': 5.1.0(vitest@5.1.0)
       '@vitest/utils': 5.1.0
       magic-string: 1.4.5
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       ws: 8.23.2
     transitivePeerDependencies:
       - bufferutil
@@ -4298,14 +4307,14 @@ snapshots:
       chai: 5.3.3
       tinyrainbow: 2.0.0
 
-  '@vitest/mocker@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))':
+  '@vitest/mocker@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.0
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
 
   '@vitest/pretty-format@3.2.4':
     dependencies:
@@ -4336,7 +4345,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
 
   '@vitest/utils@3.2.4':
     dependencies:
@@ -4350,7 +4359,7 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.1
 
-  '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)':
+  '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)':
     dependencies:
       '@oxc-project/runtime': 0.157.0
       '@oxc-project/types': 0.157.0
@@ -4371,7 +4380,7 @@ snapshots:
       fsevents: 2.3.3
       sugarss: 5.0.2(postcss@8.5.35)
       tsx: 4.23.15
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   '@voidzero-dev/vite-plus-darwin-arm64@1.5.1':
     optional: true
@@ -4459,37 +4468,37 @@ snapshots:
 
   baseline-browser-mapping@2.11.44: {}
 
-  better-auth@1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.0):
+  better-auth@1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.0):
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
-      '@better-auth/drizzle-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9))
-      '@better-auth/kysely-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(kysely@0.29.9)
-      '@better-auth/memory-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)
-      '@better-auth/mongo-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)
-      '@better-auth/prisma-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)
-      '@better-auth/telemetry': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
+      '@better-auth/drizzle-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10))
+      '@better-auth/kysely-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(kysely@0.29.10)
+      '@better-auth/memory-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)
+      '@better-auth/mongo-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)
+      '@better-auth/prisma-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)
+      '@better-auth/telemetry': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)
+      '@better-auth/utils': 0.5.3
       '@better-fetch/fetch': 1.3.3
       '@noble/ciphers': 2.5.0
-      '@noble/hashes': 2.5.0
+      '@noble/hashes': 2.5.1
       better-call: 1.4.6(zod@4.6.7)
       defu: 6.1.7
       jose: 6.3.1
-      kysely: 0.29.9
+      kysely: 0.29.10
       nanostores: 1.5.5
       zod: 4.6.7
     optionalDependencies:
       drizzle-kit: 0.31.11
-      drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9)
+      drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     transitivePeerDependencies:
       - '@opentelemetry/api'
 
   better-call@1.4.6(zod@4.6.7):
     dependencies:
-      '@better-auth/utils': 0.5.2
+      '@better-auth/utils': 0.5.3
       '@better-fetch/fetch': 1.3.3
       rou3: 0.9.2
       set-cookie-parser: 3.2.3
@@ -4584,11 +4593,11 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.15
 
-  drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.9):
+  drizzle-orm@0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)(kysely@0.29.10):
     optionalDependencies:
       '@types/better-sqlite3': 9.6.0
       better-sqlite3: 13.2.0
-      kysely: 0.29.9
+      kysely: 0.29.10
 
   electron-to-chromium@1.5.506: {}
 
@@ -4703,13 +4712,13 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@5.0.1: {}
+  hono@5.0.3: {}
 
   html-parse-stringify@4.0.1: {}
 
-  i18next@27.2.12(typescript@7.0.2):
+  i18next@27.2.15(typescript@7.1.2):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   indent-string@4.0.0: {}
 
@@ -4739,7 +4748,7 @@ snapshots:
 
   jsonc-parser@3.3.1: {}
 
-  kysely@0.29.9: {}
+  kysely@0.29.10: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -4888,7 +4897,7 @@ snapshots:
       '@oxc-resolver/binding-win32-arm64-msvc': 11.21.2
       '@oxc-resolver/binding-win32-x64-msvc': 11.21.2
 
-  oxfmt@0.76.0(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)):
+  oxfmt@0.76.0(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -4911,7 +4920,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.76.0
       '@oxfmt/binding-win32-ia32-msvc': 0.76.0
       '@oxfmt/binding-win32-x64-msvc': 0.76.0
-      vite-plus: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)
+      vite-plus: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)
 
   oxlint-tsgolint@7.0.2005:
     optionalDependencies:
@@ -4922,7 +4931,7 @@ snapshots:
       '@oxlint-tsgolint/win32-arm64': 7.0.2005
       '@oxlint-tsgolint/win32-x64': 7.0.2005
 
-  oxlint@1.91.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)):
+  oxlint@1.91.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.91.0
       '@oxlint/binding-android-arm64': 1.91.0
@@ -4944,7 +4953,7 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.91.0
       '@oxlint/binding-win32-x64-msvc': 1.91.0
       oxlint-tsgolint: 7.0.2005
-      vite-plus: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)
+      vite-plus: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)
 
   path-parse@1.0.7: {}
 
@@ -5027,9 +5036,9 @@ snapshots:
 
   qrcode-generator@2.0.4: {}
 
-  react-docgen-typescript@2.4.0(typescript@7.0.2):
+  react-docgen-typescript@2.4.0(typescript@7.1.2):
     dependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   react-docgen@8.0.5:
     dependencies:
@@ -5052,14 +5061,14 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2):
+  react-i18next@18.0.3(@types/react@19.3.4)(i18next@27.2.15(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2):
     dependencies:
       html-parse-stringify: 4.0.1
-      i18next: 27.2.12(typescript@7.0.2)
+      i18next: 27.2.15(typescript@7.1.2)
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
-      typescript: 7.0.2
+      '@types/react': 19.3.4
+      typescript: 7.1.2
 
   react-inspector@9.0.0(react@19.3.1):
     dependencies:
@@ -5080,42 +5089,42 @@ snapshots:
       qrcode-generator: 2.0.4
       react: 19.3.1
 
-  react-remove-scroll-bar@2.3.9(@types/react@19.3.3)(react@19.3.1):
+  react-remove-scroll-bar@2.3.9(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
-      react-style-singleton: 2.2.3(@types/react@19.3.3)(react@19.3.1)
+      react-style-singleton: 2.2.3(@types/react@19.3.4)(react@19.3.1)
       tslib: 2.9.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  react-remove-scroll@2.7.2(@types/react@19.3.3)(react@19.3.1):
+  react-remove-scroll@2.7.2(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
-      react-remove-scroll-bar: 2.3.9(@types/react@19.3.3)(react@19.3.1)
-      react-style-singleton: 2.2.3(@types/react@19.3.3)(react@19.3.1)
+      react-remove-scroll-bar: 2.3.9(@types/react@19.3.4)(react@19.3.1)
+      react-style-singleton: 2.2.3(@types/react@19.3.4)(react@19.3.1)
       tslib: 2.9.1
-      use-callback-ref: 1.3.3(@types/react@19.3.3)(react@19.3.1)
-      use-sidecar: 1.1.3(@types/react@19.3.3)(react@19.3.1)
+      use-callback-ref: 1.3.3(@types/react@19.3.4)(react@19.3.1)
+      use-sidecar: 1.1.3(@types/react@19.3.4)(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@remix-run/route-pattern': 0.22.1
       cookie-es: 3.1.1
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
       react-dom: 19.3.1(react@19.3.1)
 
-  react-style-singleton@2.2.3(@types/react@19.3.3)(react@19.3.1):
+  react-style-singleton@2.2.3(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       get-nonce: 1.0.1
       react: 19.3.1
       tslib: 2.9.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   react@19.3.1: {}
 
@@ -5172,18 +5181,18 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  storybook-addon-remix-react-router@7.0.1(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))):
+  storybook-addon-remix-react-router@7.0.1(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))):
     dependencies:
       '@mjackson/form-data-parser': 0.4.0
       compare-versions: 6.1.1
       react-inspector: 9.0.0(react@19.3.1)
-      react-router: 8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      storybook: 10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      react-router: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  storybook@10.6.3(@types/react@19.3.3)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)):
+  storybook@10.6.3(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
@@ -5203,8 +5212,8 @@ snapshots:
       use-sync-external-store: 1.7.0(react@19.3.1)
       ws: 8.23.2
     optionalDependencies:
-      '@types/react': 19.3.3
-      vite-plus: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)
+      '@types/react': 19.3.4
+      vite-plus: 1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)
     transitivePeerDependencies:
       - bufferutil
       - react
@@ -5247,14 +5256,14 @@ snapshots:
 
   tinyspy@4.0.6: {}
 
-  tmcp@1.20.1(typescript@7.0.2):
+  tmcp@1.20.1(typescript@7.1.2):
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@types/json-schema': 7.0.15
       json-rpc-2.0: 1.8.1
       sqids: 0.3.0
       uri-template-matcher: 1.1.2
-      valibot: 1.6.0(typescript@7.0.2)
+      valibot: 1.6.0(typescript@7.1.2)
     transitivePeerDependencies:
       - typescript
 
@@ -5282,28 +5291,29 @@ snapshots:
 
   typescript@6.0.3: {}
 
-  typescript@7.0.2:
+  typescript@7.1.2:
     optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.0.2
-      '@typescript/typescript-darwin-arm64': 7.0.2
-      '@typescript/typescript-darwin-x64': 7.0.2
-      '@typescript/typescript-freebsd-arm64': 7.0.2
-      '@typescript/typescript-freebsd-x64': 7.0.2
-      '@typescript/typescript-linux-arm': 7.0.2
-      '@typescript/typescript-linux-arm64': 7.0.2
-      '@typescript/typescript-linux-loong64': 7.0.2
-      '@typescript/typescript-linux-mips64el': 7.0.2
-      '@typescript/typescript-linux-ppc64': 7.0.2
-      '@typescript/typescript-linux-riscv64': 7.0.2
-      '@typescript/typescript-linux-s390x': 7.0.2
-      '@typescript/typescript-linux-x64': 7.0.2
-      '@typescript/typescript-netbsd-arm64': 7.0.2
-      '@typescript/typescript-netbsd-x64': 7.0.2
-      '@typescript/typescript-openbsd-arm64': 7.0.2
-      '@typescript/typescript-openbsd-x64': 7.0.2
-      '@typescript/typescript-sunos-x64': 7.0.2
-      '@typescript/typescript-win32-arm64': 7.0.2
-      '@typescript/typescript-win32-x64': 7.0.2
+      '@typescript/typescript-aix-ppc64': 7.1.2
+      '@typescript/typescript-android-arm64': 7.1.2
+      '@typescript/typescript-darwin-arm64': 7.1.2
+      '@typescript/typescript-darwin-x64': 7.1.2
+      '@typescript/typescript-freebsd-arm64': 7.1.2
+      '@typescript/typescript-freebsd-x64': 7.1.2
+      '@typescript/typescript-linux-arm': 7.1.2
+      '@typescript/typescript-linux-arm64': 7.1.2
+      '@typescript/typescript-linux-loong64': 7.1.2
+      '@typescript/typescript-linux-mips64el': 7.1.2
+      '@typescript/typescript-linux-ppc64': 7.1.2
+      '@typescript/typescript-linux-riscv64': 7.1.2
+      '@typescript/typescript-linux-s390x': 7.1.2
+      '@typescript/typescript-linux-x64': 7.1.2
+      '@typescript/typescript-netbsd-arm64': 7.1.2
+      '@typescript/typescript-netbsd-x64': 7.1.2
+      '@typescript/typescript-openbsd-arm64': 7.1.2
+      '@typescript/typescript-openbsd-x64': 7.1.2
+      '@typescript/typescript-sunos-x64': 7.1.2
+      '@typescript/typescript-win32-arm64': 7.1.2
+      '@typescript/typescript-win32-x64': 7.1.2
 
   ulid@3.0.2: {}
 
@@ -5324,20 +5334,20 @@ snapshots:
 
   uri-template-matcher@1.1.2: {}
 
-  use-callback-ref@1.3.3(@types/react@19.3.3)(react@19.3.1):
+  use-callback-ref@1.3.3(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
       tslib: 2.9.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  use-sidecar@1.1.3(@types/react@19.3.3)(react@19.3.1):
+  use-sidecar@1.1.3(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       detect-node-es: 1.1.0
       react: 19.3.1
       tslib: 2.9.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   use-sync-external-store@1.7.0(react@19.3.1):
     dependencies:
@@ -5345,29 +5355,29 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  valibot@1.6.0(typescript@7.0.2):
+  valibot@1.6.0(typescript@7.1.2):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2):
+  vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2):
     dependencies:
       '@oxc-project/runtime': 0.157.0
       '@oxc-project/types': 0.157.0
       '@oxlint/plugins': 1.91.0
-      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)
-      '@vitest/browser-preview': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)
-      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      '@vitest/browser': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)
+      '@vitest/browser-preview': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)
+      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       '@vitest/pretty-format': 5.1.0
       '@vitest/snapshot': 5.1.0
       '@vitest/spy': 5.1.0
       '@vitest/utils': 5.1.0
-      oxfmt: 0.76.0(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
-      oxlint: 1.91.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      oxfmt: 0.76.0(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
+      oxlint: 1.91.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/ui@5.1.0(vitest@5.1.0))(esbuild@0.28.2)(playwright@1.65.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       oxlint-tsgolint: 7.0.2005
-      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
-      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
+      vitest: 5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
     optionalDependencies:
-      '@vitest/browser-playwright': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0)
+      '@vitest/browser-playwright': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0)
       '@voidzero-dev/vite-plus-darwin-arm64': 1.5.1
       '@voidzero-dev/vite-plus-darwin-x64': 1.5.1
       '@voidzero-dev/vite-plus-linux-arm64-gnu': 1.5.1
@@ -5412,10 +5422,10 @@ snapshots:
       - vue-tsc
       - yaml
 
-  vitest@5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)):
+  vitest@5.1.0(@types/node@24.19.5)(@vitest/browser-playwright@5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0))(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0(vitest@5.1.0))(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))
+      '@vitest/mocker': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -5426,12 +5436,12 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2)'
+      vite: '@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2)'
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 24.19.5
-      '@vitest/browser-playwright': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(playwright@1.65.2)(vitest@5.1.0)
-      '@vitest/browser-preview': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.0.2))(vitest@5.1.0)
+      '@vitest/browser-playwright': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(playwright@1.65.2)(vitest@5.1.0)
+      '@vitest/browser-preview': 5.1.0(@voidzero-dev/vite-plus-core@1.5.1(@types/node@24.19.5)(esbuild@0.28.2)(sugarss@5.0.2(postcss@8.5.35))(tsx@4.23.15)(typescript@7.1.2))(vitest@5.1.0)
       '@vitest/ui': 5.1.0(vitest@5.1.0)
     transitivePeerDependencies:
       - msw
