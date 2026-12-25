@@ -1,4 +1,4 @@
-import { LOCALES } from '@combat-planner/api/client';
+import { LOCALES, ROOT_LOCALE, publicPath } from '@combat-planner/api/client';
 import type { ApiClient, Locale, Session } from '@combat-planner/api/client';
 import { Landing } from '@combat-planner/ui';
 import type { QueryClient } from '@tanstack/react-query';
@@ -37,6 +37,7 @@ export interface AppRouteOptions {
   reportError: (error: unknown) => void;
   guestLocale: () => Locale;
   guestAtBoot?: boolean;
+  suggestedLocale?: () => Locale | null;
 }
 
 export const guestBoot = (locale: Locale): HydrationState => ({
@@ -56,7 +57,7 @@ const dm = () => import('./pages/dm.tsx');
 const auth = () => import('./pages/auth.ts');
 
 export function createRoutes(
-  { api, queryClient, about, language, reportError, guestLocale }: AppRouteOptions,
+  { api, queryClient, about, language, reportError, guestLocale, suggestedLocale }: AppRouteOptions,
   router: RouterStateGetter,
 ): RouteObject[] {
   const cachedSession = (): Promise<Session | null | undefined> =>
@@ -125,13 +126,7 @@ export function createRoutes(
   const dispatchHome = async () => {
     leaveDm();
     if (await freshSession()) throw redirect(HOME_PATH);
-    throw redirect(`/${guestLocale()}/`);
-  };
-
-  const dispatchAbout = async () => {
-    leaveDm();
-    const session = await cachedSession();
-    throw redirect(`/${session ? session.language : guestLocale()}/about`);
+    throw redirect(publicPath(guestLocale(), 'landing'));
   };
 
   const notFound = async ({ request }: LoaderFunctionArgs) => {
@@ -154,6 +149,31 @@ export function createRoutes(
     };
   };
 
+  const localeRoute = (lang: Locale): RouteObject => ({
+    id: `locale-${lang}`,
+    ...(lang === ROOT_LOCALE ? {} : { path: lang, caseSensitive: true }),
+    handle: { locale: lang },
+    children: [
+      {
+        id: `home-${lang}`,
+        index: true,
+        loader: requireGuest,
+        element: <Landing sourceUrl={about.sourceUrl} suggestedLocale={suggestedLocale} />,
+      },
+      {
+        id: `about-${lang}`,
+        path: 'about',
+        loader: readSession,
+        lazy: {
+          element: page(
+            () => import('./pages/about.tsx'),
+            ({ AboutPage }) => <AboutPage {...about} />,
+          ),
+        },
+      },
+    ],
+  });
+
   return [
     {
       id: 'root',
@@ -161,32 +181,8 @@ export function createRoutes(
       errorElement: <RouteError onShow={leaveDm} onReport={reportError} />,
       HydrateFallback: () => null,
       children: [
-        { id: 'home', index: true, loader: dispatchHome },
-        ...LOCALES.map((lang): RouteObject => ({
-          id: `locale-${lang}`,
-          path: lang,
-          caseSensitive: true,
-          handle: { locale: lang },
-          children: [
-            {
-              id: `home-${lang}`,
-              index: true,
-              loader: requireGuest,
-              element: <Landing sourceUrl={about.sourceUrl} />,
-            },
-            {
-              id: `about-${lang}`,
-              path: 'about',
-              loader: readSession,
-              lazy: {
-                element: page(
-                  () => import('./pages/about.tsx'),
-                  ({ AboutPage }) => <AboutPage {...about} />,
-                ),
-              },
-            },
-          ],
-        })),
+        { id: 'home', path: 'home', loader: dispatchHome },
+        ...LOCALES.map(localeRoute),
         {
           id: 'dm',
           loader: requireSession,
@@ -225,7 +221,6 @@ export function createRoutes(
             },
           ],
         },
-        { id: 'about', path: 'about', loader: dispatchAbout },
         {
           id: 'play',
           path: 'combats/:id/play',

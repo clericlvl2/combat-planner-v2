@@ -67,6 +67,7 @@ import { UnitRow } from '../../organisms/UnitRow/UnitRow.tsx';
 import { CantReachServer } from '../CantReachServer/CantReachServer.tsx';
 import { CombatNotFound } from '../CombatNotFound/CombatNotFound.tsx';
 import { UnexpectedError } from '../UnexpectedError/UnexpectedError.tsx';
+import { HOME_DISPATCH_PATH } from '../shared/paths.ts';
 import { saveCombatFile } from '../shared/combatFile.ts';
 import { LoadingScreen } from '../shared/LoadingScreen.tsx';
 import { StatusStrip } from '../shared/StatusStrip.tsx';
@@ -336,7 +337,7 @@ export function CombatScreen({
   );
 
   const goHome = () => {
-    void navigate('/');
+    void navigate(HOME_DISPATCH_PATH);
   };
 
   const panelUnit = (panel: RowPanel) =>

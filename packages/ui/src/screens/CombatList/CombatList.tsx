@@ -38,6 +38,7 @@ import { isStage } from '../../tour/progress.ts';
 import { CantReachServer } from '../CantReachServer/CantReachServer.tsx';
 import { COMBAT_FILE_ACCEPT, readCombatFile, saveCombatFile } from '../shared/combatFile.ts';
 import { hasCode } from '../shared/hasCode.ts';
+import { useSectionPath } from '../shared/paths.ts';
 import { toastLook } from '../shared/toastLook.ts';
 import { CombatFormSheet, emptyCombatForm } from './CombatFormSheet/CombatFormSheet.tsx';
 import type { CombatFormValue } from './CombatFormSheet/CombatFormSheet.tsx';
@@ -121,6 +122,7 @@ export function CombatList({ now = Date.now() }: CombatListProps) {
   const { t: tBar } = useTranslation('BottomBar');
   const { t: tDialog } = useTranslation('Dialog');
   const navigate = useNavigate();
+  const sectionPath = useSectionPath();
   const {
     combats,
     error,
@@ -277,7 +279,7 @@ export function CombatList({ now = Date.now() }: CombatListProps) {
   };
 
   const navigateTo = (section: DrawerSection) => {
-    void navigate(`/${section}`);
+    void navigate(sectionPath(section));
   };
 
   const toast = toasts[0];

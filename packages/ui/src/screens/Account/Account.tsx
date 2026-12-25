@@ -11,6 +11,7 @@ import { useAccount } from '../../hooks/useAccount.ts';
 import { useDelayed } from '../../hooks/useDelayed.ts';
 import { useToasts } from '../../hooks/useToasts.ts';
 import { Dialog } from '../../organisms/Dialog/Dialog.tsx';
+import { HOME_DISPATCH_PATH } from '../shared/paths.ts';
 import { PageScreen } from '../shared/PageScreen.tsx';
 import { submitOnEnter } from '../shared/submitOnEnter.ts';
 import { iconSizes } from '../../theme.ts';
@@ -82,7 +83,7 @@ export function Account() {
     if (leaving) return;
     setLeaving(true);
     signOut()
-      .then(() => navigate('/'))
+      .then(() => navigate(HOME_DISPATCH_PATH))
       .catch((error: unknown) => {
         setLeaving(false);
         if (error instanceof ApiError && toastedCodes.has(error.code)) return;
@@ -113,7 +114,11 @@ export function Account() {
   };
 
   return (
-    <PageScreen title={t('title')} section="account" signedOutPath={leaving ? '/' : undefined}>
+    <PageScreen
+      title={t('title')}
+      section="account"
+      signedOutPath={leaving ? HOME_DISPATCH_PATH : undefined}
+    >
       <div className={classes.card}>
         <div className={classes.block}>
           <span className={classes.caption}>{t('email')}</span>

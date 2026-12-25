@@ -1,11 +1,11 @@
-import { LOCALES } from '@combat-planner/api/client';
+import { LOCALES, publicPath } from '@combat-planner/api/client';
 import type { Locale } from '@combat-planner/api/client';
 import { FakeApiClient, createI18n, createQueryClient, scenario } from '@combat-planner/ui';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { aboutLinks } from './about.ts';
-import { headHtml, headTags, pathOf } from './head.ts';
+import { headHtml, headTags } from './head.ts';
 import type { HeadPage, Translate } from './head.ts';
 import { AppProviders } from './providers.tsx';
 import { createRoutes } from './router.tsx';
@@ -50,7 +50,7 @@ async function renderBody(locale: Locale, page: PrerenderPage): Promise<string> 
     },
     () => router,
   );
-  const router = createMemoryRouter(routes, { initialEntries: [pathOf(locale, page)] });
+  const router = createMemoryRouter(routes, { initialEntries: [publicPath(locale, page)] });
   try {
     await settled(router);
     return renderToString(

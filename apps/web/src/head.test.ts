@@ -87,8 +87,11 @@ describe('headTags', () => {
   it('links every language of a public page', () => {
     const tags = headTags('de', 'about', translate('de'), ORIGIN);
     expect(find(tags, 'canonical')).toEqual([`${ORIGIN}/de/about`]);
-    expect(find(tags, 'alternate')).toContain(`${ORIGIN}/about`);
-    expect(find(tags, 'alternate')).toHaveLength(7);
+    expect(find(tags, 'alternate')).toEqual(
+      ['/en/about', '/de/about', '/es/about', '/fr/about', '/ja/about', '/about', '/en/about'].map(
+        (path) => `${ORIGIN}${path}`,
+      ),
+    );
   });
 
   it('gives an app page a translated title without canonical or alternates', () => {

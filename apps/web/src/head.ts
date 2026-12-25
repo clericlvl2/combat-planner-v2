@@ -1,4 +1,4 @@
-import { LOCALES, isLocale } from '@combat-planner/api/client';
+import { LOCALES, isLocale, publicPath } from '@combat-planner/api/client';
 import type { Locale } from '@combat-planner/api/client';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -35,9 +35,6 @@ export const MANAGED_HEAD_SELECTOR = [
   'script[type="application/ld+json"]',
 ].join(', ');
 
-export const pathOf = (locale: Locale, page: 'landing' | 'about'): string =>
-  page === 'landing' ? `/${locale}/` : `/${locale}/about`;
-
 const meta = (key: 'name' | 'property', name: string, content: string): HeadTag => ({
   tag: 'meta',
   attributes: { [key]: name, content },
@@ -53,13 +50,17 @@ export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: s
     { tag: 'title', attributes: {}, text: title },
     meta('name', 'description', description),
   ];
-  const canonical = page === 'app' ? null : `${origin}${pathOf(locale, page)}`;
+  const canonical = page === 'app' ? null : `${origin}${publicPath(locale, page)}`;
   if (canonical !== null && page !== 'app') {
     tags.push({ tag: 'link', attributes: { rel: 'canonical', href: canonical } });
     for (const lang of LOCALES) {
       tags.push({
         tag: 'link',
-        attributes: { rel: 'alternate', hreflang: lang, href: `${origin}${pathOf(lang, page)}` },
+        attributes: {
+          rel: 'alternate',
+          hreflang: lang,
+          href: `${origin}${publicPath(lang, page)}`,
+        },
       });
     }
     tags.push({
@@ -67,7 +68,7 @@ export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: s
       attributes: {
         rel: 'alternate',
         hreflang: 'x-default',
-        href: `${origin}${page === 'landing' ? '/' : '/about'}`,
+        href: `${origin}${publicPath('en', page)}`,
       },
     });
   }

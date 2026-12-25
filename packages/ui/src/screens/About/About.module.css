@@ -79,6 +79,6 @@
   text-align: center;
 }
 
-.language {
-  align-self: center;
+.languages nav {
+  justify-content: center;
 }

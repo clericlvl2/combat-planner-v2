@@ -1412,7 +1412,7 @@ export const NotFoundGoesHome = meta.story({
       await canvas.findByRole('heading', { name: t('CombatNotFound:title') }),
     ).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: t('MessageScreen:home') }));
-    await waitFor(() => expect(locationOf(canvasElement)).toBe('/'));
+    await waitFor(() => expect(locationOf(canvasElement)).toBe('/home'));
   },
 });
 

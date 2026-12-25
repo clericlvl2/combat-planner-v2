@@ -328,6 +328,12 @@ describe('watchRouteLocale', () => {
     expect(i18n.language).toBe('ja');
   });
 
+  it.each(['/', '/about'])('opens %s in Russian', async (path) => {
+    const { router, i18n } = await start(path, false);
+    expect(router.state.location.pathname).toBe(path);
+    expect(i18n.language).toBe('ru');
+  });
+
   it('opens a landing in the URL language', async () => {
     const { router, i18n } = await start('/fr/', false);
     expect(router.state.location.pathname).toBe('/fr/');
@@ -338,7 +344,7 @@ describe('watchRouteLocale', () => {
     const { router, i18n } = await start('/fr/about', false);
     await go(router, '/auth/sign-in');
     expect(i18n.language).toBe('fr');
-    await go(router, '/');
+    await go(router, '/home');
     expect(router.state.location.pathname).toBe('/fr/');
     expect(i18n.language).toBe('fr');
   });

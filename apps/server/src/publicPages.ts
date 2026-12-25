@@ -1,8 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { SessionResolver } from '@combat-planner/api';
-import { LOCALES, isLocale, localeFromRequest } from '@combat-planner/api/client';
-import type { Locale } from '@combat-planner/api/client';
+import {
+  LOCALES,
+  ROOT_LOCALE,
+  isLocale,
+  localeFromCookie,
+  localeFromRequest,
+  publicPath,
+} from '@combat-planner/api/client';
+import type { Locale, PublicPage } from '@combat-planner/api/client';
 import { Hono } from 'hono';
 import type { Context } from 'hono';
 
@@ -21,7 +28,7 @@ export interface PublicPagesOptions {
   siteOrigin?: string;
 }
 
-const LANGUAGE_PATTERN = LOCALES.join('|');
+const LANGUAGE_PATTERN = LOCALES.filter((locale) => locale !== ROOT_LOCALE).join('|');
 const HTML_TYPE = 'text/html; charset=UTF-8';
 
 const CLIENT_ROUTES: readonly RegExp[] = [
@@ -52,7 +59,10 @@ function robotsText(origin: string): string {
 }
 
 function sitemapXml(origin: string): string {
-  const urls = LOCALES.flatMap((lang) => [`${origin}/${lang}/`, `${origin}/${lang}/about`]);
+  const urls = LOCALES.flatMap((lang) => [
+    `${origin}${publicPath(lang, 'landing')}`,
+    `${origin}${publicPath(lang, 'about')}`,
+  ]);
   const entries = urls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
@@ -96,7 +106,32 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
 
   const dispatchHeaders = (c: Context): void => {
     c.header('Cache-Control', 'no-store');
-    c.header('Vary', 'Cookie, Accept-Language');
+    c.header('Vary', 'Cookie');
+  };
+
+  const otherLocale = (c: Context): Locale | null => {
+    const chosen = localeFromCookie(c.req.header('cookie'));
+    return chosen === ROOT_LOCALE ? null : chosen;
+  };
+
+  const toOtherLocale = (c: Context, locale: Locale, page: PublicPage) =>
+    c.redirect(`${publicPath(locale, page)}${search(c)}`, 302);
+
+  const retired = (c: Context, pathname: string) => {
+    c.header('Cache-Control', 'no-cache');
+    return redirectTo(c, pathname);
+  };
+
+  const landing = async (c: Context, locale: Locale) => {
+    const html = await pageOrShell(`prerendered/${locale}/index.html`);
+    c.header('Content-Type', HTML_TYPE);
+    return c.body(markGuest(withOrigin(html, c)));
+  };
+
+  const about = async (c: Context, locale: Locale) => {
+    const html = await pageOrShell(`prerendered/${locale}/about/index.html`);
+    c.header('Content-Type', HTML_TYPE);
+    return c.body(withOrigin(html, c));
   };
 
   const dispatchLocale = (c: Context): Locale =>
@@ -117,27 +152,32 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
     .get('/', async (c) => {
       dispatchHeaders(c);
       if (await hasSession(c)) return c.redirect(`/combats${search(c)}`, 302);
-      return c.redirect(`/${dispatchLocale(c)}/${search(c)}`, 302);
+      const chosen = otherLocale(c);
+      return chosen ? toOtherLocale(c, chosen, 'landing') : landing(c, ROOT_LOCALE);
     })
     .get('/about', async (c) => {
       dispatchHeaders(c);
-      return c.redirect(`/${await viewerLocale(c)}/about${search(c)}`, 302);
+      const chosen = otherLocale(c);
+      if (chosen && !(await hasSession(c))) return toOtherLocale(c, chosen, 'about');
+      return about(c, ROOT_LOCALE);
     })
+    .get('/home', (c) => c.redirect('/', 302))
+    .get(`/${ROOT_LOCALE}`, (c) => retired(c, '/'))
+    .get(`/${ROOT_LOCALE}/`, (c) => retired(c, '/'))
+    .get(`/${ROOT_LOCALE}/about`, (c) => retired(c, '/about'))
+    .get(`/${ROOT_LOCALE}/about/`, (c) => retired(c, '/about'))
+    .get('/about/', (c) => retired(c, '/about'))
     .get(`/:lang{${LANGUAGE_PATTERN}}`, (c) => redirectTo(c, `/${language(c)}/`))
     .get(`/:lang{${LANGUAGE_PATTERN}}/about/`, (c) => redirectTo(c, `/${language(c)}/about`))
     .get(`/:lang{${LANGUAGE_PATTERN}}/`, async (c) => {
       c.header('Cache-Control', 'no-store');
       c.header('Vary', 'Cookie');
       if (await hasSession(c)) return c.redirect('/combats', 302);
-      const html = await pageOrShell(`prerendered/${language(c)}/index.html`);
-      c.header('Content-Type', HTML_TYPE);
-      return c.body(markGuest(withOrigin(html, c)));
+      return landing(c, language(c));
     })
-    .get(`/:lang{${LANGUAGE_PATTERN}}/about`, async (c) => {
-      const html = await pageOrShell(`prerendered/${language(c)}/about/index.html`);
+    .get(`/:lang{${LANGUAGE_PATTERN}}/about`, (c) => {
       c.header('Cache-Control', 'no-cache');
-      c.header('Content-Type', HTML_TYPE);
-      return c.body(withOrigin(html, c));
+      return about(c, language(c));
     })
     .get('/robots.txt', (c) => {
       c.header('Content-Type', 'text/plain; charset=utf-8');

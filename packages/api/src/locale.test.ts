@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { isLocale, localeFromRequest, parseAcceptLanguage } from './locale.ts';
+import {
+  isLocale,
+  localeFromCookie,
+  localeFromPath,
+  localeFromRequest,
+  parseAcceptLanguage,
+  publicPath,
+} from './locale.ts';
 
 describe('isLocale', () => {
   it('accepts the six locales only', () => {
@@ -51,5 +58,36 @@ describe('localeFromRequest', () => {
 
   it('answers en when no language is supported', () => {
     expect(localeFromRequest({ acceptLanguage: 'zh-CN' })).toBe('en');
+  });
+});
+
+describe('publicPath', () => {
+  it('keeps Russian at the root and prefixes the other languages', () => {
+    expect(publicPath('ru', 'landing')).toBe('/');
+    expect(publicPath('ru', 'about')).toBe('/about');
+    expect(publicPath('de', 'landing')).toBe('/de/');
+    expect(publicPath('de', 'about')).toBe('/de/about');
+  });
+});
+
+describe('localeFromPath', () => {
+  it('reads the language of a public path', () => {
+    expect(localeFromPath('/')).toBe('ru');
+    expect(localeFromPath('/about')).toBe('ru');
+    expect(localeFromPath('/ja/about')).toBe('ja');
+    expect(localeFromPath('/en/')).toBe('en');
+  });
+
+  it('answers null for a path without a language', () => {
+    expect(localeFromPath('/home')).toBeNull();
+    expect(localeFromPath('/combats/01J/play')).toBeNull();
+  });
+});
+
+describe('localeFromCookie', () => {
+  it('reads a supported cp_locale only', () => {
+    expect(localeFromCookie('a=b; cp_locale=es')).toBe('es');
+    expect(localeFromCookie('cp_locale=zh')).toBeNull();
+    expect(localeFromCookie(undefined)).toBeNull();
   });
 });

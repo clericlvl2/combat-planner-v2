@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { publicPath } from '@combat-planner/api/client';
 import { useLocation } from 'react-router';
 import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 import { expect, userEvent, waitFor } from 'storybook/test';
@@ -56,11 +57,7 @@ export const Default = meta.story({
     await expect(canvas.getByText(t('legal'))).toBeVisible();
     await expect(canvas.getByText(t('legal'))).toHaveAttribute('lang', 'en');
     await expect(
-      canvas.queryByRole('button', {
-        name: storyT(globals, 'LanguageSheet')('current', {
-          name: localeNames[storyLocale(globals)],
-        }),
-      }),
+      canvas.queryByRole('navigation', { name: storyT(globals, 'LanguageSheet')('title') }),
     ).toBeNull();
   },
 });
@@ -72,22 +69,10 @@ export const Guest = meta.story({
     await expect(canvas.getByRole('heading', { level: 1, name: t('title') })).toBeVisible();
     await expect(await canvas.findByRole('button', { name: t('PageHeader:back') })).toBeVisible();
     await expect(canvas.queryByRole('button', { name: t('PageHeader:openNavigation') })).toBeNull();
+    await expect(canvas.getByRole('navigation', { name: t('LanguageSheet:title') })).toBeVisible();
     await expect(
-      canvas.getByRole('button', {
-        name: t('LanguageSheet:current', { name: localeNames[storyLocale(globals)] }),
-      }),
-    ).toBeVisible();
-  },
-});
-
-export const LanguageSheetOpens = meta.story({
-  tags: ['!dev'],
-  parameters: { scenario: scenario({ session: null }) },
-  play: async ({ canvas, globals }) => {
-    const t = storyT(globals, 'LanguageSheet');
-    const name = localeNames[storyLocale(globals)];
-    await userEvent.click(await canvas.findByRole('button', { name: t('current', { name }) }));
-    await expect(await canvas.findByRole('dialog')).toBeVisible();
+      canvas.getByRole('link', { name: localeNames[storyLocale(globals)] }),
+    ).toHaveAttribute('href', publicPath(storyLocale(globals), 'about'));
   },
 });
 
@@ -95,12 +80,9 @@ export const LanguageChoiceOpensItsPage = meta.story({
   tags: ['!dev'],
   parameters: { scenario: scenario({ session: null }) },
   play: async ({ canvas, canvasElement, globals }) => {
-    const t = storyT(globals, 'LanguageSheet');
     const target = storyLocale(globals) === 'en' ? 'de' : 'en';
-    const name = localeNames[storyLocale(globals)];
     await expect(locationOf(canvasElement)).toBe('/about');
-    await userEvent.click(await canvas.findByRole('button', { name: t('current', { name }) }));
-    await userEvent.click(await canvas.findByRole('radio', { name: localeNames[target] }));
+    await userEvent.click(await canvas.findByRole('link', { name: localeNames[target] }));
     await waitFor(() => expect(locationOf(canvasElement)).toBe(`/${target}/about`));
   },
 });

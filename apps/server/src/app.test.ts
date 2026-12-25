@@ -21,6 +21,15 @@ writeFileSync(
   '<!doctype html><html lang="en"><title>Combat Planner</title><meta property="og:image" content="%SITE_ORIGIN%/og/ru.png"></html>',
 );
 mkdirSync(path.join(staticDir, 'prerendered', 'de', 'about'), { recursive: true });
+mkdirSync(path.join(staticDir, 'prerendered', 'ru', 'about'), { recursive: true });
+writeFileSync(
+  path.join(staticDir, 'prerendered', 'ru', 'index.html'),
+  '<!doctype html><html lang="ru"><link rel="canonical" href="%SITE_ORIGIN%/"></html>',
+);
+writeFileSync(
+  path.join(staticDir, 'prerendered', 'ru', 'about', 'index.html'),
+  '<!doctype html><html lang="ru" data-prerendered="about"><link rel="canonical" href="%SITE_ORIGIN%/about"></html>',
+);
 mkdirSync(path.join(staticDir, 'assets'));
 mkdirSync(path.join(staticDir, '.vite'));
 writeFileSync(
@@ -100,69 +109,86 @@ const signUp = async (
     }),
   });
 
-describe('dispatch at /', () => {
+describe('the Russian root', () => {
   const dispatched = async (headers: Record<string, string> = {}, route = '/') => {
     const { app, close } = start();
     const response = await app.request(route, { headers });
+    const text = await response.text();
     close();
-    return response;
+    return { response, text };
   };
 
-  it('sends a guest without Accept-Language to /ru/', async () => {
-    const response = await dispatched();
-    expect(response.status).toBe(302);
-    expect(response.headers.get('location')).toBe('/ru/');
+  it.each<[string, Record<string, string>]>([
+    ['no header', {}],
+    ['an empty header', { 'accept-language': '' }],
+    ['German', { 'accept-language': 'de' }],
+    ['English or anything', { 'accept-language': 'en, *;q=0.01' }],
+    ['a Russian cookie', { cookie: 'cp_locale=ru', 'accept-language': 'de' }],
+    ['a cookie outside the locales', { cookie: 'cp_locale=xx', 'accept-language': 'de' }],
+  ])('serves the Russian landing for %s', async (_name, headers) => {
+    const { response, text } = await dispatched(headers);
+    expect(response.status).toBe(200);
+    expect(text).toContain('<html data-boot="guest" lang="ru">');
+    expect(text).toContain('href="http://localhost/"');
     expect(response.headers.get('cache-control')).toBe('no-store');
-    expect(response.headers.get('vary')).toBe('Cookie, Accept-Language');
+    expect(response.headers.get('vary')).toBe('Cookie');
   });
 
-  it('sends an empty Accept-Language to /ru/', async () => {
-    expect((await dispatched({ 'accept-language': '' })).headers.get('location')).toBe('/ru/');
-  });
-
-  it('follows the Accept-Language q-values', async () => {
-    const response = await dispatched({ 'accept-language': 'zh-CN,fr;q=0.3,de-DE;q=0.9' });
-    expect(response.headers.get('location')).toBe('/de/');
-  });
-
-  it('skips q=0 entries', async () => {
-    const response = await dispatched({ 'accept-language': 'de;q=0,es;q=0.1' });
-    expect(response.headers.get('location')).toBe('/es/');
-  });
-
-  it('sends an unsupported language to /en/', async () => {
-    expect((await dispatched({ 'accept-language': 'zh-CN' })).headers.get('location')).toBe('/en/');
-  });
-
-  it('prefers the cp_locale cookie', async () => {
-    const response = await dispatched({ cookie: 'cp_locale=fr', 'accept-language': 'de' });
-    expect(response.headers.get('location')).toBe('/fr/');
-  });
-
-  it('ignores a cp_locale cookie outside the locales', async () => {
-    const response = await dispatched({ cookie: 'cp_locale=xx', 'accept-language': 'de' });
-    expect(response.headers.get('location')).toBe('/de/');
-  });
-
-  it('dispatches /about the same way', async () => {
-    const response = await dispatched({ 'accept-language': 'ja' }, '/about');
+  it('follows a cp_locale cookie of another language and keeps the query', async () => {
+    const { response } = await dispatched({ cookie: 'cp_locale=fr' }, '/?a=1');
     expect(response.status).toBe(302);
-    expect(response.headers.get('location')).toBe('/ja/about');
-    expect(response.headers.get('vary')).toBe('Cookie, Accept-Language');
+    expect(response.headers.get('location')).toBe('/fr/?a=1');
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(response.headers.get('vary')).toBe('Cookie');
   });
 
-  it('redirects a signed-in user to /combats', async () => {
+  it('serves the Russian About for any Accept-Language', async () => {
+    const { response, text } = await dispatched({ 'accept-language': 'ja' }, '/about');
+    expect(response.status).toBe(200);
+    expect(text).toContain('data-prerendered="about"');
+    expect(text).not.toContain('data-boot');
+    expect(text).toContain('href="http://localhost/about"');
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(response.headers.get('vary')).toBe('Cookie');
+  });
+
+  it('follows a cp_locale cookie of another language on /about and keeps the query', async () => {
+    const { response } = await dispatched({ cookie: 'cp_locale=ja' }, '/about?a=1');
+    expect(response.status).toBe(302);
+    expect(response.headers.get('location')).toBe('/ja/about?a=1');
+  });
+
+  it('redirects a signed-in user from / to /combats and never from /about', async () => {
     const { app, close } = start();
     const signedUp = await signUp(app, 'dispatch@example.com');
     expect(signedUp.status).toBe(200);
-    const response = await app.request('/', {
-      headers: { cookie: `${cookieOf(signedUp)}; cp_locale=fr` },
-    });
-    expect(response.status).toBe(302);
-    expect(response.headers.get('location')).toBe('/combats');
-    expect(response.headers.get('cache-control')).toBe('no-store');
-    expect(response.headers.get('vary')).toBe('Cookie, Accept-Language');
+    const headers = { cookie: `${cookieOf(signedUp)}; cp_locale=fr` };
+    const home = await app.request('/?a=1', { headers });
+    expect(home.status).toBe(302);
+    expect(home.headers.get('location')).toBe('/combats?a=1');
+    expect(home.headers.get('cache-control')).toBe('no-store');
+    expect(home.headers.get('vary')).toBe('Cookie');
+    expect((await app.request('/about', { headers })).status).toBe(200);
     close();
+  });
+
+  it.each([
+    ['/ru', '/'],
+    ['/ru/', '/'],
+    ['/ru/about', '/about'],
+    ['/ru/about/', '/about'],
+    ['/about/', '/about'],
+  ])('moves %s to %s for good and keeps the query', async (route, target) => {
+    const { response } = await dispatched({ cookie: 'cp_locale=de' }, `${route}?a=1`);
+    expect(response.status).toBe(301);
+    expect(response.headers.get('location')).toBe(`${target}?a=1`);
+    expect(response.headers.get('cache-control')).toBe('no-cache');
+  });
+
+  it('sends /home to /', async () => {
+    const { response } = await dispatched({}, '/home');
+    expect(response.status).toBe(302);
+    expect(response.headers.get('location')).toBe('/');
   });
 });
 
@@ -239,6 +265,9 @@ describe('locale pages', () => {
     expect(locations).toHaveLength(12);
     expect(locations).toContain('http://localhost/ja/');
     expect(locations).toContain('http://localhost/ja/about');
+    expect(locations).toContain('http://localhost/');
+    expect(locations).toContain('http://localhost/about');
+    expect(text).not.toContain('/ru/');
     expect(text).not.toContain('lastmod');
   });
 

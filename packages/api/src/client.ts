@@ -32,14 +32,18 @@ import type { Locale } from './locale.ts';
 export {
   LOCALES,
   LOCALE_COOKIE,
+  ROOT_LOCALE,
   acceptLanguages,
   browserLocale,
   isLocale,
+  localeFromCookie,
+  localeFromPath,
   localeFromRequest,
   localeSchema,
   parseAcceptLanguage,
+  publicPath,
 } from './locale.ts';
-export type { Locale, LocaleRequest } from './locale.ts';
+export type { Locale, LocaleRequest, PublicPage } from './locale.ts';
 
 export const BODY_LIMIT_BYTES = 64 * 1024;
 

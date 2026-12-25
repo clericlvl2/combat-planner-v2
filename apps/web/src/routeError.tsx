@@ -1,4 +1,4 @@
-import { UnexpectedError } from '@combat-planner/ui';
+import { HOME_DISPATCH_PATH, UnexpectedError } from '@combat-planner/ui';
 import { useEffect } from 'react';
 import { useNavigate, useRouteError } from 'react-router';
 
@@ -13,6 +13,9 @@ export function RouteError({ onShow, onReport }: RouteErrorProps) {
   useEffect(() => onShow(), [onShow]);
   useEffect(() => onReport(error), [onReport, error]);
   return (
-    <UnexpectedError onReload={() => window.location.reload()} onHome={() => void navigate('/')} />
+    <UnexpectedError
+      onReload={() => window.location.reload()}
+      onHome={() => void navigate(HOME_DISPATCH_PATH)}
+    />
   );
 }
