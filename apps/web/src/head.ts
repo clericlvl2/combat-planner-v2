@@ -45,11 +45,7 @@ export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: s
     page === 'about'
       ? `${t('About', 'title')} — Combat Planner`
       : `Combat Planner — ${t('Landing', 'title')}`;
-  const description = page === 'about' ? t('About', 'description') : t('Landing', 'tagline');
-  const tags: HeadTag[] = [
-    { tag: 'title', attributes: {}, text: title },
-    meta('name', 'description', description),
-  ];
+  const tags: HeadTag[] = [{ tag: 'title', attributes: {}, text: title }];
   const canonical = page === 'app' ? null : `${origin}${publicPath(locale, page)}`;
   if (canonical !== null && page !== 'app') {
     tags.push({ tag: 'link', attributes: { rel: 'canonical', href: canonical } });
@@ -79,8 +75,7 @@ export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: s
   if (canonical) tags.push(meta('property', 'og:url', canonical));
   tags.push(
     meta('property', 'og:title', title),
-    meta('property', 'og:description', description),
-    meta('property', 'og:image', `${origin}/og/${locale}.png`),
+    meta('property', 'og:image', `${origin}/og/${locale}-v2.png`),
     meta('property', 'og:image:width', IMAGE_WIDTH),
     meta('property', 'og:image:height', IMAGE_HEIGHT),
     meta('property', 'og:locale', OPEN_GRAPH_LOCALES[locale]),

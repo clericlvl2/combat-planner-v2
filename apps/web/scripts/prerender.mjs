@@ -35,7 +35,6 @@ function aboutAssets() {
 
 const withoutShellHead = shell
   .replace(/<title>[\s\S]*?<\/title>\s*/, '')
-  .replace(/<meta\s+name="description"[\s\S]*?\/>\s*/, '')
   .replace(/<meta\s+property="og:[^"]*"[\s\S]*?\/>\s*/g, '')
   .replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '');
 

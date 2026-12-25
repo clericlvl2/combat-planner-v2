@@ -94,6 +94,16 @@ describe('headTags', () => {
     );
   });
 
+  it.each(['landing', 'about', 'app'] as const)('gives the %s page no description', (kind) => {
+    const tags = headTags('de', kind, translate('de'), ORIGIN);
+    const names = tags.map(({ attributes }) => attributes.name ?? attributes.property);
+    expect(names).not.toContain('description');
+    expect(names).not.toContain('og:description');
+    expect(
+      tags.find(({ attributes }) => attributes.property === 'og:image')?.attributes.content,
+    ).toBe(`${ORIGIN}/og/de-v2.png`);
+  });
+
   it('gives an app page a translated title without canonical or alternates', () => {
     const tags = headTags('en', 'app', translate('en'), ORIGIN);
     expect(tags.find((tag) => tag.tag === 'title')?.text).toBe(
