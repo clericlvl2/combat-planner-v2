@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { signUp } from './helpers.ts';
 import { t } from './t.ts';
 
@@ -105,6 +105,25 @@ test.describe('with an English browser', () => {
     ).toBeVisible();
     await page.goto('/');
     await expect(page).toHaveURL('/en/');
+  });
+
+  test('on a short wide window the suggestion stays clear of the footer and the buttons', async ({
+    page,
+  }) => {
+    const RU = { lng: 'ru' } as const;
+    await page.setViewportSize({ width: 1280, height: 480 });
+    await page.goto('/');
+    const boxOf = async (locator: Locator) => {
+      await expect(locator).toBeVisible();
+      const box = await locator.boundingBox();
+      if (!box) throw new Error('the element has no box');
+      return box;
+    };
+    const signIn = await boxOf(page.getByRole('link', { name: t('Landing:signIn', RU) }));
+    const suggestion = await boxOf(page.getByRole('button', { name: 'English', exact: true }));
+    const footer = await boxOf(page.getByRole('contentinfo'));
+    expect(suggestion.y).toBeGreaterThanOrEqual(signIn.y + signIn.height);
+    expect(footer.y).toBeGreaterThanOrEqual(suggestion.y + suggestion.height);
   });
 });
 
