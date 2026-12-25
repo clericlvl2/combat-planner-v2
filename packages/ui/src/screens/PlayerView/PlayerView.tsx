@@ -1,7 +1,6 @@
 import { ApiError } from '@combat-planner/api/client';
 import type { LinkToken } from '@combat-planner/api/client';
 import type { Action, CombatId, PlayerCombat, UnitId } from '@combat-planner/domain';
-import { IconLogout } from '@tabler/icons-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -172,9 +171,7 @@ export function PlayerView({ combatId, token, random, onHome }: PlayerViewProps)
       )}
       <Dialog
         opened={leaving}
-        icon={IconLogout}
         title={tDialog('leaveTitle')}
-        body={tDialog('leaveBody')}
         confirmLabel={tDialog('leave')}
         loading={departing}
         onConfirm={leave}

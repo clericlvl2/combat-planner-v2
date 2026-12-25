@@ -1,19 +1,16 @@
 import { FocusTrap, RemoveScroll, useProps } from '@mantine/core';
-import type { Icon } from '@tabler/icons-react';
 import { useId, useLayoutEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../atoms/Button/Button.tsx';
 import { ScrollList } from '../../molecules/ScrollList/ScrollList.tsx';
-import { iconSizes } from '../../theme.ts';
 import classes from './Dialog.module.css';
 
 export type DialogTone = 'ink' | 'danger';
 
 export interface DialogProps {
-  icon: Icon;
   title: string;
-  body: string;
+  body?: string;
   confirmLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
@@ -32,7 +29,6 @@ const defaultProps = {
 
 export function Dialog(props: DialogProps) {
   const {
-    icon: IconComponent,
     title,
     body,
     confirmLabel,
@@ -79,45 +75,39 @@ export function Dialog(props: DialogProps) {
               data-mantine-stop-propagation="true"
               aria-modal="true"
               aria-labelledby={titleId}
-              aria-describedby={bodyId}
+              aria-describedby={body ? bodyId : undefined}
               className={classes.dialog}
               contentClassName={classes.content}
-              data-tone={tone}
             >
-              <span className={classes.icon} aria-hidden="true">
-                <IconComponent size={iconSizes.L} stroke={2} />
-              </span>
               <h2 id={titleId} className={classes.title}>
                 {title}
               </h2>
-              <p id={bodyId} className={classes.body}>
-                {body}
-              </p>
+              {body ? (
+                <p id={bodyId} className={classes.body}>
+                  {body}
+                </p>
+              ) : null}
               <div className={classes.actions}>
-                <div className={classes.action}>
-                  <Button
-                    variant="secondary"
-                    size="M"
-                    fullWidth
-                    onClick={onCancel}
-                    data-autofocus=""
-                    data-mantine-stop-propagation="true"
-                  >
-                    {t('cancel')}
-                  </Button>
-                </div>
-                <div className={classes.action}>
-                  <Button
-                    variant={tone === 'ink' ? 'primary' : 'danger'}
-                    size="M"
-                    fullWidth
-                    loading={loading}
-                    onClick={onConfirm}
-                    data-mantine-stop-propagation="true"
-                  >
-                    {confirmLabel}
-                  </Button>
-                </div>
+                <Button
+                  variant={tone === 'ink' ? 'primary' : 'danger'}
+                  size="M"
+                  fullWidth
+                  loading={loading}
+                  onClick={onConfirm}
+                  data-mantine-stop-propagation="true"
+                >
+                  {confirmLabel}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="M"
+                  fullWidth
+                  onClick={onCancel}
+                  data-autofocus=""
+                  data-mantine-stop-propagation="true"
+                >
+                  {t('cancel')}
+                </Button>
               </div>
             </ScrollList>
           </FocusTrap>

@@ -12,7 +12,6 @@ import { useDelayed } from '../../hooks/useDelayed.ts';
 import { useToasts } from '../../hooks/useToasts.ts';
 import { Dialog } from '../../organisms/Dialog/Dialog.tsx';
 import { PageScreen } from '../shared/PageScreen.tsx';
-import { PageSection } from '../shared/PageSection.tsx';
 import { submitOnEnter } from '../shared/submitOnEnter.ts';
 import { iconSizes } from '../../theme.ts';
 import classes from './Account.module.css';
@@ -115,84 +114,70 @@ export function Account() {
 
   return (
     <PageScreen title={t('title')} section="account" signedOutPath={leaving ? '/' : undefined}>
-      <PageSection label={t('signedInAs')}>
+      <div className={classes.card}>
+        <div className={classes.block}>
+          <span className={classes.caption}>{t('email')}</span>
+          <span className={classes.email}>{session?.email ?? ''}</span>
+        </div>
+        <span className={classes.divider} aria-hidden="true" />
+        <div className={classes.block}>
+          <TextField
+            name="displayName"
+            autoComplete="nickname"
+            label={t('displayName')}
+            maxLength={LIMITS.displayName}
+            value={displayName}
+            error={nameMissing ? t('enterName') : undefined}
+            onChange={editName}
+            onBlur={leaveName}
+            onKeyDown={submitOnEnter(saveName)}
+          />
+        </div>
+        <span className={classes.divider} aria-hidden="true" />
+        <button
+          type="button"
+          className={classes.row}
+          aria-busy={leavingShown || undefined}
+          disabled={leavingShown}
+          onClick={leave}
+        >
+          <RowIcon icon={IconLogout} busy={leavingShown} />
+          <span className={classes.rowLabel}>{t('signOut')}</span>
+        </button>
+        <span className={classes.divider} aria-hidden="true" />
+        <button
+          type="button"
+          className={classes.row}
+          aria-busy={othersShown || undefined}
+          disabled={othersShown}
+          onClick={leaveOtherDevices}
+        >
+          <RowIcon icon={IconDevicesX} busy={othersShown} />
+          <span className={classes.rowLabel}>{t('signOutOthers')}</span>
+        </button>
+      </div>
+      <div className={classes.danger}>
         <div className={classes.card}>
-          <div className={classes.block}>
-            <span className={classes.caption}>{t('email')}</span>
-            <span className={classes.email}>{session?.email ?? ''}</span>
-            {session ? (
-              <span className={classes.method}>{t(`method_${session.method}`)}</span>
-            ) : null}
-          </div>
-          <span className={classes.divider} aria-hidden="true" />
-          <div className={classes.block}>
-            <TextField
-              name="displayName"
-              autoComplete="nickname"
-              label={t('displayName')}
-              maxLength={LIMITS.displayName}
-              value={displayName}
-              error={nameMissing ? t('enterName') : undefined}
-              onChange={editName}
-              onBlur={leaveName}
-              onKeyDown={submitOnEnter(saveName)}
+          <button
+            type="button"
+            className={classes.row}
+            data-tone="danger"
+            onClick={() => setConfirming(true)}
+          >
+            <IconUserX className={classes.icon} size={iconSizes.M} stroke={2} aria-hidden="true" />
+            <span className={classes.rowLabel}>{t('deleteAccount')}</span>
+            <IconChevronRight
+              className={classes.chevron}
+              size={iconSizes.M}
+              stroke={2}
+              aria-hidden="true"
             />
-          </div>
-          <span className={classes.divider} aria-hidden="true" />
-          <button
-            type="button"
-            className={classes.row}
-            aria-busy={leavingShown || undefined}
-            disabled={leavingShown}
-            onClick={leave}
-          >
-            <RowIcon icon={IconLogout} busy={leavingShown} />
-            <span className={classes.rowLabel}>{t('signOut')}</span>
-          </button>
-          <span className={classes.divider} aria-hidden="true" />
-          <button
-            type="button"
-            className={classes.row}
-            aria-busy={othersShown || undefined}
-            disabled={othersShown}
-            onClick={leaveOtherDevices}
-          >
-            <RowIcon icon={IconDevicesX} busy={othersShown} />
-            <span className={classes.rowLabel}>{t('signOutOthers')}</span>
           </button>
         </div>
-      </PageSection>
-      <div className={classes.danger}>
-        <PageSection label={t('dangerZone')} note={t('deleteNote')}>
-          <div className={classes.card}>
-            <button
-              type="button"
-              className={classes.row}
-              data-tone="danger"
-              onClick={() => setConfirming(true)}
-            >
-              <IconUserX
-                className={classes.icon}
-                size={iconSizes.M}
-                stroke={2}
-                aria-hidden="true"
-              />
-              <span className={classes.rowLabel}>{t('deleteAccount')}</span>
-              <IconChevronRight
-                className={classes.chevron}
-                size={iconSizes.M}
-                stroke={2}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
-        </PageSection>
       </div>
       <Dialog
         opened={confirming}
-        icon={IconUserX}
         title={tDialog('deleteAccountTitle')}
-        body={tDialog('deleteAccountBody')}
         confirmLabel={tDialog('delete')}
         loading={removing}
         onConfirm={confirmDelete}

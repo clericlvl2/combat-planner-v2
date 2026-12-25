@@ -7,7 +7,7 @@ import type { CSSProperties } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import type { TagSheetTag } from '../TagSheet/TagSheet.tsx';
 import { UnitForm } from './UnitForm.tsx';
-import type { UnitDraft, UnitFormHint, UnitFormMode } from './UnitForm.tsx';
+import type { UnitDraft, UnitFormMode } from './UnitForm.tsx';
 import { anyValue, storyT } from '../../storybook/storyT.ts';
 
 interface UnitFormCellProps {
@@ -16,7 +16,6 @@ interface UnitFormCellProps {
   lockRole?: boolean;
   library?: boolean;
   unitNames?: readonly string[];
-  hint?: UnitFormHint;
   onSubmit?: (draft: UnitDraft) => void;
   onCancel?: () => void;
 }
@@ -118,7 +117,6 @@ function UnitFormCell({
   lockRole,
   library = true,
   unitNames,
-  hint,
   onSubmit,
   onCancel,
 }: UnitFormCellProps) {
@@ -131,9 +129,7 @@ function UnitFormCell({
         lockRole={lockRole}
         presets={library ? presets : undefined}
         tags={tags}
-        combatTitle="Ambush at the Ferry"
         unitNames={unitNames}
-        hint={hint}
         onSubmit={(draft) => onSubmit?.(draft)}
         onCancel={() => onCancel?.()}
       />
@@ -323,24 +319,6 @@ export const RoleLocked = meta.story({
     await expect(hero).toBeChecked();
     await userEvent.click(canvas.getByRole('button', { name: t('saveChanges') }));
     await expect(args.onSubmit).toHaveBeenCalledWith(vashti);
-  },
-});
-
-export const HintCombatActive = meta.story({
-  args: { library: false, hint: 'active', value: { initiativeBonus: 2 } },
-  play: async ({ canvas, globals }) => {
-    const t = storyT(globals, 'UnitForm');
-    await expect(
-      canvas.getByText(t('hintActive', { bonus: '+2' }), { normalizer: exact }),
-    ).toBeVisible();
-  },
-});
-
-export const HintSetup = meta.story({
-  args: { library: false, hint: 'setup' },
-  play: async ({ canvas, globals }) => {
-    const t = storyT(globals, 'UnitForm');
-    await expect(canvas.getByText(t('hintSetup'))).toBeVisible();
   },
 });
 

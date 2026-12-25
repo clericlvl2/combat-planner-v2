@@ -56,7 +56,7 @@
   "playerExpandTitle": "状態と防御",
   "playerExpandBody": "ヒーローの名前をタップすると、状態と防御が開きます。",
   "playerMenuTitle": "プレイヤーメニュー",
-  "playerMenuBody": "ここでヒーローを解放したり、戦闘から抜けたりできます。",
+  "playerMenuBody": "ここで担当を解除したり、戦闘から抜けたりできます。",
   "playerTurnTitle": "あなたの番です！",
   "playerTurnBody": "上のバーで、自分の番や次の番がわかります。"
 }

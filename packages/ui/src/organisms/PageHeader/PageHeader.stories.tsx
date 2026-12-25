@@ -190,7 +190,7 @@ export const ManyLongFilters = meta.story({
   tags: ['visual'],
   args: {
     title: 'Библиотека',
-    searchPlaceholder: 'Поиск заготовок',
+    searchPlaceholder: 'Поиск шаблонов',
     toolSpecs: ['sort', 'tags'],
     tagsLabel: 'Теги',
     tagCount: 12,

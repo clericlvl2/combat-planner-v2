@@ -1,6 +1,4 @@
 import preview from '#.storybook/preview';
-import { IconRefresh, IconTrash, IconUserMinus } from '@tabler/icons-react';
-import type { Icon } from '@tabler/icons-react';
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,24 +9,21 @@ import { Dialog } from './Dialog.tsx';
 import type { DialogTone } from './Dialog.tsx';
 import { storyT } from '../../storybook/storyT.ts';
 
-type Preset = 'restart' | 'clear' | 'remove';
+type Preset = 'restart' | 'clear' | 'remove' | 'revoke';
 
 interface PresetSpec {
-  icon: Icon;
   title: string;
-  body: string;
+  body?: string;
   ok: string;
   tone: DialogTone;
 }
 
 interface DialogCellProps {
   preset?: Preset;
-  title?: string;
-  body?: string;
+  name?: string;
   ok?: string;
   opened?: boolean;
   withOpener?: boolean;
-  units?: number;
   onConfirm?: () => void;
   onCancel?: () => void;
   onSheetClose?: () => void;
@@ -36,28 +31,28 @@ interface DialogCellProps {
 
 const stage: CSSProperties = { position: 'absolute', inset: 0, contain: 'layout' };
 
-function usePresets(unitCount: number): Record<Preset, PresetSpec> {
+function usePresets(name = 'Orc Berserker'): Record<Preset, PresetSpec> {
   const { t } = useTranslation('Dialog');
   return {
     restart: {
-      icon: IconRefresh,
       title: t('restartTitle'),
-      body: t('restartBody'),
       ok: t('restart'),
       tone: 'ink',
     },
     clear: {
-      icon: IconTrash,
       title: t('clearTitle'),
-      body: t('clearBody', { count: unitCount }),
       ok: t('clear'),
       tone: 'danger',
     },
     remove: {
-      icon: IconUserMinus,
-      title: t('removeTitle', { name: 'Orc Berserker' }),
-      body: t('removeBody'),
+      title: t('removeTitle', { name }),
       ok: t('remove'),
+      tone: 'danger',
+    },
+    revoke: {
+      title: t('revokeTitle'),
+      body: t('revokeBody'),
+      ok: t('revoke'),
       tone: 'danger',
     },
   };
@@ -65,16 +60,14 @@ function usePresets(unitCount: number): Record<Preset, PresetSpec> {
 
 function DialogCell({
   preset = 'clear',
-  title,
-  body,
+  name,
   ok,
   opened: initiallyOpened = true,
   withOpener = false,
-  units = 6,
   onConfirm,
   onCancel,
 }: DialogCellProps) {
-  const spec = usePresets(units)[preset];
+  const spec = usePresets(name)[preset];
   const [opened, setOpened] = useState(initiallyOpened);
   return (
     <div style={stage}>
@@ -87,9 +80,8 @@ function DialogCell({
       ) : null}
       <Dialog
         opened={opened}
-        icon={spec.icon}
-        title={title ?? spec.title}
-        body={body ?? spec.body}
+        title={spec.title}
+        body={spec.body}
         confirmLabel={ok ?? spec.ok}
         tone={spec.tone}
         onConfirm={() => {
@@ -111,7 +103,7 @@ function OverSheetCell({
   onCancel,
   onSheetClose,
 }: DialogCellProps) {
-  const spec = usePresets(6).clear;
+  const spec = usePresets().clear;
   const [sheetOpened, setSheetOpened] = useState(true);
   const [dialogOpened, setDialogOpened] = useState(initiallyOpened);
   return (
@@ -129,11 +121,10 @@ function OverSheetCell({
           </Button>
         }
       >
-        <p style={{ margin: 0 }}>{spec.body}</p>
+        <p style={{ margin: 0 }}>{spec.title}</p>
       </Sheet>
       <Dialog
         opened={dialogOpened}
-        icon={spec.icon}
         title={spec.title}
         body={spec.body}
         confirmLabel={spec.ok}
@@ -158,32 +149,49 @@ const meta = preview.meta({
   args: { preset: 'clear', onConfirm: fn(), onCancel: fn(), onSheetClose: fn() },
 });
 
-export const Default = meta.story({ tags: ['visual'] });
+export const Default = meta.story({
+  tags: ['visual'],
+  play: async ({ canvas, globals }) => {
+    const t = storyT(globals, 'Dialog');
+    const dialog = canvas.getByRole('alertdialog', { name: t('clearTitle') });
+    await expect(dialog).not.toHaveAttribute('aria-describedby');
+    const clear = canvas.getByRole('button', { name: t('clear') });
+    const cancel = canvas.getByRole('button', { name: t('cancel') });
+    await expect(clear.compareDocumentPosition(cancel)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    await expect(clear.getBoundingClientRect().bottom).toBeLessThan(
+      cancel.getBoundingClientRect().top,
+    );
+    await waitFor(() => expect(cancel).toHaveFocus());
+  },
+});
 
 export const Restart = meta.story({
   args: { preset: 'restart' },
   play: async ({ canvas, globals }) => {
     const t = storyT(globals, 'Dialog');
-    const dialog = canvas.getByRole('alertdialog', { name: t('restartTitle') });
-    await expect(dialog).toHaveAccessibleDescription(t('restartBody'));
+    await expect(canvas.getByRole('alertdialog', { name: t('restartTitle') })).toBeVisible();
     await expect(canvas.getByRole('button', { name: t('restart') })).toBeVisible();
+  },
+});
+
+export const LinkChange = meta.story({
+  tags: ['visual'],
+  args: { preset: 'revoke' },
+  play: async ({ canvas, globals }) => {
+    const t = storyT(globals, 'Dialog');
+    const dialog = canvas.getByRole('alertdialog', { name: t('revokeTitle') });
+    await expect(dialog).toHaveAccessibleDescription(t('revokeBody'));
   },
 });
 
 export const LongTitle = meta.story({
   tags: ['visual'],
-  args: { preset: 'remove', title: 'Remove Brother Tomas of the Silver Lantern Order?' },
+  args: { preset: 'remove', name: 'Brother Tomas of the Silver Lantern Order' },
   play: async ({ canvas, globals }) => {
     const t = storyT(globals, 'Dialog');
     const cancel = canvas.getByRole('button', { name: t('cancel') });
     const remove = canvas.getByRole('button', { name: t('remove') });
     await expect(cancel.getBoundingClientRect().width).toBe(remove.getBoundingClientRect().width);
-  },
-});
-
-export const LongBody = meta.story({
-  args: {
-    body: 'Бой «Засада у переправы», его шесть юнитов, история хитов и ссылка для игроков удаляются навсегда. Игроки, открывшие ссылку, увидят, что бой больше недоступен. Это нельзя отменить.',
   },
 });
 
@@ -281,7 +289,7 @@ export const TapTextThenEscapeCancels = meta.story({
     const t = storyT(globals, 'Dialog');
     const dialog = canvas.getByRole('alertdialog', { name: t('clearTitle') });
     await waitFor(() => expect(canvas.getByRole('button', { name: t('cancel') })).toHaveFocus());
-    await userEvent.click(canvas.getByText(t('clearBody', { count: 6 })));
+    await userEvent.click(canvas.getByRole('heading', { name: t('clearTitle') }));
     await expect(dialog).toContainElement(document.activeElement as HTMLElement);
     await userEvent.tab();
     await expect(dialog).toContainElement(document.activeElement as HTMLElement);
@@ -323,14 +331,5 @@ export const ScrollLockedWhileOpen = meta.story({
     await expect(wheel.defaultPrevented).toBe(true);
     await userEvent.click(canvas.getByRole('button', { name: t('cancel') }));
     await expect(document.body.style.overflow).toBe(before);
-  },
-});
-
-export const ClearWithOneUnit = meta.story({
-  tags: ['!dev'],
-  args: { units: 1 },
-  play: async ({ canvas, globals }) => {
-    const t = storyT(globals, 'Dialog');
-    await expect(canvas.getByText(t('clearBody', { count: 1 }))).toBeVisible();
   },
 });

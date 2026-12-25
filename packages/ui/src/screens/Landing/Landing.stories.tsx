@@ -53,7 +53,6 @@ export const Default = meta.story({
   play: async ({ canvas, globals }) => {
     const t = storyT(globals, 'Landing');
     await expect(canvas.getByRole('heading', { level: 1, name: t('title') })).toBeVisible();
-    await expect(canvas.getByText(t('tagline'))).toBeVisible();
     await expect(canvas.getByRole('link', { name: t('signUp') })).toHaveAttribute(
       'href',
       '/auth/sign-up',
@@ -62,7 +61,6 @@ export const Default = meta.story({
       'href',
       '/auth/sign-in',
     );
-    await expect(canvas.getByText(t('players'))).toBeVisible();
     await expect(canvas.getByRole('link', { name: t('about') })).toHaveAttribute(
       'href',
       `/${storyLocale(globals)}/about`,

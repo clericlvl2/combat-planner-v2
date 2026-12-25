@@ -7,7 +7,6 @@ import {
   IconSearchOff,
   IconSortDescending,
   IconTags,
-  IconTrash,
 } from '@tabler/icons-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
@@ -407,9 +406,7 @@ export function Library() {
       ) : null}
       <Dialog
         opened={deleting !== undefined}
-        icon={IconTrash}
         title={tDialog('deletePresetTitle', { name: deleting?.name ?? '' })}
-        body={tDialog('deletePresetBody')}
         confirmLabel={tDialog('delete')}
         loading={removing}
         onConfirm={confirmDelete}

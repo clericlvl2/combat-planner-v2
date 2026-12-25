@@ -28,7 +28,7 @@ export function Settings() {
 
   return (
     <PageScreen title={t('title')} section="settings">
-      <PageSection label={t('language')} note={t('languageNote')}>
+      <PageSection label={t('language')}>
         <div className={classes.card}>
           <RadioList
             aria-label={t('language')}

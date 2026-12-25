@@ -14,11 +14,3 @@
   line-height: var(--mantine-line-height-snug);
   text-transform: uppercase;
 }
-
-.note {
-  margin: 0;
-  padding: 0 8px;
-  color: var(--cp-color-secondary);
-  font-size: var(--mantine-font-size-small);
-  line-height: var(--mantine-line-height-body);
-}

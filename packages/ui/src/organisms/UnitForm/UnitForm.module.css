@@ -25,14 +25,6 @@
   border-color: var(--cp-color-ink);
 }
 
-.hint {
-  flex: none;
-  color: var(--cp-color-secondary);
-  font-family: var(--cp-font-ui);
-  font-size: var(--mantine-font-size-small);
-  line-height: var(--mantine-line-height-snug);
-}
-
 .field {
   display: flex;
   flex: none;

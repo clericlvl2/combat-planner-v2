@@ -1,4 +1,4 @@
-import { IconBrandGithub, IconInfoCircle, IconLanguage } from '@tabler/icons-react';
+import { IconLanguage } from '@tabler/icons-react';
 import { useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
@@ -7,7 +7,6 @@ import { Logo } from '../../atoms/Logo/Logo.tsx';
 import { useLocaleChoice } from '../../hooks/useLocaleChoice.ts';
 import { localeNames } from '../Settings/localeNames.ts';
 import { LanguageSheet } from '../shared/LanguageSheet.tsx';
-import { iconSizes } from '../../theme.ts';
 import classes from './Landing.module.css';
 import { LandingTable } from './LandingTable.tsx';
 import type { LandingSize } from './LandingTable.tsx';
@@ -70,7 +69,6 @@ export function Landing({ sourceUrl }: LandingProps) {
             </Button>
           </div>
           <h1 className={classes.title}>{t('Landing:title')}</h1>
-          <p className={classes.tagline}>{t('Landing:tagline')}</p>
           <div className={classes.actions}>
             <Button variant="primary" fullWidth to="/auth/sign-up">
               {t('Landing:signUp')}
@@ -79,18 +77,15 @@ export function Landing({ sourceUrl }: LandingProps) {
               {t('Landing:signIn')}
             </Button>
           </div>
-          <p className={classes.players}>{t('Landing:players')}</p>
         </div>
-        <LandingTable size={size} measured={measured} scroller={root} />
+        <LandingTable size={size} measured={measured} />
       </div>
       <footer className={classes.footer}>
         <div className={classes.links}>
           <Link className={classes.link} to={`/${locale}/about`}>
-            <IconInfoCircle size={iconSizes.S} stroke={2} aria-hidden="true" />
             {t('Landing:about')}
           </Link>
           <a className={classes.link} href={sourceUrl} target="_blank" rel="noopener noreferrer">
-            <IconBrandGithub size={iconSizes.S} stroke={2} aria-hidden="true" />
             {t('Landing:source')}
           </a>
         </div>

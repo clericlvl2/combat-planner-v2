@@ -16,7 +16,7 @@
   "presetDuplicated": "Создано: {{name}}",
   "accountDeleted": "Ваш аккаунт удалён",
   "otherDevicesSignedOut": "Выполнен выход на других устройствах",
-  "dmRestarted": "Мастер начал бой заново",
+  "dmRestarted": "Мастер начал бой сначала",
   "combatStarted": "Бой начался",
   "dmCleared": "Мастер очистил бой",
   "dmReleased": "Мастер освободил героя {{hero}}. Выберите героя.",
@@ -26,7 +26,7 @@
   "undo": "Отменить",
   "playerClaimed": "{{name}} занял {{hero}}",
   "playerReleased": "{{name}} освободил {{hero}}",
-  "playerLeft": "{{name}} покинул бой",
+  "playerLeft": "{{name}} вышел из боя",
   "playerJoined": "Новый игрок открыл ссылку",
   "invalidFile": "Файл не подходит",
   "imported": "Импортировано: {{title}}"

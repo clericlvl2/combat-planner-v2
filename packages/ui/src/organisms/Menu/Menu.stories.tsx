@@ -200,7 +200,7 @@ export const LongLabel = meta.story({
   args: {
     items: [
       { id: 'duplicate', icon: IconCopy, label: 'Дублировать вместе с состояниями' },
-      { id: 'saveAsPreset', icon: IconBookmark, label: 'Сохранить как заготовку в библиотеке' },
+      { id: 'saveAsPreset', icon: IconBookmark, label: 'Сохранить как шаблон в библиотеке' },
       {
         id: 'remove',
         icon: IconUserMinus,
@@ -214,7 +214,7 @@ export const LongLabel = meta.story({
     const menu = canvas.getByRole('menu');
     await expect(menu.getBoundingClientRect().width).toBe(260);
     await expect(
-      canvas.getByRole('menuitem', { name: 'Сохранить как заготовку в библиотеке' }),
+      canvas.getByRole('menuitem', { name: 'Сохранить как шаблон в библиотеке' }),
     ).toBeVisible();
   },
 });

@@ -16,9 +16,7 @@
   position: absolute;
   inset: 0 14px;
   transform-style: preserve-3d;
-  transform: rotateX(calc(22deg + var(--landing-sy, 0) * 0.012deg + var(--landing-my, 0) * -4deg))
-    rotateY(calc(var(--landing-mx, 0) * 5deg));
-  will-change: transform;
+  transform: rotateX(22deg);
 
   &::before {
     content: '';
@@ -27,12 +25,6 @@
     border: 2px solid color-mix(in srgb, var(--cp-color-primary-deep) 70%, var(--cp-color-accent));
     border-radius: 32px;
     background-color: var(--cp-color-primary-deep);
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      color-mix(in srgb, var(--cp-color-accent) 14%, transparent) 1px,
-      transparent 0
-    );
-    background-size: 20px 20px;
   }
 }
 
@@ -43,16 +35,8 @@
   width: 384px;
   height: 832px;
   transform-origin: 50% 50%;
-  transform: translate3d(
-      calc(var(--landing-x) + var(--landing-mx, 0) * var(--landing-dx) * 1px),
-      calc(
-        var(--landing-y) + var(--landing-sy, 0) * var(--landing-ds) * 1px + var(--landing-my, 0) *
-          var(--landing-dx) * 0.6px
-      ),
-      var(--landing-z)
-    )
+  transform: translate3d(var(--landing-x), var(--landing-y), var(--landing-z))
     rotate(var(--landing-r)) scale(var(--landing-k));
-  will-change: transform;
 }
 
 .tag {
@@ -85,21 +69,6 @@
   }
 }
 
-.ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  box-sizing: border-box;
-  width: var(--landing-d);
-  height: var(--landing-d);
-  margin: calc(var(--landing-d) / -2) 0 0 calc(var(--landing-d) / -2);
-  border: 3px solid var(--cp-color-accent);
-  border-radius: 50%;
-  opacity: 0;
-  translate: var(--landing-x) var(--landing-y);
-  animation: ring 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
 .line {
   position: absolute;
   top: 50%;
@@ -117,18 +86,6 @@
   transform-origin: 0 0;
   transform: translateZ(1px) scaleX(0);
   animation: run var(--landing-t) linear forwards;
-}
-
-@keyframes ring {
-  from {
-    opacity: 0.9;
-    scale: 0.2;
-  }
-
-  to {
-    opacity: 0;
-    scale: 1.5;
-  }
 }
 
 @keyframes run {
@@ -156,8 +113,7 @@
 
   .plane {
     inset: 12px 28px;
-    transform: rotateX(calc(24deg + var(--landing-sy, 0) * 0.012deg + var(--landing-my, 0) * -4deg))
-      rotateY(calc(var(--landing-mx, 0) * 5deg));
+    transform: rotateX(24deg);
   }
 }
 

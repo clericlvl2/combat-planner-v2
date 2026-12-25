@@ -14,7 +14,6 @@ import { ScreenToast } from './ScreenToast.tsx';
 
 export interface AuthScreenProps {
   title: string;
-  subtitle: string;
   switchText: string;
   switchLabel: string;
   switchTo: string;
@@ -23,7 +22,6 @@ export interface AuthScreenProps {
 
 export function AuthScreen({
   title,
-  subtitle,
   switchText,
   switchLabel,
   switchTo,
@@ -37,14 +35,11 @@ export function AuthScreen({
   return (
     <div className={classes.root}>
       <ScrollList className={classes.body} contentClassName={classes.bodyContent}>
-        <div className={classes.heading}>
-          <div className={classes.brand}>
-            <span className={classes.logo} aria-hidden="true">
-              <Logo size={24} />
-            </span>
-            <h1 className={classes.title}>{title}</h1>
-          </div>
-          <p className={classes.subtitle}>{subtitle}</p>
+        <div className={classes.brand}>
+          <span className={classes.logo} aria-hidden="true">
+            <Logo size={24} />
+          </span>
+          <h1 className={classes.title}>{title}</h1>
         </div>
         {children}
         <p className={classes.switch}>

@@ -1,17 +1,11 @@
 {
   "title": "アカウント",
-  "signedInAs": "ログイン中のアカウント",
   "email": "メールアドレス",
-  "method_email": "メールアドレスでログイン中",
-  "method_google": "Googleでログイン中",
-  "method_github": "GitHubでログイン中",
   "displayName": "表示名",
   "enterName": "表示名を入力してください",
   "signOut": "ログアウト",
   "signOutFailed": "ログアウトできませんでした。もう一度お試しください。",
   "signOutOthers": "他のデバイスからログアウト",
   "signOutOthersFailed": "他のデバイスからログアウトできませんでした。もう一度お試しください。",
-  "dangerZone": "危険な操作",
-  "deleteAccount": "アカウントを削除",
-  "deleteNote": "すべての戦闘、プリセット、プレイヤー用リンクが削除されます。"
+  "deleteAccount": "アカウントを削除"
 }

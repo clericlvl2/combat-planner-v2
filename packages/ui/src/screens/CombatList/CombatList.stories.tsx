@@ -416,7 +416,7 @@ export const DeleteConfirmation = meta.story({
     const dialog = await canvas.findByRole('alertdialog', {
       name: t('Dialog:deleteCombatTitle', { name: 'Ambush at the Ferry' }),
     });
-    await expect(dialog).toHaveAccessibleDescription(t('Dialog:deleteCombatBody', { count: 6 }));
+    await expect(dialog).not.toHaveAttribute('aria-describedby');
     await expect(
       fakeApiOf(loaded).calls.filter((call) => call.method === 'combats.remove'),
     ).toHaveLength(0);

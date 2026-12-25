@@ -10,7 +10,6 @@ import classes from './ShareSheet.module.css';
 
 export interface ShareSheetProps {
   opened: boolean;
-  combatTitle: string;
   url: string;
   onCopy: (url: string) => Promise<boolean> | void;
   onReissue: () => void;
@@ -18,15 +17,7 @@ export interface ShareSheetProps {
   onClose: () => void;
 }
 
-export function ShareSheet({
-  opened,
-  combatTitle,
-  url,
-  onCopy,
-  onReissue,
-  onStop,
-  onClose,
-}: ShareSheetProps) {
+export function ShareSheet({ opened, url, onCopy, onReissue, onStop, onClose }: ShareSheetProps) {
   const { t } = useTranslation('ShareSheet');
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [wasOpened, setWasOpened] = useState(opened);
@@ -41,7 +32,6 @@ export function ShareSheet({
     <Sheet
       opened={opened}
       title={t('title')}
-      subtitle={combatTitle}
       onClose={onClose}
       actions={
         <div className={classes.actions}>
@@ -111,7 +101,6 @@ export function ShareSheet({
             />
           </UnstyledButton>
         </div>
-        <p className={classes.note}>{t('note')}</p>
       </div>
     </Sheet>
   );

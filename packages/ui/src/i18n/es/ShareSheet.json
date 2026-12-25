@@ -3,7 +3,6 @@
   "qr": "Código QR del enlace para jugadores",
   "copy": "Copiar",
   "copied": "Copiado",
-  "note": "Los jugadores eligen a sus héroes. Ven los nombres de los enemigos, su estado de salud y sus estados, pero no los PG ni las defensas.",
-  "reissue": "Renovar enlace",
-  "stop": "Dejar de compartir"
+  "reissue": "Cambiar enlace",
+  "stop": "Desconectar jugadores"
 }

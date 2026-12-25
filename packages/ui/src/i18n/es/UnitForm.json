@@ -32,7 +32,5 @@
   "noMatchTags": "Ninguna plantilla coincide con {{tags}}.",
   "noMatchQueryTags": "Ninguna plantilla coincide con «{{query}}» en {{tags}}.",
   "noPresets": "La Biblioteca aún no tiene plantillas.",
-  "removeTag": "Quitar {{name}}",
-  "hintSetup": "La iniciativa se tira al empezar el combate",
-  "hintActive": "La iniciativa se tira al añadir: d20 {{bonus}}"
+  "removeTag": "Quitar {{name}}"
 }

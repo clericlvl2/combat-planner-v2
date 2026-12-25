@@ -363,7 +363,6 @@ export const AddUnitSheet = meta.story({
       'placeholder',
       t('UnitForm:defaultName', { role: t('UnitForm:enemy'), n: 1 }),
     );
-    await expect(within(form).getByText(t('UnitForm:hintSetup'))).toBeVisible();
     await expect(dispatched(fakeApiOf(loaded))).toEqual([]);
   },
 });
@@ -394,8 +393,7 @@ export const AddTileOpensAddSheet = meta.story({
     const t = storyT(globals, 'CombatScreen');
     await rowOf(canvasElement, names.shadow);
     await userEvent.click(await addTileOf(canvas, t));
-    const form = await canvas.findByRole('dialog', { name: t('Menu:addUnit') });
-    await expect(within(form).getByText(t('UnitForm:hintSetup'))).toBeVisible();
+    await expect(await canvas.findByRole('dialog', { name: t('Menu:addUnit') })).toBeVisible();
     await expect(dispatched(fakeApiOf(loaded))).toEqual([]);
   },
 });
@@ -989,7 +987,7 @@ export const ClearConfirmation = meta.story({
     const t = storyT(globals, 'CombatScreen');
     await pickMenu(canvas, t('Menu:clear'), t);
     const dialog = await canvas.findByRole('alertdialog', { name: t('Dialog:clearTitle') });
-    await expect(within(dialog).getByText(t('Dialog:clearBody', { count: 6 }))).toBeVisible();
+    await expect(within(dialog).getByRole('button', { name: t('Dialog:clear') })).toBeVisible();
     await expect(dispatched(fakeApiOf(loaded))).toEqual([]);
   },
 });
@@ -1371,7 +1369,6 @@ export const StopSharingClosesSheet = meta.story({
     const sheet = await openShare(canvas, t);
     await userEvent.click(within(sheet).getByRole('button', { name: t('ShareSheet:stop') }));
     const dialog = await canvas.findByRole('alertdialog', { name: t('Dialog:stopTitle') });
-    await expect(within(dialog).getByText(t('Dialog:stopBody'))).toBeVisible();
     await expect(callsOf(api, 'link.stopSharing')).toHaveLength(0);
     await userEvent.click(within(dialog).getByRole('button', { name: t('Dialog:stop') }));
     await waitFor(() =>

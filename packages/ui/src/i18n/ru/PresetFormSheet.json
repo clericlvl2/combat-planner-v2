@@ -1,6 +1,6 @@
 {
-  "newPreset": "Новая заготовка",
-  "editPreset": "Изменить заготовку",
+  "newPreset": "Новый шаблон",
+  "editPreset": "Изменить шаблон",
   "name": "Имя",
   "namePlaceholder": "{{role}} 1",
   "type": "Тип",

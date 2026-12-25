@@ -26,7 +26,6 @@ export interface LandingSize {
 export interface LandingTableProps {
   size: LandingSize;
   measured: boolean;
-  scroller: HTMLElement | null;
 }
 
 type PhoneId = 'dm' | 'mika' | 'jonas';
@@ -38,16 +37,11 @@ interface PhonePlace {
   z: number;
   rotate: number;
   scale: number;
-  scrollDepth: number;
-  pointerDepth: number;
 }
 
 interface StageLayout {
-  desktop: boolean;
   height: number | null;
   phones: readonly PhonePlace[];
-  hostRing: number;
-  playerRing: number;
 }
 
 function stageLayout({ width, height }: LandingSize): StageLayout {
@@ -56,7 +50,6 @@ function stageLayout({ width, height }: LandingSize): StageLayout {
     const dm = 0.62 * fit;
     const player = 0.54 * fit;
     return {
-      desktop: true,
       height: null,
       phones: [
         {
@@ -66,8 +59,6 @@ function stageLayout({ width, height }: LandingSize): StageLayout {
           z: 30,
           rotate: -1,
           scale: dm,
-          scrollDepth: -0.1,
-          pointerDepth: 14,
         },
         {
           id: 'mika',
@@ -76,8 +67,6 @@ function stageLayout({ width, height }: LandingSize): StageLayout {
           z: 10,
           rotate: -6,
           scale: player,
-          scrollDepth: -0.04,
-          pointerDepth: -8,
         },
         {
           id: 'jonas',
@@ -86,22 +75,17 @@ function stageLayout({ width, height }: LandingSize): StageLayout {
           z: 10,
           rotate: 7,
           scale: player,
-          scrollDepth: -0.05,
-          pointerDepth: -10,
         },
       ],
-      hostRing: Math.round(300 * fit),
-      playerRing: Math.round(260 * fit),
     };
   }
   const fit = width / 384;
   const dm = 0.42 * fit;
   const player = 0.38 * fit;
   return {
-    desktop: false,
     height: Math.round(460 * Math.max(0.8, fit)),
     phones: [
-      { id: 'dm', x: 0, y: 44, z: 30, rotate: -1, scale: dm, scrollDepth: -0.1, pointerDepth: 12 },
+      { id: 'dm', x: 0, y: 44, z: 30, rotate: -1, scale: dm },
       {
         id: 'mika',
         x: -100 * fit,
@@ -109,8 +93,6 @@ function stageLayout({ width, height }: LandingSize): StageLayout {
         z: 10,
         rotate: -5,
         scale: player,
-        scrollDepth: -0.04,
-        pointerDepth: -8,
       },
       {
         id: 'jonas',
@@ -119,12 +101,8 @@ function stageLayout({ width, height }: LandingSize): StageLayout {
         z: 10,
         rotate: 6,
         scale: player,
-        scrollDepth: -0.05,
-        pointerDepth: -10,
       },
     ],
-    hostRing: Math.round(300 * fit),
-    playerRing: Math.round(260 * fit),
   };
 }
 
@@ -212,60 +190,13 @@ function usePlayingStage(still: boolean, scene: HTMLElement | null): StageStates
   return states;
 }
 
-function useTilt(
-  still: boolean,
-  desktop: boolean,
-  scene: HTMLElement | null,
-  scroller: HTMLElement | null,
-) {
-  useEffect(() => {
-    if (still || !scene || !scroller) return;
-    let frame = 0;
-    let pointer: { x: number; y: number } | null = null;
-
-    const paint = () => {
-      frame = 0;
-      scene.style.setProperty('--landing-sy', String(scroller.scrollTop));
-      if (pointer) {
-        const box = scroller.getBoundingClientRect();
-        const x = (pointer.x - box.left) / box.width - 0.5;
-        const y = (pointer.y - box.top) / box.height - 0.5;
-        scene.style.setProperty('--landing-mx', x.toFixed(3));
-        scene.style.setProperty('--landing-my', y.toFixed(3));
-      }
-    };
-
-    const request = () => {
-      if (frame === 0) frame = requestAnimationFrame(paint);
-    };
-
-    const onPointer = (event: PointerEvent) => {
-      pointer = { x: event.clientX, y: event.clientY };
-      request();
-    };
-
-    scroller.addEventListener('scroll', request, { passive: true });
-    if (desktop) scroller.addEventListener('pointermove', onPointer, { passive: true });
-    request();
-
-    return () => {
-      cancelAnimationFrame(frame);
-      scroller.removeEventListener('scroll', request);
-      scroller.removeEventListener('pointermove', onPointer);
-      for (const name of ['--landing-sy', '--landing-mx', '--landing-my']) {
-        scene.style.removeProperty(name);
-      }
-    };
-  }, [still, desktop, scene, scroller]);
-}
-
 const playerDelays: Record<PhoneId, number> = {
   dm: 0,
   mika: STAGE_PLAYER_DELAYS.mika,
   jonas: STAGE_PLAYER_DELAYS.jonas,
 };
 
-export function LandingTable({ size, measured, scroller }: LandingTableProps) {
+export function LandingTable({ size, measured }: LandingTableProps) {
   const { t } = useTranslation('Landing');
   const motion = useMotion();
   const [scene, setScene] = useState<HTMLDivElement | null>(null);
@@ -273,7 +204,6 @@ export function LandingTable({ size, measured, scroller }: LandingTableProps) {
   const still = motion === 'off' || reduced;
   const layout = stageLayout(size);
   const states = usePlayingStage(still, scene);
-  useTilt(still, layout.desktop, scene, scroller);
 
   const host = layout.phones[0];
   const pulse = states.pulse;
@@ -288,55 +218,30 @@ export function LandingTable({ size, measured, scroller }: LandingTableProps) {
       data-measured={measured ? '' : undefined}
     >
       <div className={classes.plane}>
-        {host && pulse > 0 ? (
-          <>
-            <span
-              key={`ring-dm-${pulse}`}
-              className={classes.ring}
-              style={
-                {
-                  '--landing-x': `${host.x}px`,
-                  '--landing-y': `${host.y}px`,
-                  '--landing-d': `${layout.hostRing}px`,
-                } as CSSProperties
-              }
-            />
-            {layout.phones.slice(1).map((place) => {
+        {host && pulse > 0
+          ? layout.phones.slice(1).map((place) => {
               const dx = place.x - host.x;
               const dy = place.y - host.y;
               const delay = playerDelays[place.id];
               return (
-                <span key={`${place.id}-${pulse}`}>
-                  <span
-                    className={classes.line}
-                    style={
-                      {
-                        '--landing-x': `${host.x}px`,
-                        '--landing-y': `${host.y}px`,
-                        '--landing-a': `${((Math.atan2(dy, dx) * 180) / Math.PI).toFixed(2)}deg`,
-                        '--landing-t': `${delay}ms`,
-                        width: Math.round(Math.hypot(dx, dy)),
-                      } as CSSProperties
-                    }
-                  >
-                    <i className={classes.dash} />
-                  </span>
-                  <span
-                    className={classes.ring}
-                    style={
-                      {
-                        '--landing-x': `${place.x}px`,
-                        '--landing-y': `${place.y}px`,
-                        '--landing-d': `${layout.playerRing}px`,
-                        animationDelay: `${delay}ms`,
-                      } as CSSProperties
-                    }
-                  />
+                <span
+                  key={`${place.id}-${pulse}`}
+                  className={classes.line}
+                  style={
+                    {
+                      '--landing-x': `${host.x}px`,
+                      '--landing-y': `${host.y}px`,
+                      '--landing-a': `${((Math.atan2(dy, dx) * 180) / Math.PI).toFixed(2)}deg`,
+                      '--landing-t': `${delay}ms`,
+                      width: Math.round(Math.hypot(dx, dy)),
+                    } as CSSProperties
+                  }
+                >
+                  <i className={classes.dash} />
                 </span>
               );
-            })}
-          </>
-        ) : null}
+            })
+          : null}
         {layout.phones.map((place) => {
           const player = place.id === 'dm' ? null : STAGE_PLAYERS[place.id];
           return (
@@ -351,8 +256,6 @@ export function LandingTable({ size, measured, scroller }: LandingTableProps) {
                   '--landing-z': `${place.z}px`,
                   '--landing-r': `${place.rotate}deg`,
                   '--landing-k': place.scale.toFixed(3),
-                  '--landing-ds': place.scrollDepth,
-                  '--landing-dx': place.pointerDepth,
                 } as CSSProperties
               }
             >

@@ -15,7 +15,6 @@ const rgb = (hex: string) => {
 };
 
 interface ShareSheetCellProps {
-  combatTitle?: string;
   url?: string;
   reissuedUrl?: string;
   withOpener?: boolean;
@@ -35,7 +34,6 @@ const linkG3 = 'combat.example/combats/01J9ZQ/play?t=g3.k7Fh2';
 const linkG4 = 'combat.example/combats/01J9ZQ/play?t=g4.k7Fh2';
 
 function ShareSheetCell({
-  combatTitle = 'Ambush at the Ferry',
   url: initialUrl = linkG3,
   reissuedUrl = linkG4,
   withOpener = false,
@@ -56,7 +54,6 @@ function ShareSheetCell({
       ) : null}
       <ShareSheet
         opened={opened}
-        combatTitle={combatTitle}
         url={url}
         onCopy={(copied) => {
           onCopy?.(copied);
@@ -117,7 +114,6 @@ export const Default = meta.story({
   play: async ({ canvas, globals }) => {
     const t = storyT(globals, 'ShareSheet');
     await expect(canvas.getByRole('dialog', { name: t('title') })).toBeVisible();
-    await expect(canvas.getByText('Ambush at the Ferry')).toBeVisible();
     await expect(canvas.getByRole('img', { name: t('qr') })).toBeVisible();
     await expect(canvas.getByRole('button', { name: t('copy') })).toBeVisible();
     for (const name of [t('reissue'), t('stop')]) {
@@ -140,18 +136,6 @@ export const LinkCopied = meta.story({
     await expect(getComputedStyle(copied).backgroundColor).toBe(rgb(health.full));
     await expect(args.onReissue).not.toHaveBeenCalled();
     await restFocusOnSheet(canvas.getByRole('dialog'));
-  },
-});
-
-export const LongCombatTitle = meta.story({
-  args: { combatTitle: 'Засада у переправы через Чёрную реку на рассвете второго дня' },
-  play: async ({ canvas, globals }) => {
-    const t = storyT(globals, 'ShareSheet');
-    await expect(canvas.getByRole('dialog', { name: t('title') })).toBeVisible();
-    await expect(
-      canvas.getByText('Засада у переправы через Чёрную реку на рассвете второго дня'),
-    ).toBeVisible();
-    await expect(canvas.getByRole('button', { name: t('copy') })).toBeVisible();
   },
 });
 
@@ -238,7 +222,7 @@ export const ReopenResetsCopied = meta.story({
   },
 });
 
-export const StopSharingAsks = meta.story({
+export const DisconnectPlayersAsks = meta.story({
   tags: ['!dev'],
   play: async ({ args, canvas, globals }) => {
     const t = storyT(globals, 'ShareSheet');
