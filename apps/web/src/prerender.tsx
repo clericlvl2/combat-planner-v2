@@ -74,6 +74,8 @@ function headFor(locale: Locale, page: HeadPage): string {
 
 export const renderShellHead = (locale: Locale): string => headFor(locale, 'app');
 
+export const renderPlayHead = (locale: Locale): string => headFor(locale, 'play');
+
 export async function renderPage(locale: Locale, page: PrerenderPage): Promise<RenderedPage> {
   return { body: await renderBody(locale, page), head: headFor(locale, page) };
 }

@@ -79,6 +79,7 @@ describe('pageOf', () => {
     expect(pageOf(state(['root', 'locale-de', 'home-de']))).toBe('landing');
     expect(pageOf(state(['root', 'locale-de', 'about-de']))).toBe('about');
     expect(pageOf(state(['root', 'dm', 'combats']))).toBe('app');
+    expect(pageOf(state(['root', 'play']))).toBe('play');
     expect(pageOf(state(['root', 'locale-de', 'home-de'], { root: new Error() }))).toBe('app');
   });
 });
@@ -104,6 +105,25 @@ describe('headTags', () => {
     ).toBe(`${ORIGIN}/og/de-v2.png`);
   });
 
+  it('gives the player page the combat title and the icon, and no description', () => {
+    const tags = headTags('de', 'play', translate('de'), ORIGIN);
+    expect(tags.find((tag) => tag.tag === 'title')?.text).toBe('%COMBAT_TITLE%');
+    expect(
+      Object.fromEntries(
+        tags
+          .filter((tag) => tag.tag === 'meta')
+          .map(({ attributes }) => [attributes.property ?? attributes.name, attributes.content]),
+      ),
+    ).toEqual({
+      'og:site_name': 'Combat Planner',
+      'og:title': '%COMBAT_TITLE%',
+      'og:image': `${ORIGIN}/icon-512.png`,
+      'og:image:width': '512',
+      'og:image:height': '512',
+      'twitter:card': 'summary',
+    });
+  });
+
   it('gives an app page a translated title without canonical or alternates', () => {
     const tags = headTags('en', 'app', translate('en'), ORIGIN);
     expect(tags.find((tag) => tag.tag === 'title')?.text).toBe(
@@ -116,6 +136,18 @@ describe('headTags', () => {
 });
 
 describe('followHead', () => {
+  it('leaves the served head of the player page alone', async () => {
+    const i18n = createI18n('en');
+    const page = fakeDocument();
+    const router = fakeRouter(state(['root', 'play']));
+    const stop = followHead(router, i18n, page.document, ORIGIN);
+    await i18n.changeLanguage('de');
+    expect(page.title()).toBeUndefined();
+    router.go(state(['root', 'dm', 'combats']));
+    expect(page.title()).toBe(`Combat Planner — ${translate('de')('Landing', 'title')}`);
+    stop();
+  });
+
   it('rewrites the head when the language changes', async () => {
     const i18n = createI18n('en');
     const page = fakeDocument();

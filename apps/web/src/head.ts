@@ -3,7 +3,7 @@ import type { Locale } from '@combat-planner/api/client';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-export type HeadPage = 'landing' | 'about' | 'app';
+export type HeadPage = 'landing' | 'about' | 'app' | 'play';
 
 export type Translate = (namespace: 'Landing' | 'About', key: string) => string;
 
@@ -15,6 +15,8 @@ export interface HeadTag {
 
 const IMAGE_WIDTH = '1200';
 const IMAGE_HEIGHT = '630';
+const ICON_SIZE = '512';
+const COMBAT_TITLE = '%COMBAT_TITLE%';
 
 const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
   ru: 'ru_RU',
@@ -40,7 +42,18 @@ const meta = (key: 'name' | 'property', name: string, content: string): HeadTag 
   attributes: { [key]: name, content },
 });
 
+const playTags = (origin: string): HeadTag[] => [
+  { tag: 'title', attributes: {}, text: COMBAT_TITLE },
+  meta('property', 'og:site_name', 'Combat Planner'),
+  meta('property', 'og:title', COMBAT_TITLE),
+  meta('property', 'og:image', `${origin}/icon-512.png`),
+  meta('property', 'og:image:width', ICON_SIZE),
+  meta('property', 'og:image:height', ICON_SIZE),
+  meta('name', 'twitter:card', 'summary'),
+];
+
 export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: string): HeadTag[] {
+  if (page === 'play') return playTags(origin);
   const title =
     page === 'about'
       ? `${t('About', 'title')} — Combat Planner`
@@ -162,6 +175,7 @@ export function pageOf({ matches, errors }: HeadRouterState): HeadPage {
   const ids = matches.map(({ route }) => route.id);
   if (ids.some((id) => id.startsWith('home-'))) return 'landing';
   if (ids.some((id) => id.startsWith('about-'))) return 'about';
+  if (ids.includes('play')) return 'play';
   return 'app';
 }
 
@@ -185,6 +199,7 @@ export function followHead(
 ): () => void {
   let page = pageOf(router.state);
   const apply = () => {
+    if (page === 'play') return;
     const locale: Locale = isLocale(i18n.language) ? i18n.language : 'en';
     const t: Translate = (namespace, key) => i18n.getFixedT(locale, namespace)(key);
     applyHead(document, headTags(locale, page, t, origin));

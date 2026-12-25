@@ -1,4 +1,10 @@
-import { createApiApp, createAuth, openDatabase, runMigrations } from '@combat-planner/api';
+import {
+  createApiApp,
+  createAuth,
+  linkedCombatTitle,
+  openDatabase,
+  runMigrations,
+} from '@combat-planner/api';
 import type { ApiEnv } from '@combat-planner/api';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
@@ -96,7 +102,12 @@ export function createServerApp({
       }),
     );
   }
-  const pages = publicPages({ auth, staticRoot, siteOrigin });
+  const pages = publicPages({
+    auth,
+    staticRoot,
+    siteOrigin,
+    combatTitle: (combatId, token) => linkedCombatTitle(opened.db, env.linkSecret, combatId, token),
+  });
   app
     .all('/api/health/checks', (c) => c.notFound())
     .all('/admin', (c) => c.notFound())

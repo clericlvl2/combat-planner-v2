@@ -10,6 +10,7 @@ import type { LinkToken, PlayView, PlayerCredentials } from '../client.ts';
 import { linkTokenSchema } from '../client.ts';
 import { dispatch } from '../combats/dispatch.ts';
 import { NOT_FOUND, findCombatRow, nowIso } from '../combats/store.ts';
+import type { AppDatabase } from '../db/index.ts';
 import { signPlayerKey, verifyLink, verifyPlayerKey } from '../link/token.ts';
 import { broadcast, closePlayer, sendToPlayer } from '../live/registry.ts';
 import { streamCombatEvents } from '../live/sse.ts';
@@ -65,16 +66,34 @@ interface GivenCredentials {
   playerKey: string | undefined;
 }
 
-const resolveLink = (c: Context<ApiAppEnv>, token: LinkToken): Resolved | Refusal => {
-  const claims = verifyLink(token, c.get('env').linkSecret);
-  if (!claims || claims.combatId !== c.req.param('id')) return { status: 404, body: NOT_FOUND };
-  const row = findCombatRow(c.get('db'), claims.combatId);
+const resolveLinkedCombat = (
+  db: AppDatabase,
+  linkSecret: string,
+  combatId: string | undefined,
+  token: LinkToken,
+): Resolved | Refusal => {
+  const claims = verifyLink(token, linkSecret);
+  if (!claims || claims.combatId !== combatId) return { status: 404, body: NOT_FOUND };
+  const row = findCombatRow(db, claims.combatId);
   if (!row) return { status: 404, body: NOT_FOUND };
   if (row.document.linkGeneration !== claims.generation) {
     return { status: 410, body: LINK_REVOKED };
   }
   return { combat: row.document, ownerId: row.ownerId };
 };
+
+export const linkedCombatTitle = (
+  db: AppDatabase,
+  linkSecret: string,
+  combatId: string,
+  token: LinkToken,
+): string | null => {
+  const resolved = resolveLinkedCombat(db, linkSecret, combatId, token);
+  return 'status' in resolved ? null : resolved.combat.title;
+};
+
+const resolveLink = (c: Context<ApiAppEnv>, token: LinkToken): Resolved | Refusal =>
+  resolveLinkedCombat(c.get('db'), c.get('env').linkSecret, c.req.param('id'), token);
 
 const resolveMember = (
   c: Context<ApiAppEnv>,

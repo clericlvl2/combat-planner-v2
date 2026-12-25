@@ -18,6 +18,8 @@ const escapeAttribute = (value: string): string =>
   value.replace(/[&"<>']/g, (char) => `&#${char.charCodeAt(0)};`);
 
 const SITE_ORIGIN_PLACEHOLDER = '%SITE_ORIGIN%';
+const COMBAT_TITLE_PLACEHOLDER = '%COMBAT_TITLE%';
+const DEFAULT_PLAY_TITLE = 'Combat Planner';
 
 export const markGuest = (html: string): string =>
   html.replace(/<html\b/i, `<html ${GUEST_BOOT_ATTRIBUTE}`);
@@ -26,6 +28,7 @@ export interface PublicPagesOptions {
   auth: SessionResolver;
   staticRoot: string;
   siteOrigin?: string;
+  combatTitle: (combatId: string, token: string) => string | null;
 }
 
 const LANGUAGE_PATTERN = LOCALES.filter((locale) => locale !== ROOT_LOCALE).join('|');
@@ -67,7 +70,7 @@ function sitemapXml(origin: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
-export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions) {
+export function publicPages({ auth, staticRoot, siteOrigin, combatTitle }: PublicPagesOptions) {
   const files = new Map<string, Promise<string>>();
   const fixedOrigin = originOf(siteOrigin);
 
@@ -148,6 +151,23 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
 
   const language = (c: Context): Locale => c.req.param('lang') as Locale;
 
+  const appPageHeaders = (c: Context): void => {
+    c.header('X-Robots-Tag', 'noindex');
+    c.header('Vary', 'Cookie, Accept-Language');
+    c.header('Content-Type', HTML_TYPE);
+  };
+
+  const playPage = async (c: Context, combatId: string) => {
+    const locale = await viewerLocale(c);
+    const token = c.req.query('t');
+    const linked = token ? combatTitle(combatId, token) : null;
+    const title = linked?.trim() ? linked : DEFAULT_PLAY_TITLE;
+    const html = withOrigin(await pageOrShell(`prerendered/${locale}/play.html`), c);
+    c.header('Cache-Control', 'no-store');
+    appPageHeaders(c);
+    return c.body(html.replaceAll(COMBAT_TITLE_PLACEHOLDER, () => escapeAttribute(title)));
+  };
+
   const routes = new Hono()
     .get('/', async (c) => {
       dispatchHeaders(c);
@@ -162,6 +182,7 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
       return about(c, ROOT_LOCALE);
     })
     .get('/home', (c) => c.redirect('/', 302))
+    .get('/combats/:id/play', (c) => playPage(c, c.req.param('id')))
     .get(`/${ROOT_LOCALE}`, (c) => retired(c, '/'))
     .get(`/${ROOT_LOCALE}/`, (c) => retired(c, '/'))
     .get(`/${ROOT_LOCALE}/about`, (c) => retired(c, '/about'))
@@ -191,9 +212,7 @@ export function publicPages({ auth, staticRoot, siteOrigin }: PublicPagesOptions
   const shell = async (c: Context) => {
     const locale = await viewerLocale(c);
     const html = withOrigin(await pageOrShell(`prerendered/${locale}/shell.html`), c);
-    c.header('X-Robots-Tag', 'noindex');
-    c.header('Vary', 'Cookie, Accept-Language');
-    c.header('Content-Type', HTML_TYPE);
+    appPageHeaders(c);
     return c.body(html, isClientRoute(new URL(c.req.url).pathname) ? 200 : 404);
   };
 

@@ -44,6 +44,10 @@ writeFileSync(
   path.join(staticDir, 'prerendered', 'de', 'shell.html'),
   '<!doctype html><html lang="de"><title>Combat Planner — Kampftracker</title></html>',
 );
+writeFileSync(
+  path.join(staticDir, 'prerendered', 'de', 'play.html'),
+  '<!doctype html><html lang="de"><title>%COMBAT_TITLE%</title><meta property="og:title" content="%COMBAT_TITLE%"><meta property="og:image" content="%SITE_ORIGIN%/icon-512.png"></html>',
+);
 writeFileSync(path.join(staticDir, 'assets', 'app.js'), 'export {};');
 writeFileSync(path.join(staticDir, '.vite', 'manifest.json'), '{}');
 
@@ -280,6 +284,96 @@ describe('locale pages', () => {
     });
     const response = await app.request('/de/about');
     expect(await response.text()).toContain('href="https://combatplanner.example/de/about"');
+    close();
+  });
+});
+
+describe('player link preview', () => {
+  const COMBAT_ID = '01JA0000000000000000000001';
+  const OTHER_ID = '01JA0000000000000000000002';
+
+  type App = ReturnType<typeof start>['app'];
+
+  const call = (app: App, route: string, cookie: string, method: string, body?: object) =>
+    app.request(route, {
+      method,
+      headers: {
+        cookie,
+        'content-type': 'application/json',
+        origin: env.betterAuthUrl ?? '',
+      },
+      body: body && JSON.stringify(body),
+    });
+
+  const shared = async (app: App, cookie: string, id: string, title: string) => {
+    const created = await call(app, '/api/combats', cookie, 'POST', {
+      id,
+      title,
+      description: '',
+      color: 0,
+    });
+    expect(created.ok).toBe(true);
+    const link = await call(app, `/api/combats/${id}/link`, cookie, 'GET');
+    return ((await link.json()) as { token: string }).token;
+  };
+
+  const preview = async (app: App, id: string, token?: string) => {
+    const query = token === undefined ? '' : `?t=${encodeURIComponent(token)}`;
+    const response = await app.request(`/combats/${id}/play${query}`, {
+      headers: { 'accept-language': 'de' },
+    });
+    return { response, text: await response.text() };
+  };
+
+  const titled = (title: string) =>
+    `<title>${title}</title><meta property="og:title" content="${title}">`;
+
+  it('names the combat of a valid link only', async () => {
+    const { app, close } = start();
+    const cookie = cookieOf(await signUp(app, 'preview@example.com'));
+    const token = await shared(app, cookie, COMBAT_ID, 'Ferry ambush');
+    const other = await shared(app, cookie, OTHER_ID, 'Other fight');
+
+    const valid = await preview(app, COMBAT_ID, token);
+    expect(valid.response.status).toBe(200);
+    expect(valid.response.headers.get('cache-control')).toBe('no-store');
+    expect(valid.response.headers.get('x-robots-tag')).toBe('noindex');
+    expect(valid.response.headers.get('vary')).toBe('Cookie, Accept-Language');
+    expect(valid.text).toContain(titled('Ferry ambush'));
+    expect(valid.text).toContain('content="http://localhost/icon-512.png"');
+    expect(valid.text).not.toContain('%');
+
+    for (const given of [undefined, 'nonsense', other]) {
+      expect((await preview(app, COMBAT_ID, given)).text).toContain(titled('Combat Planner'));
+    }
+
+    await call(app, `/api/combats/${COMBAT_ID}/link/reissue`, cookie, 'POST');
+    expect((await preview(app, COMBAT_ID, token)).text).toContain(titled('Combat Planner'));
+
+    await call(app, `/api/combats/${OTHER_ID}`, cookie, 'DELETE');
+    expect((await preview(app, OTHER_ID, other)).text).toContain(titled('Combat Planner'));
+    close();
+  });
+
+  it('shows a blank or a hostile title safely', async () => {
+    const { app, close } = start();
+    const signedIn = await app.request('/api/auth/sign-in/email', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: env.betterAuthUrl ?? '' },
+      body: JSON.stringify({ email: 'preview@example.com', password: 'correct horse battery' }),
+    });
+    const cookie = cookieOf(signedIn);
+    for (const [id, title, shown] of [
+      ['01JA0000000000000000000003', '   ', 'Combat Planner'],
+      [
+        '01JA0000000000000000000004',
+        '<b> "$&" %SITE_ORIGIN%',
+        '&#60;b&#62; &#34;$&#38;&#34; %SITE_ORIGIN%',
+      ],
+    ] as const) {
+      const token = await shared(app, cookie, id, title);
+      expect((await preview(app, id, token)).text).toContain(titled(shown));
+    }
     close();
   });
 });
