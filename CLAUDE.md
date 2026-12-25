@@ -99,8 +99,15 @@ from the repository root.
     route module imports screens from the `@combat-planner/ui` barrel; `main.tsx` and `router.tsx`
     import only what the first frame needs. `DmPages` prefetches `pages/combat.tsx` once mounted.
   - Locale routes: `router.tsx` builds one layout route per locale (`locale-<lang>`, `handle: {
-    locale }`) with the children `home-<lang>` (`Landing`) and `about-<lang>`; `/` and `/about` are
-    loader-only redirects to the tab guest locale (`/about` to the DM's language when signed in).
+    locale }`) with the children `home-<lang>` (`Landing`) and `about-<lang>`; `ROOT_LOCALE` `ru`
+    has no path segment: its landing is `/` and its About `/about`; the others are `/<lang>/` and
+    `/<lang>/about`. `publicPath`, `localeFromPath` and `localeFromCookie`
+    (`packages/api/src/locale.ts`) are the one rule for these URLs. `/home`
+    (`HOME_DISPATCH_PATH`) is the loader-only "home": a session goes to `/combats`, else the
+    landing of the tab guest locale; the app navigates there, never to `/`. The drawer's About opens
+    About in the language shown (`useSectionPath`). `LanguageLinks` links every language in the
+    landing footer and on a guest's About; the landing also offers the device language, else the
+    browser language, as a button when it differs from the shown one.
     `routeLocale.ts` sets i18n from `handle.locale` on public pages (the URL wins over the device
     language and the account language). A page without a URL language (sign-in, sign-up, 404,
     error, expired link) shows the tab language to a guest; while a session is cached, 404 and the
@@ -108,33 +115,40 @@ from the repository root.
     account language (the `notFound` loader reads the cached session and applies its language). The
     device language is `localStorage` `combat-planner.locale` and cookie `cp_locale` (one value;
     where only one holds a locale, that one counts); only an action on this device writes it: a
-    language sheet choice, a successful Settings language save, a successful email sign-up and a
-    social button on the sign-up screen (`localeCookie.ts`). Signing in and a failed Settings save
+    language sheet, language link or suggestion choice, a successful Settings language save, a
+    successful email sign-up and a social button on the sign-up screen (`localeCookie.ts`). Signing
+    in and a failed Settings save
     do not write it. `tabLocale.ts` keeps the tab language in memory: at start the URL language,
     else the device language, else the browser language; a guest's follows viewed public pages and
     explicit choices; when a session appears or ends it resets to the device language, else the
     browser language, and while the session lasts only an explicit choice changes it. A viewed URL
     language is not persisted. After sign-out, an expired session or account deletion the person
-    sees the device language, else the browser language, also after a reload of `/`. A DM page
+    lands on the device language, else the browser language. A reload of `/` shows Russian unless
+    the cookie holds another language. A DM page
     shows the account language and follows a changed `session.language` on a session refetch
     without a reload, waiting while a Settings language save is in flight (it runs as a TanStack
-    mutation under key `settings`). On the landing a choice also opens `/<lang>/`, on a guest
-    About `/<lang>/about`. The Fire Opal Media notice (`About:legal`) stays English (`lang="en"`).
+    mutation under key `settings`). On the landing a choice also opens that language's landing, on
+    a guest About its About. The Fire Opal Media notice (`About:legal`) stays English (`lang="en"`).
     Other open guest tabs follow only after a reload.
   - `main.tsx` passes `guestAtBoot` when `<html>` carries `data-boot="guest"`; `router.tsx` then
     hydrates `home-<locale>` with `guestBoot(locale)`, so the landing renders on the first frame.
     On a pre-rendered About document (`<html data-prerendered="about">`) it renders only once the
     router is initialized, so the lazy route does not blank the page. In `pnpm dev` the `guestBoot`
     plugin in `apps/web/vite.config.ts` dispatches `GET /` like `apps/server/src/publicPages.ts`.
-  - `head.ts` builds the head of a page in one language: title, description, Open Graph and, on
-    the landing and About, canonical, hreflang and (landing) JSON-LD. `FollowHead` in `main.tsx`
+  - `head.ts` builds the head of a page in one language: title, Open Graph and, on the landing and
+    About, canonical, hreflang (`x-default` is the English page) and (landing) JSON-LD. No page
+    carries `meta description` or `og:description`. The page kind `play` holds the placeholder
+    `%COMBAT_TITLE%` and the app icon as image, and `followHead` leaves the served head alone
+    there. `FollowHead` in `main.tsx`
     rewrites it on every navigation and every language change, so the tab title and the meta tags
     follow the language shown.
   - `prerender.tsx` renders a locale's landing or About to a string and its head from `head.ts`
     with the `%SITE_ORIGIN%` placeholder; `scripts/prerender.mjs`, run by `pnpm build` after the
-    SSR build into `dist-ssr`, writes `dist/prerendered/<lang>/index.html`, `about/index.html`
-    and `shell.html` (the shell with the app head in that language) from `dist/index.html` and
-    `dist/.vite/manifest.json`. `scripts/og-images.mjs` renders `public/og/<lang>.png` by hand.
+    SSR build into `dist-ssr`, writes `dist/prerendered/<lang>/index.html`, `about/index.html`,
+    `play.html` and `shell.html` (the shell with the app head in that language) from
+    `dist/index.html` and `dist/.vite/manifest.json`. `scripts/og-images.mjs` renders
+    `public/og/<lang>-v2.png` by hand; new content needs a new name, because messengers cache an
+    image by its URL.
   - `root.css` makes `#root` the phone column: at most 440×956, the size container `screen` and,
     like `.phone` in Storybook, the containing block of the fixed overlays; screen roots stay
     direct children of `#root`. A window wider than 440 shows the column as a phone frame
@@ -150,14 +164,20 @@ from the repository root.
 - `apps/server`: Node entry. It loads `.env`, creates or reads `secrets.json` next to the
   database, serves the API under `/api` and the built web app. It runs TypeScript through Node type
   stripping, with no build step.
-  - `publicPages.ts`: `GET /` answers 302 by the same order for people and crawlers: a session to
-    `/combats`, cookie `cp_locale`, the first supported `Accept-Language` entry by q-value, `/ru/`
-    without a header, `/en/` for an unsupported one (`localeFromRequest` in
-    `packages/api/src/locale.ts`); `GET /about` dispatches the same way to `/<lang>/about`. Both
-    answer `Cache-Control: no-store` and `Vary: Cookie, Accept-Language`. `/<lang>/` serves
+  - `publicPages.ts`: `GET /` answers 302 `/combats` with a session, 302 `/<lang>/` when cookie
+    `cp_locale` holds another language, else 200 `prerendered/ru/index.html` marked
+    `data-boot="guest"`; `GET /about` answers 302 `/<lang>/about` to a guest with such a cookie,
+    else 200 `prerendered/ru/about/index.html`, and never redirects a signed-in DM.
+    `Accept-Language` plays no part in either; both answer `Cache-Control: no-store` and
+    `Vary: Cookie`. `/ru`, `/ru/`, `/ru/about`, `/ru/about/` and `/about/` answer 301 to `/` or
+    `/about` with `Cache-Control: no-cache`; the `/ru` 301s stay at least a year (until 2028).
+    `GET /home` answers 302 `/`. For the other five languages `/<lang>/` serves
     `prerendered/<lang>/index.html` marked `data-boot="guest"` (a session gets 302 `/combats`),
     `/<lang>/about` serves `prerendered/<lang>/about/index.html`; `/<lang>` and `/<lang>/about/`
-    answer 301 with the query kept. Without a pre-rendered file both fall back to the shell. The
+    answer 301 with the query kept. Without a pre-rendered file a page falls back to the shell.
+    `GET /combats/:id/play` serves `prerendered/<lang>/play.html` with the combat's title for a
+    valid token `t` of the current link generation (`linkedCombatTitle`), else "Combat Planner",
+    with `Cache-Control: no-store`, `X-Robots-Tag: noindex` and the shell's `Vary`. The
     `%SITE_ORIGIN%` placeholder in pre-rendered pages and the shell is replaced with the origin of
     `BETTER_AUTH_URL`, else of the request. `robots.txt` and `sitemap.xml` (twelve public URLs) are
     routes of the same origin. `/prerendered/*`, `/.vite/*` and `/index.html` answer 404;
