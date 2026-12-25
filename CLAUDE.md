@@ -153,9 +153,8 @@ from the repository root.
     like `.phone` in Storybook, the containing block of the fixed overlays; screen roots stay
     direct children of `#root`. A window wider than 440 shows the column as a phone frame
     (`box-shadow` rings in `--cp-color-border` and `--cp-color-surface`, height
-    `min(100dvh - 64px, 956px)`) on a dotted `--cp-color-field` field. `main.tsx` always portals
-    `DesktopAside` into `#aside`; `root.css` shows it from 1180 wide, left of the column. A
-    screen root with `data-landing` fills the window, without frame or aside. During a view
+    `min(100dvh - 64px, 956px)`) on a dotted `--cp-color-field` field. A
+    screen root with `data-landing` fills the window, without the frame. During a view
     transition a pinned screen header (`PageHeader`, a direct child of the screen root) takes
     `view-transition-name: header` unless a `[data-scrim]` is open; `CombatHeader` and
     `PlayerHeader` sit inside the screen's `ScrollList` under a fixed `StatusStrip`
