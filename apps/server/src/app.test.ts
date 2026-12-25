@@ -343,6 +343,14 @@ describe('player link preview', () => {
     expect(valid.text).toContain('content="http://localhost/icon-512.png"');
     expect(valid.text).not.toContain('%');
 
+    const slashed = await app.request(
+      `/combats/${COMBAT_ID}/play/?t=${encodeURIComponent(token)}`,
+      {
+        headers: { 'accept-language': 'de' },
+      },
+    );
+    expect(await slashed.text()).toContain('<title>Ferry ambush</title>');
+
     for (const given of [undefined, 'nonsense', other]) {
       expect((await preview(app, COMBAT_ID, given)).text).toContain(titled('Combat Planner'));
     }

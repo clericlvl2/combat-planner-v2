@@ -183,13 +183,16 @@ export function publicPages({ auth, staticRoot, siteOrigin, combatTitle }: Publi
     })
     .get('/home', (c) => c.redirect('/', 302))
     .get('/combats/:id/play', (c) => playPage(c, c.req.param('id')))
+    .get('/combats/:id/play/', (c) => playPage(c, c.req.param('id')))
     .get(`/${ROOT_LOCALE}`, (c) => retired(c, '/'))
     .get(`/${ROOT_LOCALE}/`, (c) => retired(c, '/'))
     .get(`/${ROOT_LOCALE}/about`, (c) => retired(c, '/about'))
     .get(`/${ROOT_LOCALE}/about/`, (c) => retired(c, '/about'))
     .get('/about/', (c) => retired(c, '/about'))
-    .get(`/:lang{${LANGUAGE_PATTERN}}`, (c) => redirectTo(c, `/${language(c)}/`))
-    .get(`/:lang{${LANGUAGE_PATTERN}}/about/`, (c) => redirectTo(c, `/${language(c)}/about`))
+    .get(`/:lang{${LANGUAGE_PATTERN}}`, (c) => redirectTo(c, publicPath(language(c), 'landing')))
+    .get(`/:lang{${LANGUAGE_PATTERN}}/about/`, (c) =>
+      redirectTo(c, publicPath(language(c), 'about')),
+    )
     .get(`/:lang{${LANGUAGE_PATTERN}}/`, async (c) => {
       c.header('Cache-Control', 'no-store');
       c.header('Vary', 'Cookie');
