@@ -6,7 +6,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const ABOUT_ENTRY = 'src/pages/about.tsx';
 
-const { renderPage, renderShellHead, LOCALES } = await import(
+const { renderPage, renderPlayHead, renderShellHead, LOCALES } = await import(
   pathToFileURL(path.join(root, 'dist-ssr', 'prerender.js')).href
 );
 const shell = await readFile(path.join(dist, 'index.html'), 'utf8');
@@ -35,14 +35,13 @@ function aboutAssets() {
 
 const withoutShellHead = shell
   .replace(/<title>[\s\S]*?<\/title>\s*/, '')
-  .replace(/<meta\s+name="description"[\s\S]*?\/>\s*/, '')
   .replace(/<meta\s+property="og:[^"]*"[\s\S]*?\/>\s*/g, '')
   .replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '');
 
-function localeShell(locale) {
+function localeShell(locale, head) {
   return withoutShellHead
     .replace(/<html lang="[^"]*"/, `<html lang="${locale}"`)
-    .replace('</head>', () => `  ${renderShellHead(locale)}\n  </head>`);
+    .replace('</head>', () => `  ${head}\n  </head>`);
 }
 
 function document(locale, page, { body, head }) {
@@ -71,8 +70,10 @@ for (const locale of LOCALES) {
   }
   const shellTarget = path.join(dist, 'prerendered', locale, 'shell.html');
   await mkdir(path.dirname(shellTarget), { recursive: true });
-  await writeFile(shellTarget, localeShell(locale));
+  await writeFile(shellTarget, localeShell(locale, renderShellHead(locale)));
+  const playTarget = path.join(dist, 'prerendered', locale, 'play.html');
+  await writeFile(playTarget, localeShell(locale, renderPlayHead(locale)));
 }
 console.log(
-  `pre-rendered ${LOCALES.length * 2} pages and ${LOCALES.length} shells into ${path.join(dist, 'prerendered')}`,
+  `pre-rendered ${LOCALES.length * 2} pages and ${LOCALES.length} shells and ${LOCALES.length} player pages into ${path.join(dist, 'prerendered')}`,
 );

@@ -128,8 +128,30 @@ describe('router', () => {
     expect(router.state.matches[1]?.route.element).toMatchObject({ type: DmPages });
   });
 
-  it('sends / without a session to the landing of the tab locale', async () => {
+  it('renders the Russian landing at /', async () => {
     const router = await open('/', false);
+    expect(router.state.location.pathname).toBe('/');
+    expect(routeIds(router)).toEqual(['root', 'locale-ru', 'home-ru']);
+    expect(router.state.matches[1]?.route.handle).toEqual({ locale: 'ru' });
+  });
+
+  it.each([
+    ['/ru', '/', 'home-ru'],
+    ['/ru/', '/', 'home-ru'],
+    ['/ru/about', '/about', 'about-ru'],
+  ])('sends the retired %s to %s', async (path, target, id) => {
+    const router = await open(path, false);
+    expect(router.state.location.pathname).toBe(target);
+    expect(routeIds(router)).toEqual(['root', 'locale-ru', id]);
+  });
+
+  it('sends /home of a signed-in user to /combats', async () => {
+    const router = await open('/home', true);
+    expect(router.state.location.pathname).toBe('/combats');
+  });
+
+  it('sends /home without a session to the landing of the tab locale', async () => {
+    const router = await open('/home', false);
     expect(router.state.location.pathname).toBe('/en/');
     expect(routeIds(router)).toEqual(['root', 'locale-en', 'home-en']);
     expect(leafElement(router).type).toBe(Landing);
@@ -178,8 +200,8 @@ describe('router', () => {
     expect(render(router)).toContain('A combat tracker for 13th Age');
     expect(api.calls.map(({ method }) => method)).not.toContain('auth.session');
     await router.navigate('/about');
-    expect(router.state.location.pathname).toBe('/en/about');
-    await router.navigate('/');
+    expect(routeIds(router)).toEqual(['root', 'locale-ru', 'about-ru']);
+    await router.navigate('/home');
     expect(router.state.location.pathname).toBe('/combats');
     expect(leafElement(router).type).toBe(CombatList);
   });
@@ -219,14 +241,12 @@ describe('router', () => {
     expect(leafElement(router).props).toEqual(about);
   });
 
-  it.each([true, false])(
-    'sends /about to About of the tab locale, signed in: %s',
-    async (signedIn) => {
-      const router = await open('/about', signedIn);
-      expect(router.state.location.pathname).toBe('/en/about');
-      expect(leafElement(router).type).toBe(AboutPage);
-    },
-  );
+  it.each([true, false])('renders the Russian About at /about, signed in: %s', async (signedIn) => {
+    const router = await open('/about', signedIn);
+    expect(router.state.location.pathname).toBe('/about');
+    expect(routeIds(router)).toEqual(['root', 'locale-ru', 'about-ru']);
+    expect(leafElement(router).type).toBe(AboutPage);
+  });
 
   it('passes the route param to the combat screen as combatId', async () => {
     const router = await open(`/combats/${COMBAT_ID}`, true);

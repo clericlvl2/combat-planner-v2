@@ -79,6 +79,7 @@ describe('pageOf', () => {
     expect(pageOf(state(['root', 'locale-de', 'home-de']))).toBe('landing');
     expect(pageOf(state(['root', 'locale-de', 'about-de']))).toBe('about');
     expect(pageOf(state(['root', 'dm', 'combats']))).toBe('app');
+    expect(pageOf(state(['root', 'play']))).toBe('play');
     expect(pageOf(state(['root', 'locale-de', 'home-de'], { root: new Error() }))).toBe('app');
   });
 });
@@ -87,8 +88,47 @@ describe('headTags', () => {
   it('links every language of a public page', () => {
     const tags = headTags('de', 'about', translate('de'), ORIGIN);
     expect(find(tags, 'canonical')).toEqual([`${ORIGIN}/de/about`]);
-    expect(find(tags, 'alternate')).toContain(`${ORIGIN}/about`);
-    expect(find(tags, 'alternate')).toHaveLength(7);
+    expect(find(tags, 'alternate')).toEqual(
+      ['/en/about', '/de/about', '/es/about', '/fr/about', '/ja/about', '/about', '/en/about'].map(
+        (path) => `${ORIGIN}${path}`,
+      ),
+    );
+  });
+
+  it('titles About after what the app does', () => {
+    const tags = headTags('en', 'about', translate('en'), ORIGIN);
+    expect(tags.find((tag) => tag.tag === 'title')?.text).toBe(
+      'Initiative tracker features for 13th Age — Combat Planner',
+    );
+  });
+
+  it.each(['landing', 'about', 'app'] as const)('gives the %s page no description', (kind) => {
+    const tags = headTags('de', kind, translate('de'), ORIGIN);
+    const names = tags.map(({ attributes }) => attributes.name ?? attributes.property);
+    expect(names).not.toContain('description');
+    expect(names).not.toContain('og:description');
+    expect(
+      tags.find(({ attributes }) => attributes.property === 'og:image')?.attributes.content,
+    ).toBe(`${ORIGIN}/og/de-v2.png`);
+  });
+
+  it('gives the player page the combat title and the icon, and no description', () => {
+    const tags = headTags('de', 'play', translate('de'), ORIGIN);
+    expect(tags.find((tag) => tag.tag === 'title')?.text).toBe('%COMBAT_TITLE%');
+    expect(
+      Object.fromEntries(
+        tags
+          .filter((tag) => tag.tag === 'meta')
+          .map(({ attributes }) => [attributes.property ?? attributes.name, attributes.content]),
+      ),
+    ).toEqual({
+      'og:site_name': 'Combat Planner',
+      'og:title': '%COMBAT_TITLE%',
+      'og:image': `${ORIGIN}/icon-512.png`,
+      'og:image:width': '512',
+      'og:image:height': '512',
+      'twitter:card': 'summary',
+    });
   });
 
   it('gives an app page a translated title without canonical or alternates', () => {
@@ -103,6 +143,30 @@ describe('headTags', () => {
 });
 
 describe('followHead', () => {
+  it('leaves the served head of the player page alone', async () => {
+    const i18n = createI18n('en');
+    const page = fakeDocument();
+    const router = fakeRouter(state(['root', 'play']));
+    const stop = followHead(router, i18n, page.document, ORIGIN);
+    await i18n.changeLanguage('de');
+    expect(page.title()).toBeUndefined();
+    router.go(state(['root', 'dm', 'combats']));
+    expect(page.title()).toBe(`Combat Planner — ${translate('de')('Landing', 'title')}`);
+    stop();
+  });
+
+  it('replaces the head of a public page when the player page follows it', () => {
+    const i18n = createI18n('en');
+    const page = fakeDocument();
+    const router = fakeRouter(state(['root', 'locale-en', 'about-en']));
+    const stop = followHead(router, i18n, page.document, ORIGIN);
+    router.go(state(['root', 'play']));
+    expect(page.title()).toBe('Combat Planner — A combat tracker for 13th Age');
+    expect(page.count('canonical')).toBe(0);
+    expect(page.count('alternate')).toBe(0);
+    stop();
+  });
+
   it('rewrites the head when the language changes', async () => {
     const i18n = createI18n('en');
     const page = fakeDocument();

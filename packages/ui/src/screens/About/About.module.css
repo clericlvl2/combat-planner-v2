@@ -9,6 +9,12 @@
   background: var(--cp-color-surface);
 }
 
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .row {
   box-sizing: border-box;
   display: flex;
@@ -79,6 +85,6 @@
   text-align: center;
 }
 
-.language {
-  align-self: center;
+.languages nav {
+  justify-content: center;
 }

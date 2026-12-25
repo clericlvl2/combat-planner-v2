@@ -7,6 +7,7 @@ import { Drawer } from '../../organisms/Drawer/Drawer.tsx';
 import type { DrawerSection } from '../../organisms/Drawer/Drawer.tsx';
 import { PageHeader } from '../../organisms/PageHeader/PageHeader.tsx';
 import classes from './PageScreen.module.css';
+import { HOME_DISPATCH_PATH, useSectionPath } from './paths.ts';
 import { ScreenToast } from './ScreenToast.tsx';
 
 export interface PageScreenProps {
@@ -28,6 +29,7 @@ export function PageScreen({
 }: PageScreenProps) {
   const navigate = useNavigate();
   const { session } = useAccount();
+  const sectionPath = useSectionPath();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const signedOut = session === null;
   const guest = signedOut && openToGuests;
@@ -39,7 +41,7 @@ export function PageScreen({
   return (
     <div className={classes.root}>
       {guest ? (
-        <PageHeader title={title} onBack={() => void navigate('/')} />
+        <PageHeader title={title} onBack={() => void navigate(HOME_DISPATCH_PATH)} />
       ) : (
         <PageHeader title={title} onMenu={() => setDrawerOpen(true)} />
       )}
@@ -54,7 +56,7 @@ export function PageScreen({
           current={section}
           email={session?.email ?? ''}
           onNavigate={(next) => {
-            void navigate(`/${next}`);
+            void navigate(sectionPath(next));
           }}
           onClose={() => setDrawerOpen(false)}
         />

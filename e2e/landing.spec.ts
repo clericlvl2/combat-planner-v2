@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { signUp } from './helpers.ts';
 import { t } from './t.ts';
 
@@ -40,7 +40,7 @@ test('a guest on the landing taps Create account and reaches sign-up', async ({ 
   await expect(page.getByRole('heading', { level: 1, name: t('SignUp:title') })).toBeVisible();
 });
 
-test('a signed-in DM on / reaches the combat list and lands on /ru/ after signing out', async ({
+test('a signed-in DM on / reaches the combat list and lands on / after signing out', async ({
   page,
 }) => {
   await signUp(page);
@@ -53,7 +53,7 @@ test('a signed-in DM on / reaches the combat list and lands on /ru/ after signin
 
   await page.goto('/account');
   await page.getByRole('button', { name: t('Account:signOut'), exact: true }).click();
-  await expect(page).toHaveURL(/\/ru\/$/);
+  await expect(page).toHaveURL('/');
   await expect(page.getByRole('heading', { level: 1, name: t('Landing:title') })).toBeVisible();
 });
 
@@ -63,13 +63,13 @@ test('a guest opens About from the landing and goes back', async ({ page }) => {
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { level: 1, name: t('About:title') })).toBeVisible();
   await page.getByRole('button', { name: t('PageHeader:back') }).click();
-  await expect(page).toHaveURL(/\/ru\/$/);
+  await expect(page).toHaveURL('/');
   await expect(page.getByRole('heading', { level: 1, name: t('Landing:title') })).toBeVisible();
 });
 
 test('/about opens without a session', async ({ page }) => {
   await page.goto('/about');
-  await expect(page).toHaveURL(/\/ru\/about$/);
+  await expect(page).toHaveURL('/about');
   await expect(page.getByRole('heading', { level: 1, name: t('About:title') })).toBeVisible();
   await expect(page.getByText(t('About:legal'))).toBeVisible();
 });
@@ -85,6 +85,46 @@ test('a language chosen on the landing opens its page and is the one / returns t
   await expect(page.getByRole('heading', { level: 1, name: t('Landing:title', EN) })).toBeVisible();
   await page.goto('/');
   await expect(page).toHaveURL(/\/en\/$/);
+});
+
+test.describe('with an English browser', () => {
+  test.use({ locale: 'en-US' });
+
+  test('/ is Russian and stays so, and the suggestion opens the English page', async ({ page }) => {
+    const RU = { lng: 'ru' } as const;
+    const EN = { lng: 'en' } as const;
+    await page.goto('/');
+    await expect(
+      page.getByRole('heading', { level: 1, name: t('Landing:title', RU) }),
+    ).toBeVisible();
+    await expect(page).toHaveURL('/');
+    await page.getByRole('button', { name: 'English', exact: true }).click();
+    await expect(page).toHaveURL('/en/');
+    await expect(
+      page.getByRole('heading', { level: 1, name: t('Landing:title', EN) }),
+    ).toBeVisible();
+    await page.goto('/');
+    await expect(page).toHaveURL('/en/');
+  });
+
+  test('on a short wide window the suggestion stays clear of the footer and the buttons', async ({
+    page,
+  }) => {
+    const RU = { lng: 'ru' } as const;
+    await page.setViewportSize({ width: 1280, height: 480 });
+    await page.goto('/');
+    const boxOf = async (locator: Locator) => {
+      await expect(locator).toBeVisible();
+      const box = await locator.boundingBox();
+      if (!box) throw new Error('the element has no box');
+      return box;
+    };
+    const signIn = await boxOf(page.getByRole('link', { name: t('Landing:signIn', RU) }));
+    const suggestion = await boxOf(page.getByRole('button', { name: 'English', exact: true }));
+    const footer = await boxOf(page.getByRole('contentinfo'));
+    expect(suggestion.y).toBeGreaterThanOrEqual(signIn.y + signIn.height);
+    expect(footer.y).toBeGreaterThanOrEqual(suggestion.y + suggestion.height);
+  });
 });
 
 test('a public page in another language keeps its language and is pre-rendered', async ({
@@ -123,6 +163,6 @@ test.describe('on a desktop window', () => {
     expect(scrim).toEqual({ x: 0, y: 0, width: 1280, height: 844 });
     await page.mouse.click(target.x + target.width / 2, target.y + target.height / 2);
     await expect(sheet).toBeHidden();
-    await expect(page).toHaveURL(/\/ru\/$/);
+    await expect(page).toHaveURL('/');
   });
 });

@@ -46,7 +46,7 @@ interface StageLayout {
 
 function stageLayout({ width, height }: LandingSize): StageLayout {
   if (width >= LANDING_DESKTOP_MIN_WIDTH) {
-    const fit = Math.min(1, (height - 130) / 780);
+    const fit = Math.min(1, (height - 174) / 780);
     const dm = 0.62 * fit;
     const player = 0.54 * fit;
     return {

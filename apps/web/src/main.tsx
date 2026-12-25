@@ -9,7 +9,7 @@ import '@fontsource/noto-sans-jp/400.css';
 import '@fontsource/noto-sans-jp/500.css';
 import '@fontsource/noto-sans-jp/700.css';
 import './root.css';
-import { browserLocale, isLocale } from '@combat-planner/api/client';
+import { browserLocale, localeFromPath } from '@combat-planner/api/client';
 import type { Locale } from '@combat-planner/api/client';
 import { createHonoApiClient } from '@combat-planner/api/hono-client';
 import {
@@ -51,8 +51,7 @@ const cookieLocale = readLocaleCookie(document);
 if (storedLocale(browserStorage) === null && cookieLocale)
   storeLocale(browserStorage, cookieLocale);
 const fallbackLocale = (): Locale => deviceLocale() ?? browserLocale(navigator.languages);
-const urlSegment = window.location.pathname.split('/')[1];
-const initialLocale: Locale = isLocale(urlSegment) ? urlSegment : fallbackLocale();
+const initialLocale: Locale = localeFromPath(window.location.pathname) ?? fallbackLocale();
 const hasSession = () => Boolean(queryClient.getQueryData(['session']));
 const tab = createTabLocale({ initial: initialLocale, fallback: fallbackLocale, hasSession });
 const currentLocale = tab.current;
@@ -84,6 +83,7 @@ const router = createAppRouter({
   language,
   reportError: (error) => errorReporter.report(error),
   guestLocale: currentLocale,
+  suggestedLocale: fallbackLocale,
   guestAtBoot: document.documentElement.dataset.boot === 'guest',
 });
 

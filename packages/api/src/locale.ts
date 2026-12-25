@@ -6,6 +6,10 @@ export type Locale = z.infer<typeof localeSchema>;
 
 export const LOCALE_COOKIE = 'cp_locale';
 
+export const ROOT_LOCALE = 'ru' satisfies Locale;
+
+export type PublicPage = 'landing' | 'about';
+
 export const isLocale = (value: unknown): value is Locale =>
   typeof value === 'string' && LOCALES.some((locale) => locale === value);
 
@@ -61,10 +65,26 @@ const cookieValue = (header: string | null | undefined, name: string): string | 
   return undefined;
 };
 
+export function localeFromCookie(header: string | null | undefined): Locale | null {
+  const cookie = cookieValue(header, LOCALE_COOKIE);
+  return isLocale(cookie) ? cookie : null;
+}
+
 export function localeFromRequest({ cookieHeader, acceptLanguage }: LocaleRequest): Locale {
-  const cookie = cookieValue(cookieHeader, LOCALE_COOKIE);
-  if (isLocale(cookie)) return cookie;
+  const cookie = localeFromCookie(cookieHeader);
+  if (cookie) return cookie;
   if (acceptLanguage === undefined || acceptLanguage === null || acceptLanguage.trim() === '')
-    return 'ru';
+    return ROOT_LOCALE;
   return parseAcceptLanguage(acceptLanguage).find(isLocale) ?? 'en';
+}
+
+export function publicPath(locale: Locale, page: PublicPage): string {
+  const prefix = locale === ROOT_LOCALE ? '' : `/${locale}`;
+  return page === 'landing' ? `${prefix}/` : `${prefix}/about`;
+}
+
+export function localeFromPath(pathname: string): Locale | null {
+  if (pathname === '/' || pathname === '/about') return ROOT_LOCALE;
+  const segment = pathname.split('/')[1];
+  return isLocale(segment) ? segment : null;
 }

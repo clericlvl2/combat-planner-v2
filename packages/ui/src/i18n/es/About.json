@@ -8,5 +8,14 @@
   "description": "Gestor de combates para 13th Age: iniciativa, PG, estados y el dado de escalada, con una vista en directo para los jugadores.",
   "credits": "Créditos",
   "creditsNote": "Iconos: Tabler Icons. Fuentes: Unbounded, Rubik y Noto Sans JP.",
+  "headTitle": "Funciones del gestor de iniciativa para 13th Age",
+  "features": "Funciones",
+  "featureInitiative": "Orden de iniciativa y rondas",
+  "featureHp": "PG, PG temporales y su historial",
+  "featureDefenses": "CA, DF y DM con modificadores",
+  "featureConditions": "Estados de 13th Age",
+  "featureEscalation": "Dado de escalada",
+  "featurePlayers": "Vista del jugador por enlace o código QR",
+  "featureLibrary": "Biblioteca de plantillas de héroes y enemigos",
   "legal": "Combat Planner uses trademarks and/or copyrights owned by Fire Opal Media Inc., which are used under the Fire Opal Media Inc., 13th Age Community Use Policy. We are expressly prohibited from charging you to use or access this content. Combat Planner is not published, endorsed, or specifically approved by Fire Opal Media. 13th Age is a trademark of Fire Opal Media Inc."
 }

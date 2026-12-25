@@ -154,16 +154,16 @@
 @container screen (width >= 1180px) {
   .main {
     display: grid;
-    flex: 1 1 0;
+    flex: 1 0 auto;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     align-items: stretch;
-    min-height: 0;
   }
 
   .copy {
+    position: relative;
     align-self: center;
     gap: 24px;
-    padding: 24px 24px 24px 72px;
+    padding: 84px 24px 84px 72px;
   }
 
   .title {
@@ -182,7 +182,14 @@
     padding: 4px 72px 14px;
   }
 
-  .legal {
+  .suggestion {
+    position: absolute;
+    bottom: 12px;
+    left: 72px;
+  }
+
+  .legal,
+  .footer > nav {
     flex-basis: 100%;
   }
 }

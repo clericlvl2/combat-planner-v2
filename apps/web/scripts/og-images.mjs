@@ -48,9 +48,7 @@ const page = (strings, locale) => `<!doctype html>
       .brand img { width: 120px; height: 120px; border-radius: 28px; }
       .name { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 68px; }
       h1 { font-weight: 600; font-size: 60px; line-height: 1.15; }
-      p { font-weight: 400; font-size: 36px; line-height: 1.3; opacity: 0.85; }
-      :lang(ja) h1, :lang(ja) p { font-family: 'Noto Sans JP', sans-serif; }
-      :lang(ja) h1 { font-weight: 700; }
+      :lang(ja) h1 { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
     </style>
   </head>
   <body>
@@ -60,7 +58,6 @@ const page = (strings, locale) => `<!doctype html>
         <span class="name">Combat Planner</span>
       </div>
       <h1>${strings.title}</h1>
-      <p>${strings.tagline}</p>
     </main>
   </body>
 </html>`;
@@ -79,10 +76,7 @@ try {
         'utf8',
       ),
     );
-    const html = page(
-      { title: escapeHtml(landing.title), tagline: escapeHtml(landing.tagline) },
-      locale,
-    );
+    const html = page({ title: escapeHtml(landing.title) }, locale);
     const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
     const tab = await context.newPage();
     await tab.route(`${FONT_ORIGIN}/**`, async (route) => {
@@ -103,7 +97,7 @@ try {
     );
     await tab.goto('https://page.local/og.html', { waitUntil: 'networkidle' });
     await tab.evaluate(() => document.fonts.ready);
-    await tab.screenshot({ path: path.join(output, `${locale}.png`) });
+    await tab.screenshot({ path: path.join(output, `${locale}-v2.png`) });
     await context.close();
   }
 } finally {

@@ -35,6 +35,7 @@ import type { PresetSort } from '../../organisms/SortSheet/SortSheet.tsx';
 import { TagSheet } from '../../organisms/TagSheet/TagSheet.tsx';
 import type { TagSheetTag } from '../../organisms/TagSheet/TagSheet.tsx';
 import { CantReachServer } from '../CantReachServer/CantReachServer.tsx';
+import { HOME_DISPATCH_PATH, useSectionPath } from '../shared/paths.ts';
 import { toastLook } from '../shared/toastLook.ts';
 import { PresetFormSheet, emptyPresetForm } from './PresetFormSheet/PresetFormSheet.tsx';
 import type { PresetFormValue } from './PresetFormSheet/PresetFormSheet.tsx';
@@ -123,6 +124,7 @@ export function Library() {
   const { t: tDialog } = useTranslation('Dialog');
   const { t: tToast } = useTranslation('Toast');
   const navigate = useNavigate();
+  const sectionPath = useSectionPath();
   const queryClient = useQueryClient();
   const { presets, error, create, update, duplicate, remove } = usePresets();
   const { tags, create: createTag } = useTags();
@@ -268,7 +270,7 @@ export function Library() {
   };
 
   const navigateTo = (section: DrawerSection) => {
-    void navigate(`/${section}`);
+    void navigate(sectionPath(section));
   };
 
   const toast = toasts[0];
@@ -278,7 +280,7 @@ export function Library() {
     return (
       <CantReachServer
         onRetry={() => void queryClient.refetchQueries({ queryKey: queryKeys.presets })}
-        onHome={() => void navigate('/')}
+        onHome={() => void navigate(HOME_DISPATCH_PATH)}
       />
     );
   }

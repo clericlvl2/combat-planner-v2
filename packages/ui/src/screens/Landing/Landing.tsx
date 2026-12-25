@@ -1,3 +1,5 @@
+import { publicPath } from '@combat-planner/api/client';
+import type { Locale } from '@combat-planner/api/client';
 import { IconLanguage } from '@tabler/icons-react';
 import { useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +8,7 @@ import { Button } from '../../atoms/Button/Button.tsx';
 import { Logo } from '../../atoms/Logo/Logo.tsx';
 import { useLocaleChoice } from '../../hooks/useLocaleChoice.ts';
 import { localeNames } from '../Settings/localeNames.ts';
+import { LanguageLinks, useOpenInLocale } from '../shared/LanguageLinks.tsx';
 import { LanguageSheet } from '../shared/LanguageSheet.tsx';
 import classes from './Landing.module.css';
 import { LandingTable } from './LandingTable.tsx';
@@ -13,6 +16,7 @@ import type { LandingSize } from './LandingTable.tsx';
 
 export interface LandingProps {
   sourceUrl: string;
+  suggestedLocale?: () => Locale | null;
 }
 
 const phoneSize: LandingSize = { width: 384, height: 832 };
@@ -38,7 +42,7 @@ function useSize(element: HTMLElement | null): { size: LandingSize; measured: bo
   return { size, measured };
 }
 
-export function Landing({ sourceUrl }: LandingProps) {
+export function Landing({ sourceUrl, suggestedLocale }: LandingProps) {
   const { t } = useTranslation(['Landing', 'LanguageSheet', 'About']);
   const { locale } = useLocaleChoice();
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -46,6 +50,8 @@ export function Landing({ sourceUrl }: LandingProps) {
   const { size, measured } = useSize(root);
   const navigate = useNavigate();
   const languageName = localeNames[locale];
+  const openInLocale = useOpenInLocale('landing');
+  const suggested = suggestedLocale?.() ?? null;
 
   return (
     <div ref={setRoot} className={classes.root} data-landing="">
@@ -77,18 +83,31 @@ export function Landing({ sourceUrl }: LandingProps) {
               {t('Landing:signIn')}
             </Button>
           </div>
+          {suggested && suggested !== locale ? (
+            <Button
+              className={classes.suggestion}
+              variant="secondary"
+              size="S"
+              icon={IconLanguage}
+              lang={suggested}
+              onClick={() => openInLocale(suggested)}
+            >
+              {localeNames[suggested]}
+            </Button>
+          ) : null}
         </div>
         <LandingTable size={size} measured={measured} />
       </div>
       <footer className={classes.footer}>
         <div className={classes.links}>
-          <Link className={classes.link} to={`/${locale}/about`}>
+          <Link className={classes.link} to={publicPath(locale, 'about')}>
             {t('Landing:about')}
           </Link>
           <a className={classes.link} href={sourceUrl} target="_blank" rel="noopener noreferrer">
             {t('Landing:source')}
           </a>
         </div>
+        <LanguageLinks page="landing" />
         <p className={classes.legal} lang="en">
           {t('About:legal')}
         </p>
@@ -97,7 +116,9 @@ export function Landing({ sourceUrl }: LandingProps) {
         <LanguageSheet
           opened={languageOpen}
           onClose={() => setLanguageOpen(false)}
-          onChoose={(next) => void navigate(`/${next}/`, { replace: true, viewTransition: false })}
+          onChoose={(next) =>
+            void navigate(publicPath(next, 'landing'), { replace: true, viewTransition: false })
+          }
         />
       </div>
     </div>

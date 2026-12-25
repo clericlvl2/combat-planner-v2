@@ -1,9 +1,9 @@
-import { LOCALES, isLocale } from '@combat-planner/api/client';
+import { LOCALES, isLocale, publicPath } from '@combat-planner/api/client';
 import type { Locale } from '@combat-planner/api/client';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-export type HeadPage = 'landing' | 'about' | 'app';
+export type HeadPage = 'landing' | 'about' | 'app' | 'play';
 
 export type Translate = (namespace: 'Landing' | 'About', key: string) => string;
 
@@ -15,6 +15,8 @@ export interface HeadTag {
 
 const IMAGE_WIDTH = '1200';
 const IMAGE_HEIGHT = '630';
+const ICON_SIZE = '512';
+const COMBAT_TITLE = '%COMBAT_TITLE%';
 
 const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
   ru: 'ru_RU',
@@ -27,7 +29,6 @@ const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
 
 export const MANAGED_HEAD_SELECTOR = [
   'title',
-  'meta[name="description"]',
   'link[rel="canonical"]',
   'link[rel="alternate"][hreflang]',
   'meta[property^="og:"]',
@@ -35,31 +36,39 @@ export const MANAGED_HEAD_SELECTOR = [
   'script[type="application/ld+json"]',
 ].join(', ');
 
-export const pathOf = (locale: Locale, page: 'landing' | 'about'): string =>
-  page === 'landing' ? `/${locale}/` : `/${locale}/about`;
-
 const meta = (key: 'name' | 'property', name: string, content: string): HeadTag => ({
   tag: 'meta',
   attributes: { [key]: name, content },
 });
 
+const playTags = (origin: string): HeadTag[] => [
+  { tag: 'title', attributes: {}, text: COMBAT_TITLE },
+  meta('property', 'og:site_name', 'Combat Planner'),
+  meta('property', 'og:title', COMBAT_TITLE),
+  meta('property', 'og:image', `${origin}/icon-512.png`),
+  meta('property', 'og:image:width', ICON_SIZE),
+  meta('property', 'og:image:height', ICON_SIZE),
+  meta('name', 'twitter:card', 'summary'),
+];
+
 export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: string): HeadTag[] {
+  if (page === 'play') return playTags(origin);
   const title =
     page === 'about'
-      ? `${t('About', 'title')} — Combat Planner`
+      ? `${t('About', 'headTitle')} — Combat Planner`
       : `Combat Planner — ${t('Landing', 'title')}`;
-  const description = page === 'about' ? t('About', 'description') : t('Landing', 'tagline');
-  const tags: HeadTag[] = [
-    { tag: 'title', attributes: {}, text: title },
-    meta('name', 'description', description),
-  ];
-  const canonical = page === 'app' ? null : `${origin}${pathOf(locale, page)}`;
+  const tags: HeadTag[] = [{ tag: 'title', attributes: {}, text: title }];
+  const canonical = page === 'app' ? null : `${origin}${publicPath(locale, page)}`;
   if (canonical !== null && page !== 'app') {
     tags.push({ tag: 'link', attributes: { rel: 'canonical', href: canonical } });
     for (const lang of LOCALES) {
       tags.push({
         tag: 'link',
-        attributes: { rel: 'alternate', hreflang: lang, href: `${origin}${pathOf(lang, page)}` },
+        attributes: {
+          rel: 'alternate',
+          hreflang: lang,
+          href: `${origin}${publicPath(lang, page)}`,
+        },
       });
     }
     tags.push({
@@ -67,7 +76,7 @@ export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: s
       attributes: {
         rel: 'alternate',
         hreflang: 'x-default',
-        href: `${origin}${page === 'landing' ? '/' : '/about'}`,
+        href: `${origin}${publicPath('en', page)}`,
       },
     });
   }
@@ -78,8 +87,7 @@ export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: s
   if (canonical) tags.push(meta('property', 'og:url', canonical));
   tags.push(
     meta('property', 'og:title', title),
-    meta('property', 'og:description', description),
-    meta('property', 'og:image', `${origin}/og/${locale}.png`),
+    meta('property', 'og:image', `${origin}/og/${locale}-v2.png`),
     meta('property', 'og:image:width', IMAGE_WIDTH),
     meta('property', 'og:image:height', IMAGE_HEIGHT),
     meta('property', 'og:locale', OPEN_GRAPH_LOCALES[locale]),
@@ -166,6 +174,7 @@ export function pageOf({ matches, errors }: HeadRouterState): HeadPage {
   const ids = matches.map(({ route }) => route.id);
   if (ids.some((id) => id.startsWith('home-'))) return 'landing';
   if (ids.some((id) => id.startsWith('about-'))) return 'about';
+  if (ids.includes('play')) return 'play';
   return 'app';
 }
 
@@ -188,10 +197,13 @@ export function followHead(
   origin: string,
 ): () => void {
   let page = pageOf(router.state);
+  let served = true;
   const apply = () => {
+    if (page === 'play' && served) return;
+    served = false;
     const locale: Locale = isLocale(i18n.language) ? i18n.language : 'en';
     const t: Translate = (namespace, key) => i18n.getFixedT(locale, namespace)(key);
-    applyHead(document, headTags(locale, page, t, origin));
+    applyHead(document, headTags(locale, page === 'play' ? 'app' : page, t, origin));
   };
   const onRoute = (state: HeadRouterState) => {
     if (state.navigation.state !== 'idle') return;

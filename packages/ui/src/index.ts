@@ -80,6 +80,7 @@ export { TagSheet } from './organisms/TagSheet/TagSheet.tsx';
 export { TurnBar } from './organisms/TurnBar/TurnBar.tsx';
 export { UnitForm } from './organisms/UnitForm/UnitForm.tsx';
 export { UnitRow } from './organisms/UnitRow/UnitRow.tsx';
+export { HOME_DISPATCH_PATH, useSectionPath } from './screens/shared/paths.ts';
 export { About } from './screens/About/About.tsx';
 export { Account } from './screens/Account/Account.tsx';
 export { CantReachServer } from './screens/CantReachServer/CantReachServer.tsx';

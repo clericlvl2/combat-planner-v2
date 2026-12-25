@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
+import type { ServerResponse } from 'node:http';
 import path from 'node:path';
-import { isLocale, localeFromRequest } from '@combat-planner/api/client';
+import { ROOT_LOCALE, isLocale, localeFromCookie, publicPath } from '@combat-planner/api/client';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
 import type { Plugin } from 'vite-plus';
@@ -21,6 +22,20 @@ const signedIn = async (cookie: string | undefined): Promise<boolean> => {
   }
 };
 
+const retiredPaths = new Map([
+  [`/${ROOT_LOCALE}`, '/'],
+  [`/${ROOT_LOCALE}/`, '/'],
+  [`/${ROOT_LOCALE}/about`, '/about'],
+  [`/${ROOT_LOCALE}/about/`, '/about'],
+  ['/about/', '/about'],
+]);
+
+const redirect = (res: ServerResponse, status: 301 | 302, location: string): void => {
+  res.statusCode = status;
+  res.setHeader('Location', location);
+  res.end();
+};
+
 const guestBoot = (): Plugin => ({
   name: 'guest-boot',
   configureServer(server) {
@@ -28,30 +43,40 @@ const guestBoot = (): Plugin => ({
       const url = req.url ?? '';
       const pathname = url.split('?')[0] ?? '';
       const segment = pathname.split('/')[1] ?? '';
-      const isHome = pathname === '/';
+      const isRoot = pathname === '/';
+      const isAbout = pathname === '/about';
       const isLocaleHome =
         isLocale(segment) && (pathname === `/${segment}` || pathname === `/${segment}/`);
-      if (req.method !== 'GET' || !(isHome || isLocaleHome)) {
+      const retired = retiredPaths.get(pathname);
+      if (req.method !== 'GET' || !(isRoot || isAbout || isLocaleHome || retired)) {
         next();
+        return;
+      }
+      const { search } = new URL(url, 'http://dev');
+      if (retired) {
+        res.setHeader('Cache-Control', 'no-cache');
+        redirect(res, 301, `${retired}${search}`);
         return;
       }
       try {
         res.setHeader('Cache-Control', 'no-store');
-        res.setHeader('Vary', isHome ? 'Cookie, Accept-Language' : 'Cookie');
-        if (await signedIn(req.headers.cookie)) {
-          res.statusCode = 302;
-          res.setHeader('Location', '/combats');
-          res.end();
+        res.setHeader('Vary', 'Cookie');
+        const chosen = localeFromCookie(req.headers.cookie);
+        const other = chosen === ROOT_LOCALE ? null : chosen;
+        if (isAbout) {
+          if (other && !(await signedIn(req.headers.cookie))) {
+            redirect(res, 302, `${publicPath(other, 'about')}${search}`);
+            return;
+          }
+          next();
           return;
         }
-        if (isHome) {
-          const locale = localeFromRequest({
-            cookieHeader: req.headers.cookie,
-            acceptLanguage: req.headers['accept-language'],
-          });
-          res.statusCode = 302;
-          res.setHeader('Location', `/${locale}/${new URL(url, 'http://dev').search}`);
-          res.end();
+        if (await signedIn(req.headers.cookie)) {
+          redirect(res, 302, isRoot ? `/combats${search}` : '/combats');
+          return;
+        }
+        if (isRoot && other) {
+          redirect(res, 302, `${publicPath(other, 'landing')}${search}`);
           return;
         }
         const html = await readFile(path.join(server.config.root, 'index.html'), 'utf8');

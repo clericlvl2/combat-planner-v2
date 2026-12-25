@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { publicPath } from '@combat-planner/api/client';
 import { useLocation } from 'react-router';
 import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 import { expect, userEvent, waitFor } from 'storybook/test';
@@ -63,7 +64,7 @@ export const Default = meta.story({
     );
     await expect(canvas.getByRole('link', { name: t('about') })).toHaveAttribute(
       'href',
-      `/${storyLocale(globals)}/about`,
+      publicPath(storyLocale(globals), 'about'),
     );
     await expect(canvas.getByRole('link', { name: t('source') })).toHaveAttribute(
       'href',
@@ -92,6 +93,48 @@ export const LanguageChoiceOpensItsPage = meta.story({
     await expect(
       canvas.getByRole('link', { name: storyT({ locale: target }, 'Landing')('about') }),
     ).toHaveAttribute('href', `/${target}/about`);
+  },
+});
+
+const otherThan = (shown: string) => (shown === 'en' ? 'de' : 'en');
+
+export const LanguageSuggested = meta.story({
+  tags: ['visual'],
+  render: (args, { globals }) => (
+    <>
+      <Landing {...args} suggestedLocale={() => otherThan(storyLocale(globals))} />
+      <LocationProbe />
+    </>
+  ),
+  play: async ({ canvas, globals }) => {
+    const suggested = otherThan(storyLocale(globals));
+    await expect(canvas.getByRole('button', { name: localeNames[suggested] })).toHaveAttribute(
+      'lang',
+      suggested,
+    );
+  },
+});
+
+export const SuggestionOpensItsPage = meta.story({
+  tags: ['!dev'],
+  render: LanguageSuggested.input.render,
+  play: async ({ canvas, canvasElement, globals }) => {
+    const suggested = otherThan(storyLocale(globals));
+    await userEvent.click(canvas.getByRole('button', { name: localeNames[suggested] }));
+    await waitFor(() => expect(locationOf(canvasElement)).toBe(publicPath(suggested, 'landing')));
+    await waitFor(() =>
+      expect(canvas.queryByRole('button', { name: localeNames[suggested] })).toBeNull(),
+    );
+  },
+});
+
+export const ShownLanguageIsNotSuggested = meta.story({
+  tags: ['!dev'],
+  render: (args, { globals }) => <Landing {...args} suggestedLocale={() => storyLocale(globals)} />,
+  play: async ({ canvas, globals }) => {
+    await expect(
+      canvas.queryByRole('button', { name: localeNames[storyLocale(globals)] }),
+    ).toBeNull();
   },
 });
 

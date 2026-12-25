@@ -13,7 +13,7 @@ export type {
   DispatchStatus,
 } from './combats/dispatch.ts';
 export { playApp } from './play/routes.ts';
-export { dmLanguage, recordPlayer } from './play/store.ts';
+export { dmLanguage, linkedCombatTitle, recordPlayer } from './play/store.ts';
 export { signLink, signPlayerKey, verifyLink, verifyPlayerKey } from './link/token.ts';
 export { presetsApp } from './presets/routes.ts';
 export { tagsApp } from './tags/routes.ts';

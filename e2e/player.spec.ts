@@ -40,6 +40,15 @@ async function prepareCombat(page: Page, title: string): Promise<string> {
   return shareLink(page);
 }
 
+test('a shared link carries the combat name in its preview', async ({ page }) => {
+  const link = await prepareCombat(page, 'Goblin ambush');
+  const served = await (await player.request.get(link)).text();
+  expect(served).toContain('<title>Goblin ambush</title>');
+  expect(served).toContain('<meta property="og:title" content="Goblin ambush" />');
+  expect(served).toContain('/icon-512.png"');
+  expect(served).not.toMatch(/%[A-Z_]+%/);
+});
+
 test('a player claims a hero and sees the turn order after Start', async ({ page }) => {
   const link = await prepareCombat(page, 'Goblin ambush');
   await joinAsPlayer(player, link, 'Pat', 'Aria');
@@ -199,7 +208,7 @@ test('a player sees Combat deleted when the DM deletes the combat', async ({ pag
   ).toBeVisible();
   await expect(player.getByText(t('MessageScreen:combatDeletedBody'))).toBeVisible();
   await player.getByRole('button', { name: t('MessageScreen:home') }).click();
-  await expect(player).toHaveURL(/\/ru\/$/);
+  await expect(player).toHaveURL('/');
   await expect(player.getByRole('heading', { level: 1, name: t('Landing:title') })).toBeVisible();
 });
 
