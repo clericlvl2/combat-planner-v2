@@ -1,9 +1,9 @@
 import { LOCALES, ROOT_LOCALE, publicPath } from '@combat-planner/api/client';
-import type { ApiClient, Locale, Session } from '@combat-planner/api/client';
+import type { ApiClient, Locale, PublicPage, Session } from '@combat-planner/api/client';
 import { Landing } from '@combat-planner/ui';
 import type { QueryClient } from '@tanstack/react-query';
 import type { ReactElement } from 'react';
-import { createBrowserRouter, redirect } from 'react-router';
+import { createBrowserRouter, redirect, replace } from 'react-router';
 import type {
   DataRouter,
   HydrationState,
@@ -174,6 +174,11 @@ export function createRoutes(
     ],
   });
 
+  const retired = (to: PublicPage) => () => {
+    leaveDm();
+    throw replace(publicPath(ROOT_LOCALE, to));
+  };
+
   return [
     {
       id: 'root',
@@ -183,6 +188,18 @@ export function createRoutes(
       children: [
         { id: 'home', path: 'home', loader: dispatchHome },
         ...LOCALES.map(localeRoute),
+        {
+          id: 'retired-landing',
+          path: ROOT_LOCALE,
+          caseSensitive: true,
+          loader: retired('landing'),
+        },
+        {
+          id: 'retired-about',
+          path: `${ROOT_LOCALE}/about`,
+          caseSensitive: true,
+          loader: retired('about'),
+        },
         {
           id: 'dm',
           loader: requireSession,

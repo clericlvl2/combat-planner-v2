@@ -29,7 +29,6 @@ const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
 
 export const MANAGED_HEAD_SELECTOR = [
   'title',
-  'meta[name="description"]',
   'link[rel="canonical"]',
   'link[rel="alternate"][hreflang]',
   'meta[property^="og:"]',
@@ -198,11 +197,13 @@ export function followHead(
   origin: string,
 ): () => void {
   let page = pageOf(router.state);
+  let served = true;
   const apply = () => {
-    if (page === 'play') return;
+    if (page === 'play' && served) return;
+    served = false;
     const locale: Locale = isLocale(i18n.language) ? i18n.language : 'en';
     const t: Translate = (namespace, key) => i18n.getFixedT(locale, namespace)(key);
-    applyHead(document, headTags(locale, page, t, origin));
+    applyHead(document, headTags(locale, page === 'play' ? 'app' : page, t, origin));
   };
   const onRoute = (state: HeadRouterState) => {
     if (state.navigation.state !== 'idle') return;

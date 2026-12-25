@@ -182,8 +182,9 @@ from the repository root.
     `BETTER_AUTH_URL`, else of the request. `robots.txt` and `sitemap.xml` (twelve public URLs) are
     routes of the same origin. `/prerendered/*`, `/.vite/*` and `/index.html` answer 404;
     `/assets/*` answers `Cache-Control: public, max-age=31536000, immutable`. The shell,
-    `prerendered/<lang>/shell.html` in the account language or else the dispatch language
-    (`index.html` without it), is served for the client routes (200) and for any other path
+    `prerendered/<lang>/shell.html` in the account language, else by `localeFromRequest`: cookie
+    `cp_locale`, the first supported `Accept-Language` entry by q-value, `ru` without a header, `en`
+    for an unsupported one (`index.html` without the file), is served for the client routes (200) and for any other path
     (404), with `X-Robots-Tag: noindex` and `Vary: Cookie, Accept-Language`.
   - `sweeper.ts` runs every minute (`timers.ts`): marks a player link orphaned while its owner
     has no live session and turns it off after `LIMITS.orphanedLinkMinutes`; drops players

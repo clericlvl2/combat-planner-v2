@@ -135,6 +135,16 @@ describe('router', () => {
     expect(router.state.matches[1]?.route.handle).toEqual({ locale: 'ru' });
   });
 
+  it.each([
+    ['/ru', '/', 'home-ru'],
+    ['/ru/', '/', 'home-ru'],
+    ['/ru/about', '/about', 'about-ru'],
+  ])('sends the retired %s to %s', async (path, target, id) => {
+    const router = await open(path, false);
+    expect(router.state.location.pathname).toBe(target);
+    expect(routeIds(router)).toEqual(['root', 'locale-ru', id]);
+  });
+
   it('sends /home of a signed-in user to /combats', async () => {
     const router = await open('/home', true);
     expect(router.state.location.pathname).toBe('/combats');

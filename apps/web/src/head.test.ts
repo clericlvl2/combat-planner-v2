@@ -155,6 +155,18 @@ describe('followHead', () => {
     stop();
   });
 
+  it('replaces the head of a public page when the player page follows it', () => {
+    const i18n = createI18n('en');
+    const page = fakeDocument();
+    const router = fakeRouter(state(['root', 'locale-en', 'about-en']));
+    const stop = followHead(router, i18n, page.document, ORIGIN);
+    router.go(state(['root', 'play']));
+    expect(page.title()).toBe('Combat Planner — A combat tracker for 13th Age');
+    expect(page.count('canonical')).toBe(0);
+    expect(page.count('alternate')).toBe(0);
+    stop();
+  });
+
   it('rewrites the head when the language changes', async () => {
     const i18n = createI18n('en');
     const page = fakeDocument();

@@ -106,7 +106,14 @@ export function createServerApp({
     auth,
     staticRoot,
     siteOrigin,
-    combatTitle: (combatId, token) => linkedCombatTitle(opened.db, env.linkSecret, combatId, token),
+    combatTitle: (combatId, token) => {
+      try {
+        return linkedCombatTitle(opened.db, env.linkSecret, combatId, token);
+      } catch (error) {
+        console.error(error);
+        return null;
+      }
+    },
   });
   app
     .all('/api/health/checks', (c) => c.notFound())

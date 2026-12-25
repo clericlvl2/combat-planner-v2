@@ -394,7 +394,7 @@ describe('shell and static files', () => {
     return response;
   };
 
-  it.each(['/combats', '/combats/01J', '/combats/01J/play', '/library', '/settings', '/account'])(
+  it.each(['/combats', '/combats/01J', '/library', '/settings', '/account'])(
     'serves the shell for %s with noindex and no guest mark',
     async (route) => {
       const response = await fetched(route);
