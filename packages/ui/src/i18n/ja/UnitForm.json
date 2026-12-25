@@ -32,7 +32,5 @@
   "noMatchTags": "{{tags}}に一致するプリセットはありません。",
   "noMatchQueryTags": "{{tags}}の中に「{{query}}」に一致するプリセットはありません。",
   "noPresets": "ライブラリにはまだプリセットがありません。",
-  "removeTag": "{{name}}を外す",
-  "hintSetup": "イニシアチブは戦闘開始時に振られます",
-  "hintActive": "イニシアチブは追加時に振られます：d20 {{bonus}}"
+  "removeTag": "{{name}}を外す"
 }

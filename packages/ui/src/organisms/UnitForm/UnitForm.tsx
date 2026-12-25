@@ -25,8 +25,6 @@ export type UnitFormMode = 'add' | 'edit';
 
 export type UnitFormSource = 'new' | 'library';
 
-export type UnitFormHint = 'setup' | 'active';
-
 export interface UnitFormProps {
   opened: boolean;
   mode: UnitFormMode;
@@ -36,9 +34,7 @@ export interface UnitFormProps {
   lockRole?: boolean;
   presets?: readonly Preset[];
   tags?: readonly TagSheetTag[];
-  combatTitle?: string;
   unitNames?: readonly string[];
-  hint?: UnitFormHint;
 }
 
 type NumberKey = 'maxHp' | 'tempHp' | 'ac' | 'pd' | 'md' | 'initiativeBonus';
@@ -82,8 +78,6 @@ const allNumberKeys: ReadonlySet<NumberKey> = new Set(numberFields.map((field) =
 
 const fold = (text: string) => text.toLocaleLowerCase();
 
-const signedBonus = (value: number) => (value < 0 ? `−${Math.abs(value)}` : `+${value}`);
-
 function matchesTags(preset: Preset, tagIds: readonly string[]): boolean {
   return tagIds.length === 0 || preset.tags.some((tag) => tagIds.includes(tag));
 }
@@ -97,9 +91,7 @@ export function UnitForm({
   lockRole = false,
   presets,
   tags = [],
-  combatTitle,
   unitNames = [],
-  hint,
 }: UnitFormProps) {
   const { t } = useTranslation('UnitForm');
   const [wasOpened, setWasOpened] = useState(opened);
@@ -217,7 +209,7 @@ export function UnitForm({
       <Sheet
         opened={opened}
         title={adding ? t('addTitle') : t('editTitle')}
-        subtitle={adding ? combatTitle : (value?.name ?? draft.name)}
+        subtitle={adding ? undefined : (value?.name ?? draft.name)}
         onClose={onCancel}
         actions={
           <Button
@@ -374,13 +366,6 @@ export function UnitForm({
                 />
               ))}
             </div>
-            {adding && hint ? (
-              <span className={classes.hint}>
-                {hint === 'setup'
-                  ? t('hintSetup')
-                  : t('hintActive', { bonus: signedBonus(draft.initiativeBonus) })}
-              </span>
-            ) : null}
             <TextArea
               label={t('note')}
               value={draft.note}

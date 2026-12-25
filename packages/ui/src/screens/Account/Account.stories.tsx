@@ -68,7 +68,6 @@ export const Default = meta.story({
     const t = storyT(globals, 'Account');
     await expect(canvas.getByRole('heading', { level: 1, name: t('title') })).toBeVisible();
     await expect(await canvas.findByText('dm@ferry.games')).toBeVisible();
-    await expect(canvas.getByText(t('method_email'))).toBeVisible();
     await expect(canvas.getByRole('textbox', { name: t('displayName') })).toHaveValue('Ferry DM');
     await expect(canvas.getByRole('button', { name: t('signOut') })).toBeEnabled();
     await expect(canvas.getByRole('button', { name: t('deleteAccount') })).toBeEnabled();
@@ -126,27 +125,6 @@ export const NameEmpty = meta.story({
     name.blur();
     await expect(await canvas.findByText(t('enterName'))).toBeVisible();
     await expect(methodsOf(loaded)).not.toContain('account.update');
-  },
-});
-
-export const SignedInWithGitHub = meta.story({
-  name: 'Signed In With GitHub',
-  parameters: {
-    scenario: scenario({
-      session: {
-        userId: ferryAccount.userId,
-        email: ferryAccount.email,
-        displayName: ferryAccount.displayName,
-        language: 'en',
-        method: 'github',
-      },
-      accounts: [ferryAccount],
-    }),
-  },
-  play: async ({ canvas, globals }) => {
-    const t = storyT(globals, 'Account');
-    await expect(await canvas.findByText(t('method_github'))).toBeVisible();
-    await expect(canvas.queryByText(t('method_email'))).toBeNull();
   },
 });
 

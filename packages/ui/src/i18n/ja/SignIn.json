@@ -1,6 +1,5 @@
 {
   "title": "ログイン",
-  "subtitle": "戦闘とライブラリはアカウントに保存されます。",
   "email": "メールアドレス",
   "emailPlaceholder": "you@example.com",
   "password": "パスワード",

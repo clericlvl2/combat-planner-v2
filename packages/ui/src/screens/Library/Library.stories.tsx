@@ -452,7 +452,7 @@ export const DeleteConfirmation = meta.story({
     const dialog = await canvas.findByRole('alertdialog', {
       name: t('Dialog:deletePresetTitle', { name: 'Orc Berserker' }),
     });
-    await expect(dialog).toHaveAccessibleDescription(t('Dialog:deletePresetBody'));
+    await expect(dialog).not.toHaveAttribute('aria-describedby');
     await expect(callsOf(loaded, 'presets.remove')).toHaveLength(0);
   },
 });

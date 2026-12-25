@@ -17,15 +17,7 @@ import type {
   Unit,
   UnitId,
 } from '@combat-planner/domain';
-import {
-  IconEyeOff,
-  IconLinkOff,
-  IconRefresh,
-  IconTrash,
-  IconUserMinus,
-  IconUserPlus,
-  IconUsers,
-} from '@tabler/icons-react';
+import { IconUserPlus, IconUsers } from '@tabler/icons-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -567,34 +559,25 @@ export function CombatScreen({
   const removing = confirm?.kind === 'remove' ? unitById(confirm.unitId) : undefined;
   const dialogs: Record<Confirm['kind'], Omit<DialogProps, 'opened' | 'onConfirm' | 'onCancel'>> = {
     remove: {
-      icon: IconUserMinus,
       title: tDialog('removeTitle', { name: removing?.name ?? '' }),
-      body: tDialog('removeBody'),
       confirmLabel: tDialog('remove'),
     },
     restart: {
-      icon: IconRefresh,
       tone: 'ink',
       title: tDialog('restartTitle'),
-      body: tDialog('restartBody'),
       confirmLabel: tDialog('restart'),
     },
     clear: {
-      icon: IconTrash,
       title: tDialog('clearTitle'),
-      body: tDialog('clearBody', { count: combat.units.length }),
       confirmLabel: tDialog('clear'),
     },
     revoke: {
-      icon: IconLinkOff,
       title: tDialog('revokeTitle'),
       body: tDialog('revokeBody'),
       confirmLabel: tDialog('revoke'),
     },
     stop: {
-      icon: IconEyeOff,
       title: tDialog('stopTitle'),
-      body: tDialog('stopBody'),
       confirmLabel: tDialog('stop'),
     },
   };
@@ -816,9 +799,7 @@ export function CombatScreen({
             name: tag.name,
             count: (presets ?? []).filter((preset) => preset.tags.includes(tag.id)).length,
           }))}
-          combatTitle={combat.title}
           unitNames={combat.units.map((unit) => unit.name)}
-          hint={setup ? 'setup' : 'active'}
           onSubmit={submitForm}
           onCancel={() => setForm(null)}
         />
@@ -845,7 +826,6 @@ export function CombatScreen({
       ) : null}
       <ShareSheet
         opened={shareOpen && link.token !== undefined}
-        combatTitle={combat.title}
         url={link.token === undefined ? '' : playUrl(origin, combatId, link.token)}
         onCopy={copyLink}
         onReissue={() => setConfirm({ kind: 'revoke' })}

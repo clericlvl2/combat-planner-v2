@@ -1,17 +1,11 @@
 {
   "title": "Compte",
-  "signedInAs": "Connecté en tant que",
   "email": "E-mail",
-  "method_email": "Connecté par e-mail",
-  "method_google": "Connecté avec Google",
-  "method_github": "Connecté avec GitHub",
   "displayName": "Nom affiché",
   "enterName": "Saisissez un nom affiché",
   "signOut": "Se déconnecter",
   "signOutFailed": "Impossible de se déconnecter. Réessayez.",
   "signOutOthers": "Se déconnecter des autres appareils",
   "signOutOthersFailed": "Impossible de se déconnecter des autres appareils. Réessayez.",
-  "dangerZone": "Zone de danger",
-  "deleteAccount": "Supprimer le compte",
-  "deleteNote": "Supprime tous les combats, modèles et liens des joueurs."
+  "deleteAccount": "Supprimer le compte"
 }

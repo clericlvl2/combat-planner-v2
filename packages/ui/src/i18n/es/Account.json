@@ -1,17 +1,11 @@
 {
   "title": "Cuenta",
-  "signedInAs": "Sesión iniciada como",
   "email": "Correo electrónico",
-  "method_email": "Sesión iniciada con correo electrónico",
-  "method_google": "Sesión iniciada con Google",
-  "method_github": "Sesión iniciada con GitHub",
   "displayName": "Nombre visible",
   "enterName": "Escribe un nombre visible",
   "signOut": "Cerrar sesión",
   "signOutFailed": "No se pudo cerrar la sesión. Inténtalo de nuevo.",
   "signOutOthers": "Cerrar sesión en otros dispositivos",
   "signOutOthersFailed": "No se pudo cerrar sesión en otros dispositivos. Inténtalo de nuevo.",
-  "dangerZone": "Zona de peligro",
-  "deleteAccount": "Eliminar cuenta",
-  "deleteNote": "Elimina todos los combates, plantillas y enlaces de jugadores."
+  "deleteAccount": "Eliminar cuenta"
 }

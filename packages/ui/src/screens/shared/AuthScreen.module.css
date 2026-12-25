@@ -35,17 +35,11 @@
   color: var(--cp-color-accent);
 }
 
-.heading {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-bottom: 8px;
-}
-
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding-bottom: 8px;
 }
 
 .title {
@@ -57,13 +51,6 @@
   font-weight: 700;
   line-height: var(--mantine-line-height-snug);
   overflow-wrap: anywhere;
-}
-
-.subtitle {
-  margin: 0;
-  color: var(--cp-color-secondary);
-  font-size: var(--mantine-font-size-small);
-  line-height: var(--mantine-line-height-body);
 }
 
 .switch {

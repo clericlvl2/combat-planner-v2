@@ -108,7 +108,6 @@ export const SwitchesLanguage = meta.story({
       await canvas.findByRole('heading', { level: 1, name: english('title') }),
     ).toBeVisible();
     await expect(canvas.getByRole('radio', { name: localeNames.en })).toBeChecked();
-    await expect(canvas.getByText(english('languageNote'))).toBeVisible();
     const updates = fakeApiOf(loaded).calls.filter((call) => call.method === 'settings.update');
     await expect(updates.map((call) => call.args)).toEqual([[{ language: 'en' }]]);
     await waitFor(() => expect(storedLocaleOf(canvasElement)).toBe('en'));

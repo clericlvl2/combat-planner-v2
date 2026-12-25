@@ -3,7 +3,7 @@
   "undoNextTurn": "Отменено: следующий ход",
   "undoEditRound": "Отменено: раунд изменён на {{round}}",
   "undoSetEscalation": "Отменено: кубик эскалации изменён на {{value}}",
-  "undoRestart": "Отменено: бой начат заново",
+  "undoRestart": "Отменено: бой начат сначала",
   "undoClear": "Отменено: очистка боя",
   "undoAddUnit": "Отменено: добавление {{name}}",
   "undoEditUnit": "Отменено: правка {{name}}",

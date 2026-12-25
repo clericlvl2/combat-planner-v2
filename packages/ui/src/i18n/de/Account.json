@@ -1,17 +1,11 @@
 {
   "title": "Konto",
-  "signedInAs": "Angemeldet als",
   "email": "E-Mail",
-  "method_email": "Angemeldet mit E-Mail",
-  "method_google": "Angemeldet mit Google",
-  "method_github": "Angemeldet mit GitHub",
   "displayName": "Anzeigename",
   "enterName": "Gib einen Anzeigenamen ein",
   "signOut": "Abmelden",
   "signOutFailed": "Abmelden fehlgeschlagen. Versuche es erneut.",
   "signOutOthers": "Auf anderen Geräten abmelden",
   "signOutOthersFailed": "Abmelden auf anderen Geräten fehlgeschlagen. Versuche es erneut.",
-  "dangerZone": "Gefahrenzone",
-  "deleteAccount": "Konto löschen",
-  "deleteNote": "Löscht alle Kämpfe, Vorlagen und Spielerlinks."
+  "deleteAccount": "Konto löschen"
 }

@@ -44,7 +44,6 @@ export function SignIn({ onRedirect = assignLocation }: SignInProps) {
   return (
     <AuthScreen
       title={t('title')}
-      subtitle={t('subtitle')}
       switchText={t('noAccount')}
       switchLabel={t('signUp')}
       switchTo="/auth/sign-up"

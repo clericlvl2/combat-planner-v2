@@ -81,9 +81,7 @@ export function About({ version, sourceUrl }: AboutProps) {
         <ValueRow label={t('rules')} value={t('rulesValue')} />
         <ValueRow label={t('source')} value={t('sourceValue')} href={sourceUrl} />
       </div>
-      <p className={classes.text}>{t('description')}</p>
       <div className={classes.card}>
-        <NoteRow label={t('privacy')} note={t('privacyNote')} />
         <NoteRow label={t('credits')} note={t('creditsNote')} />
       </div>
       <p className={classes.legal} lang="en">

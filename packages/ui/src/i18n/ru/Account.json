@@ -1,17 +1,11 @@
 {
   "title": "Аккаунт",
-  "signedInAs": "Вы вошли как",
   "email": "Эл. почта",
-  "method_email": "Вход по эл. почте",
-  "method_google": "Вход через Google",
-  "method_github": "Вход через GitHub",
   "displayName": "Отображаемое имя",
   "enterName": "Введите отображаемое имя",
   "signOut": "Выйти",
   "signOutFailed": "Не удалось выйти. Попробуйте ещё раз.",
   "signOutOthers": "Выйти на других устройствах",
   "signOutOthersFailed": "Не удалось выйти на других устройствах. Попробуйте ещё раз.",
-  "dangerZone": "Опасная зона",
-  "deleteAccount": "Удалить аккаунт",
-  "deleteNote": "Удаляет все бои, заготовки и ссылки для игроков."
+  "deleteAccount": "Удалить аккаунт"
 }

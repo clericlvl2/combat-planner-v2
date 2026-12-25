@@ -8,7 +8,6 @@ import {
   IconSearchOff,
   IconSortDescending,
   IconSwords,
-  IconTrash,
 } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
@@ -418,9 +417,7 @@ export function CombatList({ now = Date.now() }: CombatListProps) {
       ) : null}
       <Dialog
         opened={deleting !== undefined}
-        icon={IconTrash}
         title={tDialog('deleteCombatTitle', { name: deleting?.title ?? '' })}
-        body={tDialog('deleteCombatBody', { count: deleting?.unitCount ?? 0 })}
         confirmLabel={tDialog('delete')}
         loading={removing}
         onConfirm={confirmDelete}

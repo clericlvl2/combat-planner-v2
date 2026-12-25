@@ -43,23 +43,6 @@
   padding: var(--cp-dialog-padding);
 }
 
-.icon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--mantine-radius-full);
-  background: var(--cp-hp-danger-soft);
-  color: var(--cp-role-enemy);
-
-  .dialog[data-tone='ink'] & {
-    background: var(--cp-color-soft);
-    color: var(--cp-color-ink);
-  }
-}
-
 .title {
   margin: 0;
   font-family: var(--cp-font-display);
@@ -79,11 +62,7 @@
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
   padding-top: 4px;
-}
-
-.action {
-  flex: 1 1 0;
 }

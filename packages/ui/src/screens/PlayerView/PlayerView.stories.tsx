@@ -417,7 +417,6 @@ export const LeaveConfirmation = meta.story({
   play: async ({ canvas, loaded, parameters }) => {
     const t = playerT(parameters);
     const dialog = await openLeave(canvas, t);
-    await expect(within(dialog).getByText(t('Dialog:leaveBody'))).toBeVisible();
     await expect(within(dialog).getByRole('button', { name: t('Dialog:leave') })).toBeVisible();
     await expect(fakeApiOf(loaded).calls.filter((call) => call.method === 'play.leave')).toEqual(
       [],

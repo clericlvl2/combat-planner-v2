@@ -157,7 +157,6 @@ test('a DM who stops sharing expires the link and releases the claim', async ({ 
 
   await sheet.getByRole('button', { name: t('ShareSheet:stop') }).click();
   const confirm = page.getByRole('alertdialog', { name: t('Dialog:stopTitle') });
-  await expect(confirm.getByText(t('Dialog:stopBody'))).toBeVisible();
   await confirm.getByRole('button', { name: t('Dialog:stop') }).click();
   await expect(confirm).toBeHidden();
   await expect(sheet).toBeHidden();
