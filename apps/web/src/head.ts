@@ -56,7 +56,7 @@ export function headTags(locale: Locale, page: HeadPage, t: Translate, origin: s
   if (page === 'play') return playTags(origin);
   const title =
     page === 'about'
-      ? `${t('About', 'title')} — Combat Planner`
+      ? `${t('About', 'headTitle')} — Combat Planner`
       : `Combat Planner — ${t('Landing', 'title')}`;
   const tags: HeadTag[] = [{ tag: 'title', attributes: {}, text: title }];
   const canonical = page === 'app' ? null : `${origin}${publicPath(locale, page)}`;

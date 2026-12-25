@@ -8,5 +8,14 @@
   "description": "Трекер боя для 13th Age: инициатива, ОЗ, состояния и кубик эскалации, с живым экраном для игроков.",
   "credits": "Благодарности",
   "creditsNote": "Иконки: Tabler Icons. Шрифты: Unbounded, Rubik и Noto Sans JP.",
+  "headTitle": "Возможности трекера инициативы для 13th Age",
+  "features": "Возможности",
+  "featureInitiative": "Порядок инициативы и раунды",
+  "featureHp": "ОЗ, временные ОЗ и их история",
+  "featureDefenses": "Защиты КД, ФЗ и МЗ с модификаторами",
+  "featureConditions": "Состояния 13th Age",
+  "featureEscalation": "Кубик эскалации",
+  "featurePlayers": "Экран игрока по ссылке или QR-коду",
+  "featureLibrary": "Библиотека шаблонов героев и врагов",
   "legal": "Combat Planner uses trademarks and/or copyrights owned by Fire Opal Media Inc., which are used under the Fire Opal Media Inc., 13th Age Community Use Policy. We are expressly prohibited from charging you to use or access this content. Combat Planner is not published, endorsed, or specifically approved by Fire Opal Media. 13th Age is a trademark of Fire Opal Media Inc."
 }

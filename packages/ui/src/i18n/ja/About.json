@@ -8,5 +8,14 @@
   "description": "13th Age用の戦闘トラッカー。イニシアチブ、HP、状態、エスカレーションダイスを管理し、プレイヤーにはライブ画面を提供します。",
   "credits": "クレジット",
   "creditsNote": "アイコン：Tabler Icons。フォント：Unbounded、Rubik、Noto Sans JP。",
+  "headTitle": "13th Age用イニシアチブトラッカーの機能",
+  "features": "機能",
+  "featureInitiative": "イニシアチブ順とラウンド",
+  "featureHp": "HP、一時HPとその履歴",
+  "featureDefenses": "AC、物防、精防と修正値",
+  "featureConditions": "13th Ageの状態",
+  "featureEscalation": "エスカレーションダイス",
+  "featurePlayers": "リンクまたはQRコードで開くプレイヤー画面",
+  "featureLibrary": "ヒーローと敵のプリセットのライブラリ",
   "legal": "Combat Planner uses trademarks and/or copyrights owned by Fire Opal Media Inc., which are used under the Fire Opal Media Inc., 13th Age Community Use Policy. We are expressly prohibited from charging you to use or access this content. Combat Planner is not published, endorsed, or specifically approved by Fire Opal Media. 13th Age is a trademark of Fire Opal Media Inc."
 }

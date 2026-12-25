@@ -45,6 +45,18 @@ export const Default = meta.story({
     await expect(canvas.getByRole('heading', { level: 1, name: t('title') })).toBeVisible();
     await expect(canvas.getByText('2.0.0')).toBeVisible();
     await expect(canvas.getByText('13th Age')).toBeVisible();
+    await expect(canvas.getByRole('heading', { level: 2, name: t('features') })).toBeVisible();
+    await expect(canvas.getAllByRole('listitem').map((item) => item.textContent)).toEqual(
+      [
+        'featureInitiative',
+        'featureHp',
+        'featureDefenses',
+        'featureConditions',
+        'featureEscalation',
+        'featurePlayers',
+        'featureLibrary',
+      ].map((key) => t(key)),
+    );
     await expect(canvas.getByRole('link', { name: `${t('source')} GitHub` })).toHaveAttribute(
       'href',
       sourceUrl,

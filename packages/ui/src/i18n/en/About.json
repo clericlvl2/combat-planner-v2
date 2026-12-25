@@ -8,5 +8,14 @@
   "description": "Combat tracker for 13th Age: initiative, HP, conditions and the escalation die, with a live view for players.",
   "credits": "Credits",
   "creditsNote": "Icons: Tabler Icons. Fonts: Unbounded, Rubik and Noto Sans JP.",
+  "headTitle": "Initiative tracker features for 13th Age",
+  "features": "Features",
+  "featureInitiative": "Initiative order and rounds",
+  "featureHp": "HP, temporary HP and their history",
+  "featureDefenses": "AC, PD and MD with modifiers",
+  "featureConditions": "13th Age conditions",
+  "featureEscalation": "Escalation die",
+  "featurePlayers": "Player view by link or QR code",
+  "featureLibrary": "Library of hero and enemy presets",
   "legal": "Combat Planner uses trademarks and/or copyrights owned by Fire Opal Media Inc., which are used under the Fire Opal Media Inc., 13th Age Community Use Policy. We are expressly prohibited from charging you to use or access this content. Combat Planner is not published, endorsed, or specifically approved by Fire Opal Media. 13th Age is a trademark of Fire Opal Media Inc."
 }

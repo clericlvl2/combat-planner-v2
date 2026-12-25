@@ -8,5 +8,14 @@
   "description": "Kampf-Tracker für 13th Age: Initiative, TP, Zustände und Eskalationswürfel, mit einer Live-Ansicht für die Spieler.",
   "credits": "Danksagungen",
   "creditsNote": "Icons: Tabler Icons. Schriften: Unbounded, Rubik und Noto Sans JP.",
+  "headTitle": "Funktionen des Initiative-Trackers für 13th Age",
+  "features": "Funktionen",
+  "featureInitiative": "Initiativereihenfolge und Runden",
+  "featureHp": "TP, temporäre TP und ihr Verlauf",
+  "featureDefenses": "RK, KV und MV mit Modifikatoren",
+  "featureConditions": "Zustände aus 13th Age",
+  "featureEscalation": "Eskalationswürfel",
+  "featurePlayers": "Spieleransicht per Link oder QR-Code",
+  "featureLibrary": "Bibliothek mit Vorlagen für Helden und Feinde",
   "legal": "Combat Planner uses trademarks and/or copyrights owned by Fire Opal Media Inc., which are used under the Fire Opal Media Inc., 13th Age Community Use Policy. We are expressly prohibited from charging you to use or access this content. Combat Planner is not published, endorsed, or specifically approved by Fire Opal Media. 13th Age is a trademark of Fire Opal Media Inc."
 }

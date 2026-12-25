@@ -8,5 +8,14 @@
   "description": "Suivi de combat pour 13th Age : initiative, PV, états et dé d’escalade, avec une vue en direct pour les joueurs.",
   "credits": "Crédits",
   "creditsNote": "Icônes : Tabler Icons. Polices : Unbounded, Rubik et Noto Sans JP.",
+  "headTitle": "Fonctions du suivi d’initiative pour 13th Age",
+  "features": "Fonctions",
+  "featureInitiative": "Ordre d’initiative et rounds",
+  "featureHp": "PV, PV temporaires et leur historique",
+  "featureDefenses": "CA, DP et DM avec modificateurs",
+  "featureConditions": "États de 13th Age",
+  "featureEscalation": "Dé d’escalade",
+  "featurePlayers": "Vue du joueur par lien ou QR code",
+  "featureLibrary": "Bibliothèque de modèles de héros et d’ennemis",
   "legal": "Combat Planner uses trademarks and/or copyrights owned by Fire Opal Media Inc., which are used under the Fire Opal Media Inc., 13th Age Community Use Policy. We are expressly prohibited from charging you to use or access this content. Combat Planner is not published, endorsed, or specifically approved by Fire Opal Media. 13th Age is a trademark of Fire Opal Media Inc."
 }

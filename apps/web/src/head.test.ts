@@ -95,6 +95,13 @@ describe('headTags', () => {
     );
   });
 
+  it('titles About after what the app does', () => {
+    const tags = headTags('en', 'about', translate('en'), ORIGIN);
+    expect(tags.find((tag) => tag.tag === 'title')?.text).toBe(
+      'Initiative tracker features for 13th Age — Combat Planner',
+    );
+  });
+
   it.each(['landing', 'about', 'app'] as const)('gives the %s page no description', (kind) => {
     const tags = headTags('de', kind, translate('de'), ORIGIN);
     const names = tags.map(({ attributes }) => attributes.name ?? attributes.property);

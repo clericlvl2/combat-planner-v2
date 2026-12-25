@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useAccount } from '../../hooks/useAccount.ts';
 import { LanguageLinks } from '../shared/LanguageLinks.tsx';
 import { PageScreen } from '../shared/PageScreen.tsx';
+import { PageSection } from '../shared/PageSection.tsx';
 import classes from './About.module.css';
 
 export interface AboutProps {
@@ -45,6 +46,28 @@ function NoteRow({ label, note }: NoteRowProps) {
   );
 }
 
+interface FeatureRowProps {
+  label: string;
+}
+
+function FeatureRow({ label }: FeatureRowProps) {
+  return (
+    <li className={classes.row}>
+      <span className={classes.label}>{label}</span>
+    </li>
+  );
+}
+
+const features = [
+  'featureInitiative',
+  'featureHp',
+  'featureDefenses',
+  'featureConditions',
+  'featureEscalation',
+  'featurePlayers',
+  'featureLibrary',
+] as const;
+
 export function About({ version, sourceUrl }: AboutProps) {
   const { t } = useTranslation('About');
   const { session } = useAccount();
@@ -56,6 +79,15 @@ export function About({ version, sourceUrl }: AboutProps) {
         <ValueRow label={t('rules')} value={t('rulesValue')} />
         <ValueRow label={t('source')} value={t('sourceValue')} href={sourceUrl} />
       </div>
+      <PageSection label={t('features')}>
+        <div className={classes.card}>
+          <ul className={classes.list}>
+            {features.map((feature) => (
+              <FeatureRow key={feature} label={t(feature)} />
+            ))}
+          </ul>
+        </div>
+      </PageSection>
       <div className={classes.card}>
         <NoteRow label={t('credits')} note={t('creditsNote')} />
       </div>
