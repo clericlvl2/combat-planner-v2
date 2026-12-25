@@ -35,7 +35,6 @@ Drawer.combats
 CombatList.title
 InitiativeSheet.title
 DefenseLine.ac
-DesktopAside.title
 Landing.name
 Landing.dm
 Landing.stagePlayerMika

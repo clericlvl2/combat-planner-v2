@@ -32,10 +32,6 @@ body {
   background: var(--cp-color-background);
 }
 
-#aside {
-  display: none;
-}
-
 @media (min-width: 441px) {
   body {
     background-color: var(--cp-color-field);
@@ -64,35 +60,8 @@ body {
   }
 }
 
-@media (min-width: 1180px) {
-  body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 64px;
-  }
-
-  #aside {
-    display: block;
-    grid-row: 1;
-    grid-column: 1;
-    justify-self: end;
-    min-width: 0;
-    margin-inline-start: 64px;
-  }
-
-  #root {
-    grid-row: 1;
-    grid-column: 2;
-  }
-}
-
 body:has(> #root > [data-landing]) {
-  display: flex;
   background: var(--cp-color-background);
-}
-
-body:has(> #root > [data-landing]) > #aside {
-  display: none;
 }
 
 #root:has(> [data-landing]) {

@@ -13,14 +13,12 @@ import { browserLocale, localeFromPath } from '@combat-planner/api/client';
 import type { Locale } from '@combat-planner/api/client';
 import { createHonoApiClient } from '@combat-planner/api/hono-client';
 import {
-  DesktopAside,
   createQueryClient,
   resetToursFromUrl,
   storeLocale,
   storedLocale,
 } from '@combat-planner/ui';
 import { StrictMode } from 'react';
-import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { aboutLinks } from './about.ts';
@@ -41,7 +39,6 @@ import { createTabLocale, watchSession } from './tabLocale.ts';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Element #root is missing');
-const asideElement = document.getElementById('aside');
 
 resetToursFromUrl(browserStorage, window.location, window.history);
 
@@ -105,7 +102,6 @@ const app = (
       />
       <FollowHead router={router} />
       <RouterProvider router={router} />
-      {asideElement && createPortal(<DesktopAside />, asideElement)}
     </AppProviders>
   </StrictMode>
 );
