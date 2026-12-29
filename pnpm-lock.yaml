@@ -118,8 +118,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@fontsource/noto-sans-jp':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/rubik':
         specifier: ^5.3.1
         version: 5.3.1
@@ -225,8 +225,8 @@ importers:
         specifier: workspace:*
         version: link:../domain
       '@fontsource/noto-sans-jp':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/rubik':
         specifier: ^5.3.1
         version: 5.3.1
@@ -791,8 +791,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource/noto-sans-jp@5.3.2':
-    resolution: {integrity: sha512-u0L7ctzYPVNcNXSgnclPMaf/VTTmT5bE4FucRZFpQKnezCx9Q2HNFBgMGy6U6FfYkxdymu5WWstp3dxicyRsnA==}
+  '@fontsource/noto-sans-jp@6.0.0':
+    resolution: {integrity: sha512-lBzmqE1RtFobYYG/YBDA7EdVw77bY704uz20iy0jDpwG75/dllVHIyAcVgd/Tafgcvnz9nRlfAnhSj0AtQBnkA==}
 
   '@fontsource/rubik@5.3.1':
     resolution: {integrity: sha512-QU6umDA1tqXYF9ryLhGa7VzA2BIV6fsALfEICmj4B89N+x4cT9utW07gm1JE0raPl3FqPfbnrXoLUGEKNaiksA==}
@@ -3583,7 +3583,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource/noto-sans-jp@5.3.2': {}
+  '@fontsource/noto-sans-jp@6.0.0': {}
 
   '@fontsource/rubik@5.3.1': {}
 
