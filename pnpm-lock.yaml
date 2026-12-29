@@ -124,8 +124,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/unbounded':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mantine/core':
         specifier: ^9.9.1
         version: 9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -231,8 +231,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/unbounded':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mantine/core':
         specifier: ^9.9.1
         version: 9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -797,8 +797,8 @@ packages:
   '@fontsource/rubik@5.3.1':
     resolution: {integrity: sha512-QU6umDA1tqXYF9ryLhGa7VzA2BIV6fsALfEICmj4B89N+x4cT9utW07gm1JE0raPl3FqPfbnrXoLUGEKNaiksA==}
 
-  '@fontsource/unbounded@5.3.1':
-    resolution: {integrity: sha512-X1xvgcIEPHZ3CdsDlp/s7F8LNNg6IzuIuGKqd8QU6MHcrD9J2+AL3kcb/KO8M+4mS4aS9fEnKrEGWDt4sSK0Ew==}
+  '@fontsource/unbounded@6.0.0':
+    resolution: {integrity: sha512-CNveG2y3I5krCMe6mMAL5QKX8KBccyCbYVWjcLW3nPju0NTBMiWSWnT8DlVZ0usLzPiWq6z62QUdyYWjamxREw==}
 
   '@hono/node-server@2.1.13':
     resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
@@ -3587,7 +3587,7 @@ snapshots:
 
   '@fontsource/rubik@5.3.1': {}
 
-  '@fontsource/unbounded@5.3.1': {}
+  '@fontsource/unbounded@6.0.0': {}
 
   '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
