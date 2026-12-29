@@ -17,7 +17,7 @@
   "dependencies": {
     "@combat-planner/api": "workspace:*",
     "@combat-planner/domain": "workspace:*",
-    "@fontsource/noto-sans-jp": "^5.3.2",
+    "@fontsource/noto-sans-jp": "^6.0.0",
     "@fontsource/rubik": "^5.3.1",
     "@fontsource/unbounded": "^5.3.1",
     "@mantine/core": "^9.9.1",
